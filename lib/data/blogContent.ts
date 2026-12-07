@@ -4,6 +4,122 @@
 import { FACTS } from '@/lib/site-facts';
 
 export const BLOG_CONTENT: Record<string, string> = {
+  'measure-social-media-inquiries-not-likes': `<p>If the job of your social media is to produce inquiries, measure inquiries: count every direct message, form fill, call and quote request that started on social, decide in writing which ones are qualified, and follow those through to booked conversations and closed business. Likes, reach and follower growth can stay on the dashboard as supporting signals, but they should never decide the budget.</p>
+
+<p>That is the measurement problem for most service businesses: hotels and resorts, contractors, clinics, professional firms and B2B companies. Nobody buys from them inside a feed. People see something, think about it, and then ask a question. Our guide to <a href="/blog/measure-social-media-roi">measuring social media ROI</a> covers the revenue formula in general. This post is narrower. It is the system we use when the thing social is supposed to produce is a conversation, not a checkout. Fifty &amp; Five has run social for ${FACTS.brandsManaged}+ brands since ${FACTS.founded}, and the businesses that measure this well all do the same five things.</p>
+
+<h2>Why likes are the wrong scoreboard for an inquiry business</h2>
+
+<p>A like measures attention. An inquiry measures intent. In a business that sells a considered purchase, the two can move in opposite directions. A funny post can be the most liked of the month and produce no questions at all, while a plain post that shows a price range, a real project or a clear next step can fill the inbox and look weak on engagement.</p>
+
+<p>If the monthly report leads with likes, the team will make more of whatever gets liked. The scoreboard shapes the work, so it has to measure the outcome you are paying for.</p>
+
+<p>Our work for <a href="/work/resorts-world">Resorts World</a> is the clearest version of this. Resort social sells a decision, not a product. Nobody books a stay on impulse from a feed. They see a place, picture themselves in it, and then they ask. A resort direct message is often a conversation worth thousands of dollars, so community management treated direct messages as sales conversations and treated reply quality as a revenue input rather than a service metric.</p>
+
+<h2>Step 1: define an inquiry in writing</h2>
+
+<p>Most inquiry reporting falls apart before any tool is involved, because nobody agreed on what counts. Write a one-paragraph definition with whoever answers the messages and the phone, and use it every month.</p>
+
+<p>Counts as an inquiry:</p>
+
+<ul>
+<li>A direct message asking about price, availability, scope, booking or next steps.</li>
+<li>A contact form or quote request where the person says they found you on social, or arrived from a tagged social link.</li>
+<li>A phone call or email that the caller attributes to social when asked.</li>
+<li>A comment asking a buying question, once it moves to a private conversation.</li>
+</ul>
+
+<p>Does not count: compliments, emoji replies, job seekers, vendors pitching you, spam, and existing customers asking for support. Those matter, but they belong in a different column.</p>
+
+<p>Then split raw inquiries from qualified ones. A qualified inquiry is in your service area, fits something you sell, comes from someone who could plausibly buy, and can be contacted. Writing the definition down is what makes the numbers comparable month to month. It is the same reason we tell hotel groups to share definitions across properties in our post on <a href="/blog/hotel-group-social-media-multiple-properties">social for hotel groups with more than one property</a>: if one property counts a story reply as an inquiry and another does not, the comparison means nothing.</p>
+
+<h2>Step 2: make every path from social traceable</h2>
+
+<p>Inquiries reach you through four doors. Each one needs a way to tell you it came from social.</p>
+
+<ul>
+<li><strong>Links.</strong> Tag every link in your bio, posts and ads with UTM parameters, so a form fill on the website shows its source in analytics.</li>
+<li><strong>Forms.</strong> Add a "How did you hear about us?" field with social media as an option and a free text box. It catches the people who saw you on Instagram and then searched your name.</li>
+<li><strong>Calls.</strong> Either ask every caller where they found you and log the answer, or use a call tracking number on your social profiles and on landing pages that social traffic reaches. Keep your main number on your Google Business Profile and directory listings so your local search listings stay consistent.</li>
+<li><strong>Direct messages.</strong> These never touch your website, so analytics will not see them. They need their own log, which is the next step.</li>
+</ul>
+
+<h2>Step 3: log direct messages like leads, because they are</h2>
+
+<p>For many service businesses, direct messages are where most social inquiries start, and they are the hardest to count. Platform analytics will tell you how many messages arrived. They will not tell you which ones were real buyers or what happened next.</p>
+
+<p>A simple log fixes that. A shared spreadsheet or a CRM works, as long as every inquiry gets a row:</p>
+
+<ul>
+<li>Date and platform.</li>
+<li>What the person asked, in a few words.</li>
+<li>Qualified or not, using the definition from step 1.</li>
+<li>Time to first reply.</li>
+<li>Outcome: conversation booked, quote sent, booking made, or went quiet.</li>
+</ul>
+
+<p>Time to first reply deserves its own line on the report. A considered purchase is usually being compared with alternatives, and a question left overnight can be answered by a competitor first. On our multi-location work for <a href="/work/centennial-real-estate">Centennial Real Estate</a>, reply management covered shoppers asking about hours, parking and stores while they decided whether to make the trip. That is the inquiry moment, and it is easy to lose by being slow.</p>
+
+<p>This is also a good place for automation. Saved replies, tagging rules and routing can sort the inbox and flag likely buyers so a person sees them quickly. The reply that matters should still come from someone who can answer the question properly.</p>
+
+<h2>Step 4: track the funnel past the inquiry</h2>
+
+<p>Counting inquiries is the start, not the finish. The scoreboard we build for inquiry businesses runs from the first message to money:</p>
+
+<ul>
+<li><strong>Inquiries from social</strong>, raw count.</li>
+<li><strong>Qualified inquiries</strong>, using the written definition.</li>
+<li><strong>Median time to first reply.</strong></li>
+<li><strong>Next steps taken</strong>: calls booked, quotes sent, site visits, tours, reservations.</li>
+<li><strong>Closed business</strong> from social-sourced inquiries, and its value.</li>
+<li><strong>Cost per qualified inquiry</strong>: what you spend on social, including management and ads, divided by qualified inquiries.</li>
+</ul>
+
+<p>Below that line sit the supporting signals: reach, saves, shares, profile visits and link clicks. They are useful for diagnosis, because they tell you whether content is being seen and whether people are curious enough to look further. They do not belong in the headline.</p>
+
+<h2>Step 5: read the numbers on the right cadence</h2>
+
+<p>Different numbers move at different speeds, so they should be read at different intervals.</p>
+
+<ul>
+<li><strong>Weekly:</strong> keep the log clean and check reply times.</li>
+<li><strong>Monthly:</strong> qualified inquiries, cost per qualified inquiry, and which posts or ads produced questions. This is where content decisions get made.</li>
+<li><strong>Quarterly:</strong> closed business and revenue. Sales cycles lag, so judging revenue monthly punishes content for deals that have not had time to close.</li>
+</ul>
+
+<p>Write the monthly read down rather than talking through a dashboard. We use a <a href="/blog/what-is-a-marketing-command-brief">Marketing Command Brief</a> for this: what moved, what is flagged, and one thing to do next.</p>
+
+<h2>What the numbers tell you when something is broken</h2>
+
+<p>The value of an inquiry scoreboard is that it shows where the problem sits, not just that there is one.</p>
+
+<ul>
+<li><strong>Strong reach, few inquiries.</strong> The content is being seen but gives no reason to ask. Show prices or price ranges, real work, and a clear next step in the caption and the bio.</li>
+<li><strong>Plenty of inquiries, few qualified.</strong> The content is reaching the wrong people: the wrong location, the wrong budget, or someone looking for a service you do not offer. Tighten the targeting and say plainly who you serve.</li>
+<li><strong>Qualified inquiries, few closes.</strong> The problem is after social. Look at reply time, the quality of the first answer, the sales conversation and the offer itself.</li>
+<li><strong>Clicks from social, no form fills.</strong> The website is losing them. For <a href="/blog/landmark-contracting-website-rebuild-fractional-cmo">Landmark Contracting</a>, a general contractor, a decade-old site had produced one request for quote in ten years. After the rebuild it produced four in the first two weeks. No amount of social activity would have fixed that, because the leak was on the page the traffic landed on.</li>
+</ul>
+
+<h2>Where to start this month</h2>
+
+<p>Ask one question: how many qualified inquiries did social produce last month? If nobody can answer, start with steps 1 and 3. Write the definition and open the log today. You will have a usable baseline in thirty days.</p>
+
+<p>If you want an outside read first, our <a href="/audit">free brand audit</a> has a senior strategist review your search, social and AI visibility and send back findings. If the gap is that nobody owns the scoreboard at all, a <a href="/fractional-cmo">fractional CMO seat</a> starts at $4,000 per month and builds this into the monthly rhythm.</p>
+
+<p><em>Want social measured by the conversations it starts? <a href="/contact">Start a conversation &rarr;</a> or <a href="/audit">get the free audit &rarr;</a></em></p>
+
+<h3>How do you measure social media for a service business?</h3>
+<p>Measure the inquiries social produces rather than engagement. Define in writing what counts as an inquiry and a qualified inquiry, track every path from social (tagged links, a "how did you hear about us" form field, call attribution and a direct message log), and follow qualified inquiries through to booked conversations and closed business. Reach and engagement stay as supporting signals.</p>
+
+<h3>Are likes and followers useless?</h3>
+<p>No, but they are diagnostic, not the goal. Reach and engagement tell you whether content is being seen and whether people are curious. In a business that sells a considered purchase, they do not tell you whether social is producing buyers, so they should sit below inquiries on the report and never decide the budget on their own.</p>
+
+<h3>How do you track inquiries that come in through Instagram or Facebook direct messages?</h3>
+<p>Keep a log, because platform analytics count messages but not outcomes. Give every inquiry a row with the date, platform, what was asked, whether it is qualified, time to first reply and what happened next. A shared spreadsheet works, and a CRM works better once volume grows. Automation can tag and route messages, but the replies that matter should come from someone who can answer properly.</p>
+
+<h3>What is a good cost per inquiry from social media?</h3>
+<p>The right number is set by what a new customer is worth to your business, not by an industry average. Divide what you spend on social, including management and ads, by qualified inquiries, then compare that number with other channels and watch whether it falls over time. A higher cost per inquiry can still be the better deal if those inquiries close more often or at a higher value.</p>`,
+
   'fractional-cmo-for-b2b-and-tech-companies': `<p>A fractional CMO for a B2B or tech company owns the marketing number the way a full-time CMO would, but builds every decision around how your buyer actually decides: over weeks or months, with several people involved, and in a sales conversation rather than in a feed. In practice the seat defines the buyer, ties marketing to the pipeline, picks the few channels that feed it, and directs whoever does the execution.</p>
 
 <p>That is a different job from running marketing for a consumer brand, and it is the reason a lot of B2B companies get poor results from marketing leadership that was built for likes and reach. Fifty &amp; Five has led marketing for ${FACTS.brandsManaged}+ brands since ${FACTS.founded}, including tech work for Microsoft, SAP and NETGEAR. Here is what the <a href="/fractional-cmo">fractional CMO seat</a> does when the company sells to other businesses or sells technology.</p>
