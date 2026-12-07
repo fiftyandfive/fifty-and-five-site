@@ -19,6 +19,17 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    title: "How to Measure Social Media When the Goal Is Inquiries, Not Likes",
+    slug: 'measure-social-media-inquiries-not-likes',
+    seoTitle: "Measure Social Media by Inquiries, Not Likes",
+    wixSlug: 'measure-social-media-inquiries-not-likes',
+    date: '2026-12-07',
+    minutesToRead: 8,
+    heroImage: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1600&q=85',
+    excerpt: "Count the DMs, forms, calls and quote requests social produces, define a qualified inquiry, and track it to closed business. Likes are supporting signals.",
+    category: 'Social Media Strategy',
+  },
+  {
     title: "What a Fractional CMO Does for a B2B or Tech Company",
     slug: 'fractional-cmo-for-b2b-and-tech-companies',
     seoTitle: "Fractional CMO for B2B and Tech Companies",
