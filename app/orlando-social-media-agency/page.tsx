@@ -510,7 +510,7 @@ export default function OrlandoLandingPage() {
       <CTASection
         headline="Talk to the team that would run it."
         body="A 30 minute working session about your business. No deck, and no proposal until we know it is a fit."
-        ctaLabel="Book a working session →"
+        ctaLabel="Book a working session"
       />
     </>
   );

@@ -7,7 +7,6 @@ import { Footer } from '@/components/layout/Footer';
 import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
 import { StickyCtaButton } from '@/components/ui/StickyCtaButton';
 import { ExitIntentBar } from '@/components/ui/ExitIntentBar';
-import { StockTicker } from '@/components/ui/StockTicker';
 import { Analytics } from '@/components/layout/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { FACTS } from '@/lib/site-facts';
@@ -310,7 +309,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {/* spacer so the fixed stock ticker doesn't obscure the footer */}
         <div aria-hidden className="h-8" />
-        <StockTicker />
         <StickyCtaButton />
         <ExitIntentBar />
         <Analytics />

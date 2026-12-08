@@ -228,7 +228,7 @@ export function BlogPageContent() {
                       className="transition-colors group-hover:text-accent-light"
                       style={{ color: 'var(--color-accent)' }}
                     >
-                      Read →
+                      Read
                     </span>
                   </div>
                 </div>
@@ -256,7 +256,7 @@ export function BlogPageContent() {
             </p>
             <div className="mt-8 flex flex-col items-center gap-3">
               <MagneticButton href="/contact" variant="primary" size="large">
-                Start a Conversation →
+                Start a Conversation
               </MagneticButton>
               <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">
                 Typical response: same day

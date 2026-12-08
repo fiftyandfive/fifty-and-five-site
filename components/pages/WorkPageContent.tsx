@@ -87,7 +87,7 @@ export function WorkPageContent() {
                             aria-hidden
                             className="transition-transform duration-300 group-hover:translate-x-0.5"
                           >
-                            →
+                           
                           </span>
                         </div>
                       </div>
@@ -111,7 +111,7 @@ export function WorkPageContent() {
           </p>
           <div className="mt-8 flex flex-col items-center gap-3">
             <MagneticButton href="/contact" variant="primary" size="large">
-              Talk to our founder about your brand →
+              Talk to our founder about your brand
             </MagneticButton>
             <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">
               Typical response: same day

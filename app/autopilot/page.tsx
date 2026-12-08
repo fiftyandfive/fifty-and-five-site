@@ -229,7 +229,7 @@ export default function AutopilotPage() {
                     : 'border-[#C41E3A] text-[#C41E3A] bg-transparent hover:bg-[#C41E3A] hover:text-[#fffef7]'
                 }`}
               >
-                Subscribe →
+                Subscribe
               </a>
             </div>
           ))}
@@ -311,7 +311,7 @@ export default function AutopilotPage() {
             rel="noopener noreferrer"
             className="mt-5 block text-center ap-mono text-[10px] tracking-[0.14em] uppercase font-semibold py-2.5 rounded border border-[#C41E3A] text-[#C41E3A] bg-transparent hover:bg-[#C41E3A] hover:text-[#fffef7] transition-colors"
           >
-            Buy the Audit →
+            Buy the Audit
           </a>
         </div>
 

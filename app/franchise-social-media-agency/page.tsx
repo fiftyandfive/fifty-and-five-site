@@ -510,7 +510,7 @@ export default function FranchisePage() {
       <CTASection
         headline="Let's talk about your franchise."
         body="A conversation about your multi-location brand. No proposal until we know it's a fit."
-        ctaLabel="Talk to our founder →"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

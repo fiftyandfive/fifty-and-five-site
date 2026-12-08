@@ -332,7 +332,7 @@ export default function WaysToWorkPage() {
       <CTASection
         headline="Not sure which door?"
         body="A 30-minute call. Your numbers, your bottleneck, and which door fits. No deck, no pressure."
-        ctaLabel="Start a conversation →"
+        ctaLabel="Start a conversation"
       />
     </>
   );

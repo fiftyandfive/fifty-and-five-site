@@ -211,7 +211,7 @@ export default function FractionalCmoPage() {
               size="large"
               trackName="Fractional CMO Hero CTA"
             >
-              Book a working session →
+              Book a working session
             </MagneticButton>
             <MagneticButton
               href="/audit"
@@ -423,7 +423,7 @@ export default function FractionalCmoPage() {
                     aria-hidden
                     className="transition-transform duration-300 group-hover:translate-x-0.5"
                   >
-                    →
+                   
                   </span>
                 </div>
               </GlassCard>
@@ -456,7 +456,7 @@ export default function FractionalCmoPage() {
                     aria-hidden
                     className="transition-transform duration-300 group-hover:translate-x-0.5"
                   >
-                    →
+                   
                   </span>
                 </div>
               </GlassCard>
@@ -755,7 +755,7 @@ export default function FractionalCmoPage() {
             size="large"
             trackName="Fractional CMO Close CTA"
           >
-            Book a working session →
+            Book a working session
           </MagneticButton>
           <Link href="/audit" className="text-meta text-accent hover:text-accent-light underline underline-offset-2">
             Not ready for a call? Start with a free brand audit

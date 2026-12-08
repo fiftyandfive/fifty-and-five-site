@@ -129,7 +129,7 @@ export function Navigation() {
                 transition={{ delay: 0.3, duration: 0.4 }}
               >
                 <MagneticButton href="/contact" variant="primary" size="large" className="w-full">
-                  Let&rsquo;s Talk →
+                  Let&rsquo;s Talk
                 </MagneticButton>
               </motion.div>
             </div>

@@ -12,6 +12,24 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { CTASection } from '@/components/layout/CTASection';
 import { ProseSections } from '@/components/ui/ProseSection';
 
+// Our own campaign photography (public/images/work). Only real work is shown
+// here; case studies without a real photo open with the receipt instead.
+const REAL_WORK: Record<string, { src: string; alt: string; pos: string }> = {
+  'blaze-pizza': { src: '/images/work/lebron-blaze.jpg', alt: 'LeBron James carrying Blaze Pizza boxes', pos: 'center 25%' },
+  'kendall-jackson': { src: '/images/work/kendall-jackson-breckenridge-lifestyle.jpg', alt: 'Kendall-Jackson winter shoot in Breckenridge', pos: 'center' },
+  'resorts-world': { src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', pos: 'center 30%' },
+  'enterprise-holdings': { src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', pos: 'center' },
+  barsha: { src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', pos: '100% center' },
+};
+
+// The first metric, split into a large number and the sentence that explains it.
+function toReceipt(metric?: string) {
+  if (!metric) return null;
+  const m = metric.match(/^(~?[$]?[\d.,]+[%xXkKmM+]*\+?)\s+(.*)$/);
+  if (m) return { big: m[1], rest: m[2] };
+  return { big: '', rest: metric };
+}
+
 export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }));
 }
@@ -57,7 +75,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   const nextHex = VERTICAL_COLOR_HEX[next.verticalColor];
 
   const caseIndex = CASE_STUDIES.findIndex((c) => c.slug === cs.slug);
-  const caseNumber = String(caseIndex + 1).padStart(2, '0');
+  const receipt = toReceipt(cs.metrics?.[0]);
 
   // Three more studies, cycling from the one after `next` so this block never
   // just repeats the Next card above it.
@@ -101,27 +119,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           }),
         }}
       />
-      {/* HERO */}
-      <section
-        className="relative overflow-hidden pt-36 md:pt-44 pb-20 md:pb-28"
-        style={{
-          background: `linear-gradient(180deg, ${hex}20 0%, ${hex}08 40%, var(--color-bg-primary) 100%)`,
-        }}
-      >
-        <div
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(ellipse at 20% -20%, ${hex}40 0%, transparent 50%)`,
-            filter: 'blur(60px)',
-          }}
-        />
-        <div className="relative container-edge">
-          <Link
-            href="/work"
-            className="font-mono text-caption uppercase text-text-tertiary tracking-[0.15em] hover:text-text-primary"
-          >
-            ← Back to work
+      {/* HERO: real work first, then the receipt */}
+      <section className="pt-32 md:pt-40 pb-16 md:pb-20">
+        <div className="container-edge max-w-[1280px]">
+          <Link href="/work" className="text-[15px] text-text-tertiary hover:text-text-primary underline underline-offset-4">
+            Back to work
           </Link>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
@@ -131,11 +133,30 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             as="h1"
             text={cs.client}
             className="mt-6 font-serif text-display tracking-[-0.03em]"
-            stagger={0.04}
           />
-          <SimpleReveal delay={0.3}>
-            <p className="mt-6 text-body-lg text-text-secondary max-w-3xl">{cs.tagline}</p>
-          </SimpleReveal>
+          <p className="mt-6 text-body-lg text-text-secondary max-w-3xl">{cs.tagline}</p>
+
+          {REAL_WORK[cs.slug] && (
+            <figure className="case-hero mt-12">
+              <Image
+                src={REAL_WORK[cs.slug].src}
+                alt={REAL_WORK[cs.slug].alt}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                style={{ objectFit: 'cover', objectPosition: REAL_WORK[cs.slug].pos }}
+              />
+            </figure>
+          )}
+
+          {receipt && (
+            <div className="case-receipt">
+              <div>
+                <b>{receipt.big}</b>
+                <span>{receipt.rest}</span>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -143,19 +164,6 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       <section className="container-edge pb-28 md:pb-36">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 lg:gap-16">
           <article className="max-w-[680px] text-[18px] leading-[1.75] text-text-primary/90">
-            <SimpleReveal>
-              <div className="mb-16 flex items-stretch overflow-hidden rounded-glass border border-glass-border bg-bg-secondary">
-                <div className="w-1 shrink-0" style={{ background: hex }} aria-hidden />
-                <div className="flex flex-1 items-center justify-between gap-4 px-5 py-3.5">
-                  <span className="font-mono text-caption uppercase tracking-[0.18em] text-text-tertiary">
-                    Case {caseNumber}
-                  </span>
-                  <span className="font-mono text-caption uppercase tracking-[0.18em] text-text-secondary">
-                    {cs.verticalLabel}
-                  </span>
-                </div>
-              </div>
-            </SimpleReveal>
 
             {cs.metrics && cs.metrics.length > 0 && (
               <SimpleReveal>
@@ -237,7 +245,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 </dl>
                 <div className="mt-8">
                   <MagneticButton href="/contact" variant="primary" size="small" className="w-full">
-                    Start a Similar Project →
+                    Start a Similar Project
                   </MagneticButton>
                 </div>
               </GlassCard>
@@ -256,7 +264,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             href="/work"
             className="font-mono text-meta uppercase tracking-[0.1em] text-accent hover:text-accent-light"
           >
-            View all →
+            View all
           </Link>
         </div>
         <Link href={`/work/${next.slug}`} className="block group">
@@ -282,7 +290,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                     aria-hidden
                     className="transition-transform duration-300 group-hover:translate-x-0.5"
                   >
-                    →
+                   
                   </span>
                 </div>
               </div>
@@ -321,7 +329,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                         aria-hidden
                         className="transition-transform duration-300 group-hover:translate-x-0.5"
                       >
-                        →
+                       
                       </span>
                     </div>
                   </div>

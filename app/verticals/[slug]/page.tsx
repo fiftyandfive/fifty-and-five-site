@@ -239,7 +239,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
                           aria-hidden
                           className="transition-transform duration-300 group-hover:translate-x-0.5"
                         >
-                          →
+                         
                         </span>
                       </div>
                     </div>
@@ -322,7 +322,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
                       aria-hidden
                       className="transition-transform duration-300 group-hover:translate-x-0.5"
                     >
-                      →
+                     
                     </span>
                   </div>
                 </GlassCard>
@@ -379,7 +379,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
       <CTASection
         headline={`Run social for ${v.shortLabel.toLowerCase()}?`}
         body="Book a 30-min working session — no pitch deck, no proposal until we know it's a fit."
-        ctaLabel={`Get a ${v.shortLabel.toLowerCase()} social strategy →`}
+        ctaLabel={`Get a ${v.shortLabel.toLowerCase()} social strategy`}
       />
     </>
   );

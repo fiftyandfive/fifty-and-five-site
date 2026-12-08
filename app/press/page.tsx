@@ -244,7 +244,7 @@ export default function PressPage() {
       <CTASection
         headline="Want to work with us?"
         body="Senior-led social media management for brands that take it seriously."
-        ctaLabel="Talk to our founder →"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

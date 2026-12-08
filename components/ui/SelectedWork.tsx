@@ -54,7 +54,7 @@ export function SelectedWork() {
               color: 'var(--color-accent-light)',
             }}
           >
-            View all work →
+            View all work
           </Link>
         </div>
 

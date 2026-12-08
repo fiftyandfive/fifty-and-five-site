@@ -420,3 +420,34 @@ body {
     margin: 3.5rem 0;
   }
 }
+
+/* ===== Sitewide editorial pass, 2026-12 =====
+   Matches the redesigned homepage: Inter headings with weight and tight
+   tracking, Georgia body copy, ruled lists instead of boxed cards, labels in
+   sentence case, one navy close. Copy and markup are untouched. */
+:root { --ed-cardinal: #C41E3A; --ed-navy: #101731; --ed-rule: #D8D5CA; }
+.font-serif { font-weight: 620; letter-spacing: -0.03em; }
+main :where(p:not(.font-mono):not(.font-sans)) { font-family: Georgia, 'Times New Roman', serif; }
+.font-mono.uppercase { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 550; }
+.glass { background: transparent; border: 0; border-top: 1px solid #000; border-radius: 0; box-shadow: none; }
+.glass.p-8, .glass.p-7, .glass.p-6 { padding: 26px 0 8px; }
+.rounded-glass, .rounded-\[12px\] { border-radius: 2px; }
+.cta-close { background: var(--ed-navy); color: #FFFEF7; }
+.cta-close__title { font-family: var(--font-sans); font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 620; margin: 0; max-width: 15ch; text-wrap: balance; }
+.cta-close__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 40px; }
+.cta-close .cta-close__body { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 1.55; color: #C8CBDA; margin: 0; max-width: 30em; }
+.cta-close .cta-close__note { margin-top: 28px; font-family: var(--font-sans); font-size: 15px; color: #9CA2BC; }
+.cta-close__note a { color: #F2808F; text-decoration: underline; text-underline-offset: 4px; }
+.case-hero { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; margin: 48px 0 0; }
+.case-receipt { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 5vw, 72px); margin-top: 44px; align-items: start; }
+.case-receipt b { display: block; font-size: clamp(56px, 8vw, 112px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 650; color: var(--ed-cardinal); }
+.case-receipt span { display: block; margin-top: 12px; font-size: 19px; font-weight: 550; max-width: 26ch; }
+.case-receipt dl { margin: 0; border-top: 1px solid #000; }
+.case-receipt dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ed-rule); font-size: 15px; }
+.case-receipt dt { color: #666; }
+.case-receipt dd { margin: 0; }
+@media (max-width: 760px) { .case-receipt { grid-template-columns: 1fr; } .case-hero { aspect-ratio: 4 / 3; } }
+
+.cta-close a { white-space: normal; max-width: 100%; text-align: center; }
+/* Colour bars on cards read as template chrome; the vertical pill already carries the colour. */
+.w-1\.5.shrink-0.self-stretch, .w-1.shrink-0[aria-hidden] { display: none; }
