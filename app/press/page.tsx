@@ -53,7 +53,7 @@ const PRESS_MENTIONS = [
     source: 'Crunchbase',
     title: 'Fifty & Five Company Profile',
     description:
-      'Company profile tracking 18 years of operation, Orlando HQ, and social media management focus.',
+      `Company profile tracking ${FACTS.yearsOperating} years of operation, Orlando HQ, and social media management focus.`,
     url: 'https://www.crunchbase.com/organization/fifty-five-6144',
     type: 'Directory' as const,
     date: 'Ongoing',
@@ -120,7 +120,7 @@ export default function PressPage() {
         <SimpleReveal delay={0.2}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
             Media mentions, verified reviews, and expert commentary from
-            18 years of managing social for 222+ brands.
+            {FACTS.yearsOperating} years of managing social for 222+ brands.
           </p>
         </SimpleReveal>
       </section>

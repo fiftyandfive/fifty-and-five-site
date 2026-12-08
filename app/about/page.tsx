@@ -178,14 +178,14 @@ export default function AboutPage() {
               locations. Enterprise Holdings. Resorts World. Hong Kong Tourism Board.
             </p>
             <p>
-              222 clients across 18 years isn&rsquo;t a number we chase. It&rsquo;s what happens
+              222 brands across {FACTS.yearsOperating} years isn&rsquo;t a number we chase. It&rsquo;s what happens
               when you build an operating system that transfers across industries&nbsp;&mdash; and
               pair senior judgment with the leverage of AI.
             </p>
 
             <blockquote className="border-l-2 border-accent/50 pl-6 italic text-text-primary">
               &ldquo;I built this agency because I wanted to do the work myself&nbsp;&mdash; not
-              manage people doing it. That&rsquo;s still true 18 years later. AI made it possible
+              manage people doing it. That&rsquo;s still true {FACTS.yearsOperating} years later. AI made it possible
               to scale that model without adding layers between me and the client.&rdquo;
               <footer className="mt-3 not-italic font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
                 &mdash; Lucas Vandenberg, Founding Principal
@@ -252,7 +252,7 @@ export default function AboutPage() {
           A handful of agencies were early to social&nbsp;&mdash; Ignite Social Media (2007),
           Likeable Media (2008), Attention (2007). What makes Fifty &amp; Five distinct is that
           social was the entire blueprint from day one. No pivot, no rebrand, no second act.
-          Just 18 years of compounding in a single discipline.
+          Just {FACTS.yearsOperating} years of compounding in a single discipline.
         </p>
       </section>
 

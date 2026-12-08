@@ -15,7 +15,7 @@ import { FACTS } from '@/lib/site-facts';
 export const metadata: Metadata = {
   metadataBase: new URL('https://fiftyandfive.com'),
   title: {
-    default: 'Fifty & Five | Marketing Leadership + Execution Since 2008',
+    default: 'Social Media Agency & Fractional CMO in Orlando | Fifty & Five',
     template: '%s | Fifty & Five',
   },
   alternates: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description: 'CMO strategy. Agency execution. ROI you can defend. Marketing for 222 brands across five continents since 2008. Retainers from $4,000/mo.',
   openGraph: {
     type: 'website',
-    title: 'Fifty & Five | Senior Marketing Leadership + Execution | 222 Brands Since 2008',
+    title: 'Social Media Agency & Fractional CMO in Orlando | Fifty & Five',
     description:
       'CMO strategy. Agency execution. ROI you can defend. Marketing for 222 brands across five continents since 2008. Retainers from $4,000/mo.',
     url: 'https://fiftyandfive.com',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fifty & Five | Senior Marketing Leadership + Execution | 222 Brands Since 2008',
+    title: 'Social Media Agency & Fractional CMO in Orlando | Fifty & Five',
     description: 'CMO strategy. Agency execution. ROI you can defend. Marketing for 222 brands across five continents since 2008. Retainers from $4,000/mo.',
   },
   icons: {

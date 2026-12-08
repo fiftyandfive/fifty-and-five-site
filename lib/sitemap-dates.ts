@@ -45,13 +45,13 @@ export const ROUTE_DEPS: Record<string, string[]> = {
 
 /** Last substantive content change per static route. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-11-02',
+  '/': '2026-12-08',
   '/work': '2026-11-02',
   '/services': '2026-11-02',
   '/fractional-cmo': '2026-11-02',
   '/ways-to-work': '2026-11-02',
   '/audit': '2026-11-02',
-  '/about': '2026-09-24',
+  '/about': '2026-12-08',
   '/contact': '2026-11-02',
   '/blog': '2026-11-30',
   '/orlando-social-media-agency': '2026-11-02',
@@ -61,7 +61,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/hospitality-social-media-agency': '2026-11-02',
   '/wine-social-media-marketing-agency': '2026-11-02',
   '/wine-us-market-entry': '2026-11-02',
-  '/press': '2026-09-15',
+  '/press': '2026-12-08',
   '/audit-checklist': '2026-09-15',
   '/privacy': '2026-09-24',
   '/terms': '2026-09-24',

@@ -1,26 +1,17 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { FACTS } from '@/lib/site-facts';
-import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
-import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
-import { PlatformGraveyard } from '@/components/ui/PlatformGraveyard';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { TiltCard } from '@/components/ui/TiltCard';
-import { DurationBadge, VerticalPill } from '@/components/ui/DurationBadge';
-import { CTASection } from '@/components/layout/CTASection';
-import { ReceiptsDashboard } from '@/components/ui/ReceiptsDashboard';
-import { TypewriterHero } from '@/components/ui/TypewriterHero';
-import { BrandMarquee } from '@/components/ui/BrandMarquee';
-import { SelectedWork } from '@/components/ui/SelectedWork';
-import { VERTICAL_COLOR_HEX, getCaseStudy } from '@/lib/data/caseStudies';
+import { SITE } from '@/lib/constants';
 import { VERTICALS } from '@/lib/data/verticals';
+import { ClutchProof } from '@/components/ui/ClutchProof';
+import { MagneticButton } from '@/components/ui/MagneticButton';
+import s from './home.module.css';
 
 const VERTICAL_NAMES = VERTICALS.map((v) => v.name).join(', ');
+const YEARS = FACTS.yearsOperating;
 
 // Rendered visibly near the foot of the page and as FAQPage schema from this
-// one array. Corrections from the previous hidden version: the vertical list
-// now comes from the vertical data (it named Education, which is not one of
-// the twelve), and the "one of the only boutique agencies" claim is replaced
-// with what the client list actually shows.
+// one array, so the markup always describes questions a visitor can read.
 const HOME_FAQS = [
   {
     q: 'What is Fifty & Five?',
@@ -32,7 +23,7 @@ const HOME_FAQS = [
   },
   {
     q: 'How long has Fifty & Five been in business?',
-    a: 'Fifty & Five was founded in 2008 by Lucas Vandenberg, which makes 18 years, and has retained some clients, including Mezzacorona, for over a decade.',
+    a: `Fifty & Five was founded in 2008 by Lucas Vandenberg, which makes ${YEARS} years, and has retained some clients, including Mezzacorona, for over a decade.`,
   },
   {
     q: 'What industries does Fifty & Five specialize in?',
@@ -40,7 +31,7 @@ const HOME_FAQS = [
   },
   {
     q: 'How much does Fifty & Five charge?',
-    a: 'New retainers start at $4,000/mo. Fractional CMO seats are priced separately and scoped to the function, not the deliverable.',
+    a: 'New retainers start at $4,000/mo. Fractional CMO engagements start at $4,000/mo, month to month, and are scoped to the function, not the deliverable.',
   },
   {
     q: 'What makes Fifty & Five different from other social media agencies?',
@@ -60,12 +51,58 @@ const HOME_FAQS = [
   },
 ];
 
-export default function HomePage() {
-  const featuredSlugs = ['blaze-pizza', 'resorts-world', 'kendall-jackson', 'enterprise-holdings'];
-  const featured = featuredSlugs.map((s) => getCaseStudy(s)!).filter(Boolean);
+// Real campaign photography from /public/images/work (see _MANIFEST.md).
+const FEED = [
+  { src: '/images/work/lebron-blaze.jpg', pos: 'center 22%', contain: false, loc: 'Los Angeles, California', cap: 'Blaze Pizza with LeBron James. Ten years, day zero to 300+ locations.', alt: 'LeBron James carrying Blaze Pizza boxes' },
+  { src: '/images/work/resorts-world-lil-jon.jpg', pos: 'center', contain: true, loc: 'Resorts World Bimini', cap: 'Lil Jon concert sweepstakes for Resorts World Bimini.', alt: 'Resorts World Bimini Lil Jon concert sweepstakes post' },
+  { src: '/images/work/kendall-jackson-breckenridge-02.jpg', pos: 'center', contain: false, loc: 'Breckenridge, Colorado', cap: 'Kendall-Jackson, holidays in Breckenridge.', alt: 'Kendall-Jackson wine on a Breckenridge winter balcony' },
+  { src: '/images/work/barsha.png', pos: 'center', contain: false, loc: 'Barsha', cap: 'Barsha. LA Times 101 Best Restaurants, two years running.', alt: 'Barsha plated prawns with wine' },
+];
 
+const WORK = [
+  { href: '/work/blaze-pizza', src: '/images/work/lebron-blaze.jpg', alt: 'LeBron James carrying Blaze Pizza boxes', title: 'Blaze Pizza with LeBron James', sub: 'Los Angeles, California', pos: 'center 22%', tall: true },
+  { href: '/work/kendall-jackson', src: '/images/work/kendall-jackson-breckenridge-01.jpg', alt: 'Kendall-Jackson Breckenridge winter shoot', title: 'Kendall-Jackson', sub: 'Breckenridge, Colorado', pos: 'center' },
+  { href: '/work/barsha', src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: 'center' },
+  { href: '/work/resorts-world', src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', title: 'Resorts World', sub: 'Lil Jon sweepstakes, Bimini', pos: '50% 30%' },
+  { href: '/work/enterprise-holdings', src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', title: 'Enterprise', sub: 'Automotive', pos: 'center' },
+];
+
+// Timeline positions: (year - 2008) / 18.9 of the width.
+const PLATFORMS = [
+  { name: 'Instagram', left: 10.6, live: true },
+  { name: 'Google+', left: 15.9, width: 42.3, end: 'shut down 2019' },
+  { name: 'Vine', left: 26.5, width: 21.2, end: 'shut down 2017' },
+  { name: 'Periscope', left: 37, width: 31.7, end: 'shut down 2021' },
+];
+const AXIS = [2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
+
+const VOICES = [
+  { href: '/work/barsha', head: 'LA Times Top 101, 2 years running', sub: 'Plus BuzzFeed, Thrillist, NBC LA. All organic.', name: 'Lenora Marouani', title: 'Co-Owner, Barsha', img: '/images/testimonials/lenora-marouani.jpg' },
+  { href: '/work/streetstrider', head: 'Influencer engine from zero', sub: 'Natalie Jill, Olympic medalists, 100+ creator deals.', name: 'Matt Kemper', title: 'CMO, StreetStrider', img: '/images/testimonials/matt-kemper.jpg' },
+  { href: '/work/blaze-pizza', head: 'Day zero to 300+ locations', sub: '10 years. 600+ daily messages. LeBron and Schwarzenegger integrations.', name: 'Jerry Shen', title: 'Director of Digital Growth, Blaze Pizza', img: '/images/testimonials/jerry-shen.jpg' },
+];
+
+const CMO_MENU = [
+  { when: 'Every month', what: 'A 60 to 90 minute strategy session. Not a status meeting.' },
+  { when: 'Every month', what: 'A written Marketing Command Brief: what moved, what I’m flagging, what’s next.' },
+  { when: 'Every month', what: 'One prioritized strategic recommendation, scoped and ready to execute.' },
+  { when: 'On call', what: 'Direct text access to me. Not a support queue.' },
+];
+
+function Icons() {
   return (
     <>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M12 20s-7-4.3-9-8.4C1.4 8.5 3.2 5 6.6 5c2 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.4 5 17.4 5c3.4 0 5.2 3.5 3.6 6.6C19 15.7 12 20 12 20z" /></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4.5l-.9 3.6A8 8 0 0 1 20 12z" /></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M21 4 3 11l7 2 2 7z" /></svg>
+    </>
+  );
+}
+
+export default function HomePage() {
+  const feed = [...FEED, FEED[0]];
+  return (
+    <div className={s.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -80,327 +117,275 @@ export default function HomePage() {
           }),
         }}
       />
+
       {/* HERO */}
-      <TypewriterHero />
-
-      {/* PROOF STRIP: historical duration proof, not current-client claims */}
-      <section className="container-edge py-10 md:py-12 border-t border-glass-border">
-        <SimpleReveal y={8} duration={0.4} margin="-30%">
-          <p className="text-body-lg text-text-primary max-w-4xl leading-[1.65]">
-            Fifty &amp; Five is a senior-led social media and marketing agency based in Orlando,
-            Florida. Brands hire us for social media strategy, management, content, community,
-            and paid social, and for marketing leadership when they need someone to own the plan.
-            Hiring close to home? See{' '}
-            <Link href="/orlando-social-media-agency" className="text-accent hover:text-accent-light underline underline-offset-2">
-              social media management in Orlando
-            </Link>
-            .
-          </p>
-          <p className="mt-5 text-body text-text-secondary max-w-4xl leading-[1.7]">
-            Blaze Pizza, a ten-year national program. Gruppo Mezzacorona, ten years across five
-            portfolio brands. Enterprise Holdings, six brands across the US and LATAM.
-          </p>
-          <p className="mt-2 font-mono text-caption uppercase text-text-tertiary tracking-[0.14em]">
-            Most agencies sell projects. We sell durations.
-          </p>
-        </SimpleReveal>
-      </section>
-
-      {/* BIG-BRAND MARQUEE */}
-      <BrandMarquee />
-
-      {/* STATS BAR */}
-      <section className="container-edge py-28 md:py-36">
-        <SimpleReveal y={8} duration={0.4} margin="-30%">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6 text-center">
-            <Stat value={222} suffix="+" label="Brands Managed" />
-            <div>
-              <div className="font-serif text-[clamp(48px,7vw,84px)] leading-none tracking-[-0.03em] text-text-primary">
-                <AnimatedCounter target={5} />
-              </div>
-              <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-                Continents · 40+ Countries
-              </div>
-            </div>
-            <Stat value={18} label="Years Social-First" />
-            <div>
-              <div className="font-serif text-[clamp(48px,7vw,84px)] leading-none tracking-[-0.03em] text-text-primary">
-                3+
-              </div>
-              <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-                Avg. Retainer Length (Yrs)
-              </div>
-            </div>
-          </div>
-        </SimpleReveal>
-      </section>
-
-      {/* PATTERN RECOGNITION — positioning statement */}
-      <section className="container-edge py-20 md:py-28">
-        <SimpleReveal y={10} duration={0.5}>
-          <p className="font-serif text-h2 md:text-h1 tracking-[-0.02em] text-text-primary max-w-4xl leading-[1.15]">
-            Eighteen years. 222 brands. Five continents. Whatever&rsquo;s in front of you,
-            we&rsquo;ve seen its shape before, and we&rsquo;ve seen how it goes wrong.
-          </p>
-        </SimpleReveal>
-        <SimpleReveal y={10} duration={0.5} delay={0.1}>
-          <p className="mt-6 text-body-lg text-text-secondary max-w-2xl leading-[1.7]">
-            That&rsquo;s what you&rsquo;re buying. Not a title. Pattern recognition.
-          </p>
-        </SimpleReveal>
-      </section>
-
-      {/* SELECTED WORK — creative proof */}
-      <SelectedWork />
-
-      {/* PLATFORMS WE'VE OUTLASTED */}
-      <PlatformGraveyard />
-
-      {/* THE RECEIPTS ROW — Duration depth */}
-      <section className="container-edge py-24 md:py-32">
-        <div className="max-w-3xl">
-          <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            The moat
-          </div>
-          <AnimatedHeadline
-            as="h2"
-            text={'Most agencies sell projects.\nWe sell durations.'}
-            className="mt-4 font-serif text-h2 tracking-[-0.02em]"
-          />
-          <SimpleReveal delay={0.15}>
-            <p className="mt-6 text-body-lg text-text-secondary leading-[1.6] max-w-2xl">
-              When we take a brand on, we don&rsquo;t show up for a quarter&nbsp;&mdash; we show up for a
-              decade. Once we hold the brand voice, the calendar cadence, the asset library, and the
-              institutional memory of which campaigns worked and why, replacing us costs the client
-              6&ndash;9 months of rebuild risk.
-            </p>
-          </SimpleReveal>
-          <SimpleReveal delay={0.25}>
-            <p className="mt-4 text-body text-text-tertiary leading-[1.7]">
-              That&rsquo;s why our retainers run long. Most of our clients are 3+ year partnerships.
-              The longest run more than ten.
-            </p>
-          </SimpleReveal>
-        </div>
-
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
-          <SimpleReveal delay={0.0}>
-            <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
-                10 yrs
-              </div>
-              <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
-                Blaze Pizza
-              </h3>
-              <p className="mt-3 text-body text-text-secondary">
-                National restaurant program. Built and ran the social layer during Blaze&rsquo;s rise
-                to one of the fastest-growing chains in U.S. history.
-              </p>
-            </GlassCard>
-          </SimpleReveal>
-
-          <SimpleReveal delay={0.1}>
-            <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
-                10 yrs
-              </div>
-              <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
-                Mezzacorona
-              </h3>
-              <p className="mt-3 text-body text-text-secondary">
-                Italian wine portfolio. ~1M followers added across the portfolio over a decade-long
-                partnership.
-              </p>
-            </GlassCard>
-          </SimpleReveal>
-
-          <SimpleReveal delay={0.2}>
-            <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
-                34+
-              </div>
-              <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
-                Wine &amp; Spirits Brands
-              </h3>
-              <p className="mt-3 text-body text-text-secondary">
-                Across producers, distributors, and importers&nbsp;&mdash; the home vertical since 2008.
-              </p>
-            </GlassCard>
-          </SimpleReveal>
-        </div>
-      </section>
-
-      {/* RECEIPTS DASHBOARD */}
-      <ReceiptsDashboard />
-
-      {/* FEATURED WORK, BENTO GRID */}
-      <section className="container-edge py-24 md:py-32">
-        <div className="flex items-end justify-between gap-6 flex-wrap">
+      <header className={`${s.wrap} ${s.hero}`} aria-label="Fifty & Five, senior marketing leadership and execution since 2008">
+        <div className={s.heroGrid}>
           <div>
-            <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-              Selected Work
+            <p className={s.kicker}>
+              Senior-led Social Media Marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
+            </p>
+            <h1 className={s.h1}>We&rsquo;ve run marketing for 222 brands. Yours gets the senior team.</h1>
+            <p className={s.tagline} aria-hidden="true">
+              <span>CMO strategy.</span>
+              <span>Agency execution.</span>
+              <span>ROI you can defend.</span>
+            </p>
+            <p className={s.sub}>Lead the function, run the work, or both.</p>
+            <div className={s.ctas}>
+              <MagneticButton href={SITE.calendly} variant="primary" size="large" trackName="Hero CTA — Run the numbers">
+                Run the numbers
+              </MagneticButton>
+              <MagneticButton href="/work" variant="secondary" size="large" trackName="Hero CTA — See the work">
+                See the work
+              </MagneticButton>
+              <a className={s.audit} href="/audit">Get your free brand audit</a>
             </div>
-            <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em] max-w-3xl">
-              Campaigns for brands you know, built by the senior team that actually ran them.
-            </h2>
+            <ClutchProof className={s.clutch} />
           </div>
-          <Link
-            href="/work"
-            className="font-mono text-meta uppercase tracking-[0.1em] text-accent hover:text-accent-light transition-colors"
-          >
-            View all work →
-          </Link>
-        </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featured.map((cs, i) => {
-            const hex = VERTICAL_COLOR_HEX[cs.verticalColor] ?? '#C41E3A';
-            return (
-              <SimpleReveal key={cs.slug} delay={i * 0.08}>
-                <Link href={`/work/${cs.slug}`} className="block h-full group">
-                  <TiltCard tiltStrength={4} className="h-full">
-                    <GlassCard className="h-full flex overflow-hidden" padded={false}>
-                      <div
-                        className="w-1.5 shrink-0 self-stretch transition-all duration-300 group-hover:w-2"
-                        style={{ background: hex }}
-                        aria-hidden
-                      />
-                      <div className="flex-1 flex flex-col p-6">
-                        <div className="flex items-start justify-between gap-4">
-                          <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
-                          <DurationBadge>{cs.durationBadge}</DurationBadge>
+          <div className={s.stage} role="img" aria-label="The Fifty and Five Instagram feed scrolling through client work for Blaze Pizza, Resorts World, Kendall-Jackson and Barsha">
+            <div className={s.phone}>
+              <div className={s.screen}>
+                <div className={s.island} />
+                <div className={s.appbar}>
+                  fiftyandfive
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M12 20s-7-4.3-9-8.4C1.4 8.5 3.2 5 6.6 5c2 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.4 5 17.4 5c3.4 0 5.2 3.5 3.6 6.6C19 15.7 12 20 12 20z" /></svg>
+                </div>
+                <div className={s.feedwin} aria-hidden="true">
+                  <div className={s.feed}>
+                    {feed.map((p, i) => (
+                      <article className={s.post} key={i}>
+                        <div className={s.ph}>
+                          <div className={s.av}>F&amp;5</div>
+                          <div><b>fiftyandfive</b><span>{p.loc}</span></div>
                         </div>
-                        <h3 className="mt-7 font-serif text-[26px] leading-[1.1] tracking-[-0.02em]">
-                          {cs.client}
-                        </h3>
-                        <p className="mt-3 text-body text-text-secondary flex-1 line-clamp-3">{cs.tagline}</p>
-                        <div className="mt-5 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
-                          View Case Study
-                          <span
-                            aria-hidden
-                            className="transition-transform duration-300 group-hover:translate-x-0.5"
-                          >
-                            →
-                          </span>
+                        <div className={s.media}>
+                          <Image src={p.src} alt="" fill sizes="320px" priority={i === 0} style={{ objectFit: p.contain ? 'contain' : 'cover', objectPosition: p.pos }} />
                         </div>
-                      </div>
-                    </GlassCard>
-                  </TiltCard>
-                </Link>
-              </SimpleReveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* VERTICALS STRIP */}
-      <section className="container-edge py-24 md:py-32">
-        <div className="max-w-3xl">
-          <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            Verticals
-          </div>
-          <AnimatedHeadline
-            as="h2"
-            text="Deep expertise where it matters."
-            className="mt-4 font-serif text-h2 tracking-[-0.02em]"
-          />
-        </div>
-
-        <div className="mt-12 -mx-6 md:mx-0">
-          <div
-            className="
-              flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-6
-              md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:snap-none
-              lg:grid-cols-5
-            "
-          >
-            {VERTICALS.map((v, i) => (
-              <SimpleReveal
-                key={v.slug}
-                delay={(i % 5) * 0.06}
-                className="snap-start shrink-0 w-[82vw] sm:w-[60vw] md:w-auto"
-              >
-                <Link
-                  href={`/verticals/${v.slug}`}
-                  className="group relative block aspect-[4/3] w-full overflow-hidden transition-transform duration-300 will-change-transform hover:scale-[1.02] focus-visible:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  aria-label={`Explore ${v.name} vertical`}
-                  style={{
-                    background: `linear-gradient(135deg, var(--color-${v.colorKey}) 0%, var(--color-${v.colorKey}) 40%, rgba(0,0,0,0.55) 100%)`,
-                  }}
-                >
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 opacity-60 mix-blend-overlay"
-                    style={{
-                      background:
-                        'radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.25) 0%, transparent 55%)',
-                    }}
-                  />
-                  <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-6">
-                    <div className="flex items-start justify-between">
-                      <span className="font-mono text-[10px] md:text-caption uppercase tracking-[0.18em] text-white/80">
-                        {v.shortLabel}
-                      </span>
-                      <span
-                        aria-hidden
-                        className="font-mono text-[10px] md:text-caption uppercase tracking-[0.15em] text-white/70 transition-transform duration-300 group-hover:translate-x-0.5"
-                      >
-                        →
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-[20px] md:text-[22px] lg:text-[18px] xl:text-[20px] leading-[1.05] tracking-[-0.025em] text-white">
-                        {v.name}
-                      </h3>
-                    </div>
+                        <div className={s.act}><Icons /></div>
+                        <div className={s.cap}><b>fiftyandfive</b> {p.cap}</div>
+                      </article>
+                    ))}
                   </div>
-                </Link>
-              </SimpleReveal>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* PROOF STRIP, STATS, POSITIONING */}
+      <div className={s.wrap}>
+        <section className={s.proof}>
+          <div>
+            <p>
+              Fifty &amp; Five is a senior-led social media and marketing agency based in Orlando, Florida. Brands hire us for social
+              media strategy, management, content, community, and paid social, and for marketing leadership when they need someone
+              to own the plan. Hiring close to home? See{' '}
+              <Link href="/orlando-social-media-agency">social media management in Orlando</Link>.
+            </p>
+            <p className={s.small}>
+              Blaze Pizza, a ten-year national program. Gruppo Mezzacorona, ten years across five portfolio brands. Enterprise
+              Holdings, six brands across the US and LATAM.
+            </p>
+          </div>
+          <p className={s.brands}>
+            <b>Brands we&rsquo;ve worked with</b>
+            Warner Bros., Microsoft, SAP, Hasbro, Bain &amp; Company, Discovery Channel, Enterprise, Toys R Us, Resorts World,
+            Penfolds, Kendall-Jackson, Unilever, AutoNation, The Irvine Company, Blaze Pizza and Barsha.
+          </p>
+        </section>
+
+        <div className={s.stats}>
+          <div><b>{FACTS.brandsManaged}+</b><span>Brands managed</span></div>
+          <div><b>{FACTS.continents}</b><span>Continents, {FACTS.countries}+ countries</span></div>
+          <div><b>{YEARS}</b><span>Years social-first</span></div>
+          <div><b>{FACTS.avgRetainerYears}+</b><span>Average retainer length, in years</span></div>
+        </div>
+
+        <div className={s.pattern}>
+          <p>
+            {YEARS} years. 222 brands. Five continents. Whatever&rsquo;s in front of you, we&rsquo;ve seen its shape before, and
+            we&rsquo;ve seen how it goes wrong.
+          </p>
+          <p className={s.after}>That&rsquo;s what you&rsquo;re buying. Not a title. Pattern recognition.</p>
+        </div>
+      </div>
+
+      {/* SELECTED WORK */}
+      <section className={s.sec} id="work">
+        <div className={s.wrap}>
+          <div className={s.secHead}>
+            <h2 className={s.big}>Campaigns for brands you know, built by the senior team that actually ran them.</h2>
+            <p><Link className={s.more} href="/work">View all work</Link></p>
+          </div>
+          <div className={s.grid}>
+            {WORK.map((w) => (
+              <Link key={w.href} href={w.href} className={`${s.tile} ${w.tall ? s.tall : ''}`}>
+                <figure>
+                  <Image src={w.src} alt={w.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" style={{ objectFit: 'cover', objectPosition: w.pos }} />
+                  <figcaption><b>{w.title}</b><span>{w.sub}</span></figcaption>
+                </figure>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ: rendered from HOME_FAQS, the same array as the FAQPage schema
-          above, so the markup always describes questions a visitor can read. */}
-      <section className="container-edge py-20 md:py-28">
-        <div className="max-w-3xl">
-          <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            Frequently asked
-          </div>
-          <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
-            The questions people ask before the first call.
-          </h2>
+      {/* PLATFORMS WE'VE OUTLASTED */}
+      <section className={`${s.wrap} ${s.tl}`} aria-labelledby="tl">
+        <div className={s.tlHead}>
+          <h2 id="tl">Platforms we&rsquo;ve outlasted</h2>
+          <p>We started before Instagram. Here is what launched and shut down while we kept working.</p>
         </div>
-        <div className="mt-12 max-w-3xl space-y-5">
-          {HOME_FAQS.map((f) => (
-            <GlassCard key={f.q} className="p-7">
-              <h3 className="font-serif text-[22px] leading-[1.2] text-text-primary">{f.q}</h3>
-              <p className="mt-3 text-body text-text-secondary leading-[1.6]">{f.a}</p>
-            </GlassCard>
+        <div className={s.rows}>
+          <div className={`${s.row} ${s.ff}`}>
+            <span className={s.name}>Fifty &amp; Five</span>
+            <div className={s.bar} style={{ left: 0 }}><span className={s.end}>2008 to today</span></div>
+          </div>
+          {PLATFORMS.map((p) => (
+            <div className={s.row} key={p.name}>
+              <span className={s.name}>{p.name}</span>
+              <div
+                className={`${s.bar} ${p.live ? s.live : ''}`}
+                style={p.live ? { left: `${p.left}%`, right: 0 } : { left: `${p.left}%`, width: `${p.width}%` }}
+              >
+                {p.end && <span className={s.end}>{p.end}</span>}
+              </div>
+            </div>
           ))}
+          <div className={s.axis} aria-hidden="true">
+            {AXIS.map((y) => (
+              <span key={y} style={{ left: `${((y - 2008) / 18.9) * 100}%` }}>{y}</span>
+            ))}
+          </div>
+        </div>
+        <p className={s.gone}>
+          Also gone: Path, Meerkat, Orkut, Yik Yak, Peach, Ello, Friendster, Canary and Posterous. Twitter became X.
+        </p>
+      </section>
+
+      {/* THE MOAT + RECEIPTS */}
+      <section className={`${s.sec} ${s.warm}`}>
+        <div className={s.wrap}>
+          <div className={s.secHead}>
+            <h2 className={s.big}>Most of our clients stay three years or longer.</h2>
+            <p>
+              When we take a brand on, we don&rsquo;t show up for a quarter. We show up for a decade. Once we hold the brand voice,
+              the calendar cadence, the asset library, and the institutional memory of which campaigns worked and why, replacing
+              us costs the client 6 to 9 months of rebuild risk.
+            </p>
+          </div>
+          <table className={s.table}>
+            <tbody>
+              <tr><td className={s.client}>Blaze Pizza</td><td className={s.dur}>10 yrs</td><td className={s.what}>National restaurant program. Built and ran the social layer during Blaze&rsquo;s rise to one of the fastest-growing chains in U.S. history.</td></tr>
+              <tr><td className={s.client}>Mezzacorona</td><td className={s.dur}>10 yrs</td><td className={s.what}>Italian wine portfolio. ~1M followers added across the portfolio over a decade-long partnership.</td></tr>
+              <tr><td className={s.client}>Wine &amp; Spirits Brands</td><td className={s.dur}>{FACTS.wineSpiritsBrands}+</td><td className={s.what}>Across producers, distributors, and importers. The home vertical since 2008.</td></tr>
+            </tbody>
+          </table>
+
+          <div className={s.voices}>
+            {VOICES.map((v) => (
+              <Link key={v.name} href={v.href} className={s.voice}>
+                <b>{v.head}</b>
+                <p>{v.sub}</p>
+                <div className={s.who}>
+                  <Image src={v.img} alt="" width={44} height={44} />
+                  <div><strong>{v.name}</strong>{v.title}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FRACTIONAL CMO */}
+      <section className={s.sec} id="fractional-cmo">
+        <div className={s.wrap}>
+          <div className={s.secHead}>
+            <h2 className={s.big}>Fractional CMO</h2>
+            <p>
+              Senior marketing leadership for owner-operators doing $1M to $20M. We run the function and own the number, backed by{' '}
+              {FACTS.brandsManaged}+ brands.
+            </p>
+          </div>
+          <div className={s.cmoGrid}>
+            <div>
+              <ul className={s.menu}>
+                {CMO_MENU.map((m, i) => (
+                  <li key={i}><span>{m.when}</span>{m.what}</li>
+                ))}
+              </ul>
+              <div className={s.price}>
+                <div>
+                  <b>From $4,000/mo</b>
+                  <small>Month to month, 30 days notice. Projects priced separately.</small>
+                </div>
+                <Link className={s.btn} href="/fractional-cmo">See how it works</Link>
+              </div>
+            </div>
+            <div>
+              <Link className={s.case} href="/blog/we-made-their-ads-worse">
+                <b>We made their ads worse. Store revenue went up 156%.</b>
+                <p>A DTC apparel brand was underwater on every ad dollar. We fixed the revenue system instead of the ad account. Six weeks, same budget.</p>
+                <u>Read the case study</u>
+              </Link>
+              <Link className={s.case} href="/blog/landmark-contracting-website-rebuild-fractional-cmo">
+                <b>One lead in ten years. Four in the first two weeks.</b>
+                <p>A general contractor&rsquo;s decade-old site was the actual bottleneck, not ad spend or content volume. We rebuilt the site as the first move, and the results showed up in two weeks.</p>
+                <u>Read the case study</u>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* VERTICALS */}
+      <section className={`${s.sec} ${s.warm}`} aria-labelledby="vh">
+        <div className={s.wrap}>
+          <div className={s.secHead}>
+            <h2 className={s.big} id="vh">Deep expertise where it matters.</h2>
+            <p>{FACTS.verticals} verticals. Wine and spirits is the deepest, with {FACTS.wineSpiritsBrands} brands.</p>
+          </div>
+          <div className={s.verts}>
+            {VERTICALS.map((v) => (
+              <Link key={v.slug} href={`/verticals/${v.slug}`} aria-label={`Explore ${v.name} vertical`}>{v.name}</Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ: rendered from HOME_FAQS, the same array as the FAQPage schema above. */}
+      <section className={s.sec}>
+        <div className={s.wrap}>
+          <div className={s.secHead}>
+            <h2 className={s.big}>The questions people ask before the first call.</h2>
+            <p>Straight answers on who we are, where we are, what we charge and how we work.</p>
+          </div>
+          <div className={s.faq}>
+            {HOME_FAQS.map((f) => (
+              <div key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* THE CLOSE */}
-      <CTASection
-        headline="Ready to work with the team that's done this 222 times?"
-        body="Most agency relationships start with a pitch deck. Ours starts with a conversation. No proposals until we know it's a fit."
-        ctaLabel="See how we'd approach your brand →"
-      />
-    </>
-  );
-}
-
-function Stat({ value, suffix, label }: { value: number; suffix?: string; label: string }) {
-  return (
-    <div>
-      <div className="font-serif text-[clamp(48px,7vw,84px)] leading-none tracking-[-0.03em] text-text-primary">
-        <AnimatedCounter target={value} suffix={suffix} />
-      </div>
-      <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-        {label}
-      </div>
+      <section className={s.close}>
+        <div className={s.wrap}>
+          <h2>Ready to work with the team that&rsquo;s done this 222 times?</h2>
+          <div className={s.closeRow}>
+            <p>Most agency relationships start with a pitch deck. Ours starts with a conversation. No proposals until we know it&rsquo;s a fit.</p>
+            <MagneticButton href="/contact" variant="primary" size="large" trackName="Close CTA">
+              See how we&rsquo;d approach your brand
+            </MagneticButton>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

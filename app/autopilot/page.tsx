@@ -420,7 +420,7 @@ export default function AutopilotPage() {
             Senior-led since 2008 · Orlando, FL
           </div>
           <div className="ap-serif-italic text-[12px] text-text-tertiary max-w-[280px] md:text-right leading-[1.35]">
-            &ldquo;Built on too many glasses of wine and 18 years of strong
+            &ldquo;Built on too many glasses of wine and {FACTS.yearsOperating} years of strong
             opinions.&rdquo;
           </div>
         </div>
