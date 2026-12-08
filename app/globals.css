@@ -436,7 +436,8 @@ main :where(p:not(.font-mono):not(.font-sans)) { font-family: Georgia, 'Times Ne
 .cta-close__title { font-family: var(--font-sans); font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 620; margin: 0; max-width: 15ch; text-wrap: balance; }
 .cta-close__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 40px; }
 .cta-close .cta-close__body { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 1.55; color: #C8CBDA; margin: 0; max-width: 30em; }
-.cta-close .cta-close__note { margin-top: 28px; font-family: var(--font-sans); font-size: 15px; color: #9CA2BC; }
+.cta-close .cta-close__note { margin-top: 28px; font-family: var(--font-sans); font-size: 15px; color: #9CA2BC; display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; }
+.cta-close .cta-close__note p { font-family: var(--font-sans); margin: 0; }
 .cta-close__note a { color: #F2808F; text-decoration: underline; text-underline-offset: 4px; }
 .case-hero { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; margin: 48px 0 0; }
 .case-receipt { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 5vw, 72px); margin-top: 44px; align-items: start; }

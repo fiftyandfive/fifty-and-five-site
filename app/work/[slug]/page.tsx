@@ -75,6 +75,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   const nextHex = VERTICAL_COLOR_HEX[next.verticalColor];
 
   const caseIndex = CASE_STUDIES.findIndex((c) => c.slug === cs.slug);
+  const caseNumber = String(caseIndex + 1).padStart(2, '0');
   const receipt = toReceipt(cs.metrics?.[0]);
 
   // Three more studies, cycling from the one after `next` so this block never
@@ -128,6 +129,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
             <DurationBadge>{cs.durationBadge}</DurationBadge>
+            <span className="text-[15px] text-text-tertiary">Case {caseNumber}, {cs.verticalLabel}</span>
           </div>
           <AnimatedHeadline
             as="h1"
@@ -152,7 +154,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           {receipt && (
             <div className="case-receipt">
               <div>
-                <b>{receipt.big}</b>
+                {receipt.big && <b>{receipt.big}</b>}
                 <span>{receipt.rest}</span>
               </div>
             </div>

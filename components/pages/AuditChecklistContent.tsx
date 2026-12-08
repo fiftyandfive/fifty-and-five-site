@@ -8,7 +8,7 @@ const ITEMS = [
   { label: 'Content-market fit', detail: 'Pull your last 20 posts. How many would make a stranger follow you? Be honest.' },
   { label: 'Engagement ratio', detail: 'Divide comments + saves by impressions. Under 1%? Your content is being seen, not felt.' },
   { label: 'Competitor gap', detail: 'Find 3 competitors with higher engagement. What are they doing that you\'re not?' },
-  { label: 'Conversion path', detail: 'Follow the journey from post profile link landing page. Count the friction points.' },
+  { label: 'Conversion path', detail: 'Follow the journey from post → profile → link → landing page. Count the friction points.' },
   { label: 'Community pulse', detail: 'Check your last 50 DMs and comments. Are you responding within 2 hours?' },
   { label: 'Platform-content match', detail: 'Are you posting the same content everywhere? Each platform rewards different formats.' },
   { label: 'Content velocity', detail: 'How many posts per week vs. your top competitor? Volume isn\'t everything, but zero is zero.' },
@@ -193,7 +193,7 @@ export function AuditChecklistContent() {
               rel="noopener noreferrer"
               className="no-print inline-block rounded-full bg-accent text-white px-8 py-3 text-[15px] font-medium hover:bg-accent-light transition-colors glow-accent"
             >
-              Book a free 30-min audit call
+              Book a free 30-min audit call →
             </Link>
             <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">
               fiftyandfive.com · {SITE.phone.display}

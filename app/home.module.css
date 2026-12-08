@@ -232,3 +232,6 @@
 .closeNote a { color: #F2808F; text-underline-offset: 4px; }
 @media (max-width: 1000px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cases { grid-template-columns: 1fr; } .mend { display: inline; } }
+
+/* keep the hero Clutch line exactly as production (sitewide label rule excluded) */
+.page :global(.font-mono.uppercase) { text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; font-weight: inherit; }
