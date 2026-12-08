@@ -63,7 +63,7 @@ const FEED = [
 const WORK = [
   { href: '/work/blaze-pizza', src: '/images/work/lebron-blaze.jpg', alt: 'LeBron James carrying Blaze Pizza boxes', title: 'Blaze Pizza with LeBron James', sub: 'Los Angeles, California', pos: 'center 22%', tall: true },
   { href: '/work/kendall-jackson', src: '/images/work/kendall-jackson-breckenridge-01.jpg', alt: 'Kendall-Jackson Breckenridge winter shoot', title: 'Kendall-Jackson', sub: 'Breckenridge, Colorado', pos: 'center' },
-  { href: '/work/barsha', src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: '78% center' },
+  { href: '/work/barsha', src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: '100% center' },
   { href: '/work/resorts-world', src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', title: 'Resorts World', sub: 'Lil Jon sweepstakes, Bimini', pos: '50% 30%' },
   { href: '/work/enterprise-holdings', src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', title: 'Enterprise', sub: 'Automotive', pos: 'center' },
 ];
