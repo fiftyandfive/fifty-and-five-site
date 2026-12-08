@@ -119,7 +119,7 @@ export default function PressPage() {
         />
         <SimpleReveal delay={0.2}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
-            Media mentions, verified reviews, and expert commentary from
+            Media mentions, verified reviews, and expert commentary from{' '}
             {FACTS.yearsOperating} years of managing social for 222+ brands.
           </p>
         </SimpleReveal>

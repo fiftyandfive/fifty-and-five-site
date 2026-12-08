@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FACTS } from '@/lib/site-facts';
 import { SITE } from '@/lib/constants';
 import { VERTICALS } from '@/lib/data/verticals';
+import { getCaseStudy } from '@/lib/data/caseStudies';
 import { ClutchProof } from '@/components/ui/ClutchProof';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import s from './home.module.css';
@@ -56,13 +57,13 @@ const FEED = [
   { src: '/images/work/lebron-blaze.jpg', pos: 'center 22%', contain: false, loc: 'Los Angeles, California', cap: 'Blaze Pizza with LeBron James. Ten years, day zero to 300+ locations.', alt: 'LeBron James carrying Blaze Pizza boxes' },
   { src: '/images/work/resorts-world-lil-jon.jpg', pos: 'center', contain: true, loc: 'Resorts World Bimini', cap: 'Lil Jon concert sweepstakes for Resorts World Bimini.', alt: 'Resorts World Bimini Lil Jon concert sweepstakes post' },
   { src: '/images/work/kendall-jackson-breckenridge-02.jpg', pos: 'center', contain: false, loc: 'Breckenridge, Colorado', cap: 'Kendall-Jackson, holidays in Breckenridge.', alt: 'Kendall-Jackson wine on a Breckenridge winter balcony' },
-  { src: '/images/work/barsha.png', pos: 'center', contain: false, loc: 'Barsha', cap: 'Barsha. LA Times 101 Best Restaurants, two years running.', alt: 'Barsha plated prawns with wine' },
+  { src: '/images/work/barsha.png', pos: '96% center', contain: false, loc: 'Barsha', cap: 'Barsha. LA Times 101 Best Restaurants, two years running.', alt: 'Barsha plated prawns with wine' },
 ];
 
 const WORK = [
   { href: '/work/blaze-pizza', src: '/images/work/lebron-blaze.jpg', alt: 'LeBron James carrying Blaze Pizza boxes', title: 'Blaze Pizza with LeBron James', sub: 'Los Angeles, California', pos: 'center 22%', tall: true },
   { href: '/work/kendall-jackson', src: '/images/work/kendall-jackson-breckenridge-01.jpg', alt: 'Kendall-Jackson Breckenridge winter shoot', title: 'Kendall-Jackson', sub: 'Breckenridge, Colorado', pos: 'center' },
-  { href: '/work/barsha', src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: 'center' },
+  { href: '/work/barsha', src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: '78% center' },
   { href: '/work/resorts-world', src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', title: 'Resorts World', sub: 'Lil Jon sweepstakes, Bimini', pos: '50% 30%' },
   { href: '/work/enterprise-holdings', src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', title: 'Enterprise', sub: 'Automotive', pos: 'center' },
 ];
@@ -95,12 +96,16 @@ function Icons() {
       <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M12 20s-7-4.3-9-8.4C1.4 8.5 3.2 5 6.6 5c2 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.4 5 17.4 5c3.4 0 5.2 3.5 3.6 6.6C19 15.7 12 20 12 20z" /></svg>
       <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4.5l-.9 3.6A8 8 0 0 1 20 12z" /></svg>
       <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M21 4 3 11l7 2 2 7z" /></svg>
+      <svg className={s.save} viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" /></svg>
     </>
   );
 }
 
 export default function HomePage() {
   const feed = [...FEED, FEED[0]];
+  const featured = ['blaze-pizza', 'resorts-world', 'kendall-jackson', 'enterprise-holdings']
+    .map((slug) => getCaseStudy(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
   return (
     <div className={s.page}>
       <script
@@ -149,16 +154,25 @@ export default function HomePage() {
               <div className={s.screen}>
                 <div className={s.island} />
                 <div className={s.appbar}>
-                  fiftyandfive
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8" aria-hidden="true"><path d="M12 20s-7-4.3-9-8.4C1.4 8.5 3.2 5 6.6 5c2 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.4 5 17.4 5c3.4 0 5.2 3.5 3.6 6.6C19 15.7 12 20 12 20z" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                  <div className={s.apptitle}><small>fiftyandfive</small>Posts</div>
+                  <span className={s.spacer} />
+                </div>
+                <div className={s.tabbar} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="M21 21l-5-5" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><path d="M12 8v8M8 12h8" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><path d="M10 9l5 3-5 3z" /></svg>
+                  <span className={s.me}><Image src="/images/brand/ampersand-clean.png" alt="" width={11} height={13} /></span>
                 </div>
                 <div className={s.feedwin} aria-hidden="true">
                   <div className={s.feed}>
                     {feed.map((p, i) => (
                       <article className={s.post} key={i}>
                         <div className={s.ph}>
-                          <div className={s.av}>F&amp;5</div>
-                          <div><b>fiftyandfive</b><span>{p.loc}</span></div>
+                          <div className={s.av}><Image src="/images/brand/ampersand-clean.png" alt="" width={15} height={18} /></div>
+                          <div className={s.who2}><b>fiftyandfive</b><span>{p.loc}</span></div>
+                          <span className={s.dots}>&bull;&bull;&bull;</span>
                         </div>
                         <div className={s.media}>
                           <Image src={p.src} alt="" fill sizes="320px" priority={i === 0} style={{ objectFit: p.contain ? 'contain' : 'cover', objectPosition: p.pos }} />
@@ -230,6 +244,15 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <div className={s.cases}>
+            {featured.map((cs) => (
+              <Link key={cs.slug} href={`/work/${cs.slug}`} className={s.caseCard}>
+                <span>{cs.durationBadge}</span>
+                <h3>{cs.client}</h3>
+                <p>{cs.tagline}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -246,7 +269,7 @@ export default function HomePage() {
           </div>
           {PLATFORMS.map((p) => (
             <div className={s.row} key={p.name}>
-              <span className={s.name}>{p.name}</span>
+              <span className={s.name}>{p.name}{p.end && <em className={s.mend}>, {p.end}</em>}</span>
               <div
                 className={`${s.bar} ${p.live ? s.live : ''}`}
                 style={p.live ? { left: `${p.left}%`, right: 0 } : { left: `${p.left}%`, width: `${p.width}%` }}
@@ -262,7 +285,7 @@ export default function HomePage() {
           </div>
         </div>
         <p className={s.gone}>
-          Also gone: Path, Meerkat, Orkut, Yik Yak, Peach, Ello, Friendster, Canary and Posterous. Twitter became X.
+          Also gone: Path, Meerkat, Orkut, Yik Yak, Peach, Ello, Friendster, Canary and Posterous. Clubhouse is on life support, MySpace kind of, BeReal sort of. Twitter became X.
         </p>
       </section>
 
@@ -288,7 +311,7 @@ export default function HomePage() {
           <div className={s.voices}>
             {VOICES.map((v) => (
               <Link key={v.name} href={v.href} className={s.voice}>
-                <b>{v.head}</b>
+                <h3>{v.head}</h3>
                 <p>{v.sub}</p>
                 <div className={s.who}>
                   <Image src={v.img} alt="" width={44} height={44} />
@@ -350,7 +373,7 @@ export default function HomePage() {
           </div>
           <div className={s.verts}>
             {VERTICALS.map((v) => (
-              <Link key={v.slug} href={`/verticals/${v.slug}`} aria-label={`Explore ${v.name} vertical`}>{v.name}</Link>
+              <Link key={v.slug} href={`/verticals/${v.slug}`} aria-label={`Explore ${v.name} vertical`}><h3>{v.name}</h3></Link>
             ))}
           </div>
         </div>
@@ -380,10 +403,18 @@ export default function HomePage() {
           <h2>Ready to work with the team that&rsquo;s done this 222 times?</h2>
           <div className={s.closeRow}>
             <p>Most agency relationships start with a pitch deck. Ours starts with a conversation. No proposals until we know it&rsquo;s a fit.</p>
-            <MagneticButton href="/contact" variant="primary" size="large" trackName="Close CTA">
-              See how we&rsquo;d approach your brand
-            </MagneticButton>
+            <div className={s.closeCtas}>
+              <MagneticButton href="/contact" variant="primary" size="large" trackName="Close CTA">
+                See how we&rsquo;d approach your brand
+              </MagneticButton>
+              <MagneticButton href={SITE.calendly} variant="secondary" size="large" trackName="Close CTA - Run the numbers">
+                Run the numbers
+              </MagneticButton>
+            </div>
           </div>
+          <p className={s.closeNote}>
+            <a href="/audit">Get your free brand audit</a>. Typical response time: same day.
+          </p>
         </div>
       </section>
     </div>

@@ -338,7 +338,7 @@ export default function AboutPage() {
           </div>
           <AnimatedHeadline
             as="h2"
-            text="Eighteen years, compressed."
+            text={`${FACTS.yearsOperating} years, compressed.`}
             className="mt-4 font-serif text-h2 tracking-[-0.02em]"
           />
         </div>
