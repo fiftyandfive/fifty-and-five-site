@@ -159,7 +159,10 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
         if (!sizesApplied) applySizes();
       } else {
         st.snap = null;
-        st.fx = 0;
+        if (st.fx) {
+          st.free += st.fx; // keep the ring where keyboard focus left it
+          st.fx = 0;
+        }
         if (!drag.active) {
           if (st.focus !== null) {
             st.free += turn(-st.focus * step - st.free) * follow;
