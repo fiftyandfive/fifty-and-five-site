@@ -143,12 +143,12 @@ export const WORK = {
   siteSkybell: { src: '/images/sites/v-skybell.jpg', w: 1440, h: 900, client: 'SkyBell', note: 'skybell.com, captured December 2026', alt: 'SkyBell website home page, December 2026', pos: 'center top', frame: 'skybell.com' },
   siteWebroot: { src: '/images/sites/v-webroot.jpg', w: 1440, h: 900, client: 'Webroot', note: 'webroot.com, captured December 2026', alt: 'Webroot website home page, December 2026', pos: 'center top', frame: 'webroot.com' },
   siteIrvine: { src: '/images/sites/v-irvine-company.jpg', w: 1440, h: 900, client: 'The Irvine Company', note: 'irvinecompany.com, captured December 2026', alt: 'The Irvine Company website home page, December 2026', pos: 'center top', frame: 'irvinecompany.com' },
-  siteHawthorn: { src: '/images/sites/v-hawthorn-mall.jpg', w: 1440, h: 900, client: 'Hawthorn Mall', note: 'visithawthorn.com, captured December 2026', alt: 'Hawthorn Mall website home page, December 2026', slug: 'centennial-real-estate', pos: 'center top', frame: 'visithawthorn.com' },
-  siteFoxValley: { src: '/images/sites/v-fox-valley-mall.jpg', w: 1440, h: 900, client: 'Fox Valley Mall', note: 'shopfoxvalleymall.com, captured December 2026', alt: 'Fox Valley Mall website home page, December 2026', slug: 'centennial-real-estate', pos: 'center top', frame: 'shopfoxvalleymall.com' },
-  siteNational: { src: '/images/sites/v-national-car-rental.jpg', w: 1440, h: 900, client: 'National Car Rental', note: 'nationalcar.com, captured December 2026', alt: 'National Car Rental website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'nationalcar.com' },
-  siteAlamo: { src: '/images/sites/v-alamo.jpg', w: 1440, h: 900, client: 'Alamo Rent a Car', note: 'alamo.com, captured December 2026', alt: 'Alamo Rent a Car website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'alamo.com' },
-  siteClubSportiva: { src: '/images/sites/v-club-sportiva.jpg', w: 1440, h: 900, client: 'Club Sportiva', note: 'clubsportiva.com, captured December 2026', alt: 'Club Sportiva website home page, December 2026', pos: 'center top', frame: 'clubsportiva.com' },
-  siteWillowCreek: { src: '/images/sites/v-willow-creek.jpg', w: 1440, h: 900, client: 'Willow Creek Behavioral Health', note: 'willowcreekbh.com, captured December 2026', alt: 'Willow Creek Behavioral Health website home page, December 2026', pos: 'center top', frame: 'willowcreekbh.com' },
+  siteCtPost: { src: '/images/sites/v-connecticut-post-mall.jpg', w: 1440, h: 712, client: 'Connecticut Post Mall', note: 'shopconnecticutpostmall.com, captured December 2026', alt: 'Connecticut Post Mall website home page, December 2026', slug: 'centennial-real-estate', pos: 'center top', frame: 'shopconnecticutpostmall.com' },
+  hawthornRendering: img('centennial-hawthorn-mall-rendering-1.jpg', 1600, 900, 'Hawthorn Mall', 'Redevelopment rendering, social content, June 2019', 'An architectural rendering of a shopping center courtyard with a green lawn, umbrellas, a cinema sign and apartment buildings.', 'centennial-real-estate'),
+  siteNational: { src: '/images/sites/v-national-car-rental.jpg', w: 1440, h: 800, client: 'National Car Rental', note: 'nationalcar.com, captured December 2026', alt: 'National Car Rental website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'nationalcar.com' },
+  siteAlamo: { src: '/images/sites/v-alamo.jpg', w: 1440, h: 540, client: 'Alamo Rent a Car', note: 'alamo.com, captured December 2026', alt: 'Alamo Rent a Car website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'alamo.com' },
+  siteClubSportiva: { src: '/images/sites/v-club-sportiva.jpg', w: 1440, h: 770, client: 'Club Sportiva', note: 'clubsportiva.com, captured December 2026', alt: 'Club Sportiva website home page, December 2026', pos: 'center top', frame: 'clubsportiva.com' },
+  siteWillowCreek: { src: '/images/sites/v-willow-creek.jpg', w: 1440, h: 900, client: 'Willow Creek Behavioral Health', note: 'willowcreekbh.com, captured December 2026', alt: 'Treatment programs section of the Willow Creek Behavioral Health website, December 2026', pos: 'center top', frame: 'willowcreekbh.com' },
 } satisfies Record<string, WorkImage>;
 
 export type WorkKey = keyof typeof WORK;
@@ -186,7 +186,7 @@ export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey]> = {
   'v-fitness-wellness': ['st4', 'st2', 'st5'],
   'v-retail-cpg': ['t10', 't6', 't7'],
   'v-tech-saas': ['siteNetgear', 'siteSkybell', 'siteWebroot'],
-  'v-real-estate': ['siteIrvine', 'siteHawthorn', 'siteFoxValley'],
+  'v-real-estate': ['siteIrvine', 'siteCtPost', 'hawthornRendering'],
   'v-automotive': ['siteNational', 'siteAlamo', 'siteClubSportiva'],
   'v-healthcare': ['siteWillowCreek'],
 };

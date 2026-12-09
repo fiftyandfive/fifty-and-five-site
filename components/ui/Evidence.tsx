@@ -20,7 +20,7 @@ function Shot({ item, sizes, link = true }: { item: WorkImage; sizes: string; li
     <figure className="ev-shot">
       <div className={item.frame ? 'ev-shot__frame' : undefined}>
         {item.frame && <div className="ev-site__bar">{item.frame}</div>}
-        <div className="ev-shot__img">
+        <div className="ev-shot__img" style={item.frame ? { aspectRatio: `${item.w} / ${item.h}` } : undefined}>
           <Image src={item.src} alt={item.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: item.pos ?? 'center' }} />
         </div>
       </div>

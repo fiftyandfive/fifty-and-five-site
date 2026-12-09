@@ -43,7 +43,7 @@ const SEAT_MENU = [
 const FAQS = [
   {
     q: 'Why not hire a full-time marketer?',
-    a: 'You could. A real CMO runs $200K+. A coordinator runs $65K and still needs managing. An engagement gives you senior judgment on call, at a fraction of the cost.',
+    a: 'You could. A real CMO runs $250K+. A coordinator runs $65K and still needs managing. An engagement gives you senior judgment on call, at a fraction of the cost.',
   },
   {
     q: 'What if we already have a marketing person?',
@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: 'How much does a fractional CMO cost compared to a full-time CMO?',
-    a: 'A full-time CMO runs $200,000 or more per year before benefits, bonus, and equity. A fractional CMO engagement starts at $4,000 per month on a month-to-month basis with 30 days notice. The engagement is not just cheaper, it is a different shape: you are buying senior judgment and accountability rather than headcount you have to manage, onboard, and eventually replace.',
+    a: 'A full-time CMO runs $250,000 or more per year before benefits, bonus, and equity. A fractional CMO engagement starts at $4,000 per month on a month-to-month basis with 30 days notice. The engagement is not just cheaper, it is a different shape: you are buying senior judgment and accountability rather than headcount you have to manage, onboard, and eventually replace.',
   },
   {
     q: 'What size company needs a fractional CMO?',
@@ -81,7 +81,7 @@ const FAQS = [
 
 const SEVEN_SIGNS = [
   { sign: 'Marketing happens after hours, not during them', why: 'If strategy gets decided at 11pm because it never made the calendar during business hours, that is a resourcing problem, not a discipline problem.' },
-  { sign: 'You are comparing a $200K salary to doing nothing', why: 'Those are rarely the only two options, but they are the only two most owners have priced out.' },
+  { sign: 'You are comparing a $250K salary to doing nothing', why: 'Those are rarely the only two options, but they are the only two most owners have priced out.' },
   { sign: 'Your digital presence is ten years behind your work', why: 'Referral-built businesses are prone to this. The work is excellent and nobody with senior marketing judgment has owned the storefront.' },
   { sign: 'You have a marketing person, but no marketing direction', why: 'A coordinator can execute. Most cannot set strategy, and should not be asked to. The gap is seniority, not headcount.' },
   { sign: 'You want strategy, not another person to manage', why: 'Hiring in-house means onboarding, managing, and eventually replacing someone. The engagement is built to skip that.' },
@@ -90,7 +90,7 @@ const SEVEN_SIGNS = [
 ];
 
 const COST_COMPARISON = [
-  { option: 'Full-time CMO', cost: '$200,000+ per year', get: 'Full ownership and senior strategy, plus a fixed cost and a hire to manage', fits: 'Companies past roughly $20M' },
+  { option: 'Full-time CMO', cost: '$250,000+ per year', get: 'Full ownership and senior strategy, plus a fixed cost and a hire to manage', fits: 'Companies past roughly $20M' },
   { option: 'Marketing coordinator', cost: 'About $65,000 per year', get: 'Execution capacity. A coordinator runs a plan, they do not set one', fits: 'Any of the above, once someone senior sets direction' },
   { option: 'Agency retainer', cost: 'From $4,000 per month', get: 'A team and production capacity: content, campaigns, paid media', fits: 'When you need volume shipped' },
   { option: 'Fractional CMO engagement', cost: 'From $4,000 per month', get: 'Senior strategy and accountability on call, with no headcount to manage', fits: '$1M to $20M owner-operators' },
@@ -242,7 +242,7 @@ export default function FractionalCmoPage() {
             <p className="text-body-lg text-text-secondary leading-[1.75] max-w-2xl">
               You built a business on referrals and reputation, and marketing became the thing you
               do at 11pm. Your digital presence is ten years behind your work, and every hour you
-              spend fixing it is an hour off running the business. You do not need a $200K CMO or
+              spend fixing it is an hour off running the business. You do not need a $250K CMO or
               another junior hire to manage. You need senior judgment on call, off your plate.
             </p>
           </div>
@@ -478,7 +478,7 @@ export default function FractionalCmoPage() {
             Fractional CMO vs full-time CMO vs agency: the real cost
           </h2>
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
-            A full-time CMO runs $200,000 or more per year before benefits, bonus, and equity. A
+            A full-time CMO runs $250,000 or more per year before benefits, bonus, and equity. A
             fractional CMO engagement starts at $4,000 per month. The point is not that the engagement is
             cheaper, it is that it is the right shape for a company that needs senior direction
             without needing a full-time executive.
