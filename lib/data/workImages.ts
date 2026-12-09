@@ -138,6 +138,11 @@ export const WORK = {
   ba7: img('barsha-orange-wine-bottle-at-table-7.jpg', 1067, 1600, 'Barsha', 'Photoshoot, June 2022', 'A bottle of orange wine with an illustrated label standing on a table among plates of food.', 'barsha'),
   st3: img('streetstrider-trike-on-seaside-promenade-3.jpg', 1600, 1067, 'StreetStrider', 'Photoshoot, April 2021', 'A blue stand up elliptical bike on a paved seaside promenade with benches and beach umbrellas.', 'streetstrider'),
   st1: img('streetstrider-blue-trike-on-beach-1.jpg', 1600, 1067, 'StreetStrider', 'Photoshoot, April 2021', 'A blue three wheeled stand up elliptical bike parked on pale sand in side profile.', 'streetstrider'),
+  // Homepage orbit only (see ORBIT below).
+  r7: img('rotari-rose-bottle-held-over-water-7.jpg', 1200, 1600, 'Rotari', 'Photoshoot, August 2019', 'A hand holding a bottle of rose sparkling wine above shallow ocean water.', 'mezzacorona'),
+  m2: img('mezzacorona-alpine-spritz-cocktail-2.jpg', 1000, 1500, 'Mezzacorona', 'Social content, January 2021', 'A bottle of sparkling wine beside a citrus cocktail garnished with rosemary and juniper berries.', 'mezzacorona'),
+  m12: img('mezzacorona-red-wine-twirled-pasta-12.jpg', 1280, 1600, 'Mezzacorona', 'Social content, March 2021', 'A bottle and glass of red wine beside a plate of pasta being twirled on a fork.', 'mezzacorona'),
+  k17: img('kendall-jackson-charcuterie-and-chardonnay-17.jpg', 1600, 1280, 'Kendall-Jackson', 'Social content, November 2021', 'Two people from the shoulders down assembling a charcuterie board with olives and grapes beside a bottle of white wine.', 'kendall-jackson', '70% center'),
   // Client sites, for the verticals where the work was not photography. Dated captures, shown in a frame.
   siteNetgear: { src: '/images/sites/v-netgear.jpg', w: 1440, h: 900, client: 'NETGEAR', note: 'netgear.com, captured December 2026', alt: 'NETGEAR website home page, December 2026', slug: 'netgear-arlo', pos: 'center top', frame: 'netgear.com' },
   siteSkybell: { src: '/images/sites/v-skybell.jpg', w: 1440, h: 900, client: 'SkyBell', note: 'skybell.com, captured December 2026', alt: 'SkyBell website home page, December 2026', pos: 'center top', frame: 'skybell.com' },
@@ -240,3 +245,19 @@ export const THUMBS: Record<string, { src: string; alt: string; pos?: string; do
     ]),
   ),
 };
+
+// The homepage hero: client work in orbit around the phone, in ring order.
+// Homepage images only (leads may travel; the rest appear nowhere else).
+export const ORBIT: { key: WorkKey; name: string; line: string; pos?: string }[] = [
+  { key: 'lebron', name: 'Blaze Pizza', line: 'Ten years, day zero to 300+ locations', pos: 'center 22%' },
+  { key: 'r7', name: 'Rotari', line: 'Part of the Mezzacorona portfolio' },
+  { key: 'enterpriseRoad', name: 'Enterprise Holdings', line: 'Six brands across the US and LATAM', pos: '42% center' },
+  { key: 'barsha', name: 'Barsha', line: 'LA Times 101 Best Restaurants, two years running', pos: '60% center' },
+  { key: 'm2', name: 'Mezzacorona', line: 'Ten years across the portfolio' },
+  { key: 'st1', name: 'StreetStrider', line: 'An influencer engine built from zero', pos: '35% center' },
+  { key: 'kj01', name: 'Kendall-Jackson', line: 'Holidays in Breckenridge' },
+  { key: 'lilJon', name: 'Resorts World', line: 'Lil Jon sweepstakes, Bimini', pos: 'center 30%' },
+  { key: 'm12', name: 'Mezzacorona', line: 'About 1M followers added' },
+  { key: 'k17', name: 'Kendall-Jackson', line: 'A partnership running since 2020', pos: '70% center' },
+  { key: 'mezzaWineDay', name: 'Mezzacorona', line: 'National Wine Day', pos: '58% 60%' },
+];

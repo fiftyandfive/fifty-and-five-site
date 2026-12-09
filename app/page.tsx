@@ -6,6 +6,8 @@ import { VERTICALS } from '@/lib/data/verticals';
 import { getCaseStudy } from '@/lib/data/caseStudies';
 import { ClutchProof } from '@/components/ui/ClutchProof';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import { HeroOrbit } from '@/components/home/HeroOrbit';
+import { ORBIT, WORK as WORK_IMAGES, type WorkImage } from '@/lib/data/workImages';
 import s from './home.module.css';
 
 const VERTICAL_NAMES = VERTICALS.map((v) => v.name).join(', ');
@@ -68,6 +70,12 @@ const WORK = [
   { href: '/work/enterprise-holdings', src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', title: 'Enterprise', sub: 'Automotive', pos: 'center' },
 ];
 
+// Client work in orbit around the hero phone. Each tile opens its case study.
+const ORBIT_TILES = ORBIT.map((o) => {
+  const w: WorkImage = WORK_IMAGES[o.key];
+  return { href: `/work/${w.slug}`, src: w.src, alt: w.alt, name: o.name, line: o.line, pos: o.pos ?? w.pos };
+});
+
 // Timeline positions: (year - 2008) / 18.9 of the width.
 const PLATFORMS = [
   { name: 'Instagram', left: 10.6, live: true },
@@ -124,9 +132,10 @@ export default function HomePage() {
       />
 
       {/* HERO */}
-      <header className={`${s.wrap} ${s.hero}`} aria-label="Fifty & Five, senior marketing leadership and execution since 2008">
-        <div className={s.heroGrid}>
-          <div>
+      <header className={s.hero} data-hero aria-label="Fifty & Five, senior marketing leadership and execution since 2008">
+        <div className={s.pin} data-hero-pin>
+        <div className={`${s.wrap} ${s.heroGrid}`}>
+          <div className={s.copy} data-hero-copy>
             <p className={s.kicker}>
               Senior-led Social Media Marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
             </p>
@@ -149,8 +158,8 @@ export default function HomePage() {
             <ClutchProof className={s.clutch} />
           </div>
 
-          <div className={s.stage} role="img" aria-label="The Fifty and Five Instagram feed scrolling through client work for Blaze Pizza, Resorts World, Kendall-Jackson and Barsha">
-            <div className={s.phone}>
+          <HeroOrbit tiles={ORBIT_TILES}>
+            <div className={s.phone} data-hero-phone role="img" aria-label="The Fifty and Five Instagram feed scrolling through client work for Blaze Pizza, Resorts World, Kendall-Jackson and Barsha">
               <div className={s.screen}>
                 <div className={s.island} />
                 <div className={s.appbar}>
@@ -185,8 +194,11 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
+          </HeroOrbit>
         </div>
+        <p className={s.inside} data-hero-inside>Client work, up close. Open any piece to read the case study.</p>
+        </div>
+        <div className={s.runway} data-hero-runway aria-hidden="true" />
       </header>
 
       {/* PROOF STRIP, STATS, POSITIONING */}
