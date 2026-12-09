@@ -18,8 +18,11 @@ function Caption({ item, link = true }: { item: WorkImage; link?: boolean }) {
 function Shot({ item, sizes, link = true }: { item: WorkImage; sizes: string; link?: boolean }) {
   return (
     <figure className="ev-shot">
-      <div className="ev-shot__img">
-        <Image src={item.src} alt={item.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: item.pos ?? 'center' }} />
+      <div className={item.frame ? 'ev-shot__frame' : undefined}>
+        {item.frame && <div className="ev-site__bar">{item.frame}</div>}
+        <div className="ev-shot__img">
+          <Image src={item.src} alt={item.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: item.pos ?? 'center' }} />
+        </div>
       </div>
       <Caption item={item} link={link} />
     </figure>
@@ -30,7 +33,16 @@ function Shot({ item, sizes, link = true }: { item: WorkImage; sizes: string; li
 export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set: string; flip?: boolean; label?: string }) {
   const keys = STRIPS[set];
   if (!keys) return null; // no images set aside for this page: show nothing rather than repeat
-  const [lead, a, b] = keys.map((k) => WORK[k]);
+  const [lead, a, b] = keys.map((k) => WORK[k] as WorkImage);
+  if (!a || !b) {
+    return (
+      <section className="ev-strip-wrap container-edge" aria-label={label} data-nohl>
+        <div className="ev-strip ev-strip--single">
+          <Shot item={lead} sizes="(max-width: 760px) 100vw, 860px" />
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="ev-strip-wrap container-edge" aria-label={label} data-nohl>
       <div className={`ev-strip${flip ? ' ev-strip--flip' : ''}`}>
@@ -72,7 +84,7 @@ export function SiteCapture({ slug, client }: { slug: string; client: string }) 
     <figure className="ev-site" data-nohl>
       <div className="ev-site__frame">
         <div className="ev-site__bar">{site.domain}</div>
-        <Image src={`/images/sites/${slug}.jpg`} alt={`${client} website home page, ${CAPTURED}`} width={1440} height={900} sizes="(max-width: 760px) 100vw, 680px" />
+        <Image src={`/images/sites/${slug}.jpg`} alt={`${client} website home page, ${CAPTURED}`} width={1440} height={900} sizes="(max-width: 760px) 100vw, 980px" />
       </div>
       <figcaption>
         <b>{client}</b> {site.domain}, {site.built ? 'designed and built by Fifty & Five, ' : ''}captured {CAPTURED}

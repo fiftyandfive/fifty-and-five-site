@@ -469,7 +469,8 @@ mark.hl { background-color: transparent; color: #000; font-weight: 650; padding:
 .hl-js .stat-fig::after { transform: scaleX(0); transition: transform .9s cubic-bezier(.22, .8, .2, 1); transition-delay: inherit; }
 .hl-js .stat-fig.is-in::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
-  .hl-js mark.hl, .hl-js .case-receipt b mark.hl { background-size: 100% 46%; transition: none; }
+  .hl-js mark.hl { background-size: 100% 46%; transition: none; }
+  .hl-js .case-receipt b mark.hl { background-size: 100% 34%; transition: none; }
   .hl-js .stat-fig::after { transform: scaleX(1); transition: none; }
 }
 
@@ -519,3 +520,10 @@ aside .ev-site { margin: 28px 0 0; }
 .work-thumb--type { align-items: flex-start; justify-content: flex-end; padding: 22px 24px; font-family: var(--font-sans); font-size: clamp(26px, 3vw, 40px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 620; color: #000; }
 .work-thumb .ev-site__bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .work-thumb .ev-site__bar span + span { color: #666; }
+.ev-shot__frame { border: 1px solid #000; border-radius: 3px; overflow: hidden; background: #fff; }
+.ev-shot__frame .ev-shot__img { border-radius: 0; }
+.ev-strip--single { display: block; max-width: 860px; }
+.ev-strip--single .ev-shot__img { aspect-ratio: 16 / 10; }
+.case-hero-site { margin-top: 48px; max-width: 980px; }
+.case-hero-site .ev-site { margin: 0; }
+.ev-strip .ev-shot__frame .ev-shot__img { aspect-ratio: 16 / 10; }

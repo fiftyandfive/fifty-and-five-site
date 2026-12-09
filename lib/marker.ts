@@ -7,6 +7,7 @@ export function isResult(token: string, after: string): boolean {
   if (t.startsWith('$')) return false; // prices and revenue bands are not results
   if (/^\s*\/\s*(mo|month|hr|yr)/.test(after)) return false;
   if (/^[\s-]*person/.test(after)) return false; // headcounts
+  if (/^\s*more\b/.test(after)) return false; // "and 200+ more" is a roster count, not a result
   const small = /^(\d)\+$/.exec(t);
   if (small && !/^\s*years?/.test(after)) return false; // "5+ brands" is not worth a stroke
   return true;
@@ -16,6 +17,7 @@ export function isResult(token: string, after: string): boolean {
 export function startsClean(text: string, i: number): boolean {
   if (i > 0 && /[\w$.,]/.test(text[i - 1])) return false;
   if (/[\dkKmMbB%][-–]$/.test(text.slice(0, i))) return false;
+  if (/\b(by|every|per)\s$/i.test(text.slice(0, i))) return false; // "multiply by 100+" is a hypothetical
   return true;
 }
 

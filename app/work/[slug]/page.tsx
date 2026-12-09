@@ -158,6 +158,12 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </figure>
           )}
 
+          {!REAL_WORK[cs.slug] && SITE_CAPTURES[cs.slug] && (
+            <div className="case-hero-site">
+              <SiteCapture slug={cs.slug} client={cs.client} />
+            </div>
+          )}
+
           {receipt && (
             <div className="case-receipt">
               <div>
@@ -197,7 +203,6 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             )}
 
             {GALLERY[cs.slug] && <WorkGallery keys={GALLERY[cs.slug]} />}
-            {!REAL_WORK[cs.slug] && SITE_CAPTURES[cs.slug] && <SiteCapture slug={cs.slug} client={cs.client} />}
 
             <Section label="01, The Challenge" title="What the brand needed.">
               {cs.challenge}

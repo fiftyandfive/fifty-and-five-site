@@ -48,7 +48,11 @@ export function MarkerObserver() {
       if (!main) return;
       if (!SKIP.some((re) => re.test(pathname || '/'))) {
         const seen = new Set<string>();
-        main.querySelectorAll('mark.hl, .stat-fig').forEach((m) => seen.add((m.textContent || '').trim()));
+        main.querySelectorAll('mark.hl, .stat-fig').forEach((m) => {
+          const text = (m.textContent || '').trim();
+          seen.add(text);
+          (text.match(RESULT_RE) || []).forEach((fig) => seen.add(fig)); // "3+ yrs" counts as "3+"
+        });
         main.querySelectorAll(BLOCKS).forEach((el) => markBlock(el, seen));
       }
       const marks = Array.from(main.querySelectorAll<HTMLElement>('mark.hl, .stat-fig'));

@@ -12,6 +12,8 @@ export type WorkImage = {
   note: string;
   slug?: string;
   pos?: string;
+  /** Set on captures of a client's own site: the domain shown in the frame. */
+  frame?: string;
 };
 
 const img = (
@@ -136,6 +138,17 @@ export const WORK = {
   ba7: img('barsha-orange-wine-bottle-at-table-7.jpg', 1067, 1600, 'Barsha', 'Photoshoot, June 2022', 'A bottle of orange wine with an illustrated label standing on a table among plates of food.', 'barsha'),
   st3: img('streetstrider-trike-on-seaside-promenade-3.jpg', 1600, 1067, 'StreetStrider', 'Photoshoot, April 2021', 'A blue stand up elliptical bike on a paved seaside promenade with benches and beach umbrellas.', 'streetstrider'),
   st1: img('streetstrider-blue-trike-on-beach-1.jpg', 1600, 1067, 'StreetStrider', 'Photoshoot, April 2021', 'A blue three wheeled stand up elliptical bike parked on pale sand in side profile.', 'streetstrider'),
+  // Client sites, for the verticals where the work was not photography. Dated captures, shown in a frame.
+  siteNetgear: { src: '/images/sites/v-netgear.jpg', w: 1440, h: 900, client: 'NETGEAR', note: 'netgear.com, captured December 2026', alt: 'NETGEAR website home page, December 2026', slug: 'netgear-arlo', pos: 'center top', frame: 'netgear.com' },
+  siteSkybell: { src: '/images/sites/v-skybell.jpg', w: 1440, h: 900, client: 'SkyBell', note: 'skybell.com, captured December 2026', alt: 'SkyBell website home page, December 2026', pos: 'center top', frame: 'skybell.com' },
+  siteWebroot: { src: '/images/sites/v-webroot.jpg', w: 1440, h: 900, client: 'Webroot', note: 'webroot.com, captured December 2026', alt: 'Webroot website home page, December 2026', pos: 'center top', frame: 'webroot.com' },
+  siteIrvine: { src: '/images/sites/v-irvine-company.jpg', w: 1440, h: 900, client: 'The Irvine Company', note: 'irvinecompany.com, captured December 2026', alt: 'The Irvine Company website home page, December 2026', pos: 'center top', frame: 'irvinecompany.com' },
+  siteHawthorn: { src: '/images/sites/v-hawthorn-mall.jpg', w: 1440, h: 900, client: 'Hawthorn Mall', note: 'visithawthorn.com, captured December 2026', alt: 'Hawthorn Mall website home page, December 2026', slug: 'centennial-real-estate', pos: 'center top', frame: 'visithawthorn.com' },
+  siteFoxValley: { src: '/images/sites/v-fox-valley-mall.jpg', w: 1440, h: 900, client: 'Fox Valley Mall', note: 'shopfoxvalleymall.com, captured December 2026', alt: 'Fox Valley Mall website home page, December 2026', slug: 'centennial-real-estate', pos: 'center top', frame: 'shopfoxvalleymall.com' },
+  siteNational: { src: '/images/sites/v-national-car-rental.jpg', w: 1440, h: 900, client: 'National Car Rental', note: 'nationalcar.com, captured December 2026', alt: 'National Car Rental website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'nationalcar.com' },
+  siteAlamo: { src: '/images/sites/v-alamo.jpg', w: 1440, h: 900, client: 'Alamo Rent a Car', note: 'alamo.com, captured December 2026', alt: 'Alamo Rent a Car website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'alamo.com' },
+  siteClubSportiva: { src: '/images/sites/v-club-sportiva.jpg', w: 1440, h: 900, client: 'Club Sportiva', note: 'clubsportiva.com, captured December 2026', alt: 'Club Sportiva website home page, December 2026', pos: 'center top', frame: 'clubsportiva.com' },
+  siteWillowCreek: { src: '/images/sites/v-willow-creek.jpg', w: 1440, h: 900, client: 'Willow Creek Behavioral Health', note: 'willowcreekbh.com, captured December 2026', alt: 'Willow Creek Behavioral Health website home page, December 2026', pos: 'center top', frame: 'willowcreekbh.com' },
 } satisfies Record<string, WorkImage>;
 
 export type WorkKey = keyof typeof WORK;
@@ -143,7 +156,7 @@ export type WorkKey = keyof typeof WORK;
 // Three-image strips for the text pages, one set per page. House rule: no image
 // appears on two pages (scripts/check-image-reuse.mjs enforces it). A page with
 // no set shows no strip.
-export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey]> = {
+export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey]> = {
   'wine-1': ['m3', 'k9', 'r6'],
   'wine-2': ['s4', 'm24', 'k16'],
   'wine-entry': ['m19', 's1', 'm13'],
@@ -172,6 +185,10 @@ export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey]> = {
   'v-luxury': ['r5', 'k4', 'r4'],
   'v-fitness-wellness': ['st4', 'st2', 'st5'],
   'v-retail-cpg': ['t10', 't6', 't7'],
+  'v-tech-saas': ['siteNetgear', 'siteSkybell', 'siteWebroot'],
+  'v-real-estate': ['siteIrvine', 'siteHawthorn', 'siteFoxValley'],
+  'v-automotive': ['siteNational', 'siteAlamo', 'siteClubSportiva'],
+  'v-healthcare': ['siteWillowCreek'],
 };
 
 // Extra real work shown inside a case study, after the key results.
