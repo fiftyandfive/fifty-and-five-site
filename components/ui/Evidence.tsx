@@ -34,7 +34,7 @@ export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set:
   const keys = STRIPS[set];
   if (!keys) return null; // no images set aside for this page: show nothing rather than repeat
   const [lead, a, b] = keys.map((k) => WORK[k] as WorkImage);
-  if (!a || !b) {
+  if (!a) {
     return (
       <section className="ev-strip-wrap container-edge" aria-label={label} data-nohl>
         <div className="ev-strip ev-strip--single">
@@ -49,9 +49,9 @@ export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set:
         <div className="ev-strip__lead">
           <Shot item={lead} sizes="(max-width: 760px) 100vw, 760px" />
         </div>
-        <div className="ev-strip__side">
+        <div className={`ev-strip__side${b ? '' : ' ev-strip__side--one'}`}>
           <Shot item={a} sizes="(max-width: 760px) 50vw, 440px" />
-          <Shot item={b} sizes="(max-width: 760px) 50vw, 440px" />
+          {b && <Shot item={b} sizes="(max-width: 760px) 50vw, 440px" />}
         </div>
       </div>
     </section>

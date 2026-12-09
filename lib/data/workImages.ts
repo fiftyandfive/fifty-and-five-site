@@ -148,6 +148,7 @@ export const WORK = {
   siteNational: { src: '/images/sites/v-national-car-rental.jpg', w: 1440, h: 800, client: 'National Car Rental', note: 'nationalcar.com, captured December 2026', alt: 'National Car Rental website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'nationalcar.com' },
   siteAlamo: { src: '/images/sites/v-alamo.jpg', w: 1440, h: 540, client: 'Alamo Rent a Car', note: 'alamo.com, captured December 2026', alt: 'Alamo Rent a Car website home page, December 2026', slug: 'enterprise-holdings', pos: 'center top', frame: 'alamo.com' },
   siteClubSportiva: { src: '/images/sites/v-club-sportiva.jpg', w: 1440, h: 770, client: 'Club Sportiva', note: 'clubsportiva.com, captured December 2026', alt: 'Club Sportiva website home page, December 2026', pos: 'center top', frame: 'clubsportiva.com' },
+  siteMolina: { src: '/images/sites/v-molina-healthcare.jpg', w: 1320, h: 900, client: 'Molina Healthcare', note: 'molinahealthcare.com, captured December 2026', alt: 'Molina Healthcare website home page, December 2026', pos: 'center top', frame: 'molinahealthcare.com' },
   siteWillowCreek: { src: '/images/sites/v-willow-creek.jpg', w: 1440, h: 900, client: 'Willow Creek Behavioral Health', note: 'willowcreekbh.com, captured December 2026', alt: 'Treatment programs section of the Willow Creek Behavioral Health website, December 2026', pos: 'center top', frame: 'willowcreekbh.com' },
 } satisfies Record<string, WorkImage>;
 
@@ -156,7 +157,7 @@ export type WorkKey = keyof typeof WORK;
 // Three-image strips for the text pages, one set per page. House rule: no image
 // appears on two pages (scripts/check-image-reuse.mjs enforces it). A page with
 // no set shows no strip.
-export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey]> = {
+export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey, WorkKey] | [WorkKey]> = {
   'wine-1': ['m3', 'k9', 'r6'],
   'wine-2': ['s4', 'm24', 'k16'],
   'wine-entry': ['m19', 's1', 'm13'],
@@ -188,7 +189,7 @@ export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey]> = {
   'v-tech-saas': ['siteNetgear', 'siteSkybell', 'siteWebroot'],
   'v-real-estate': ['siteIrvine', 'siteCtPost', 'hawthornRendering'],
   'v-automotive': ['siteNational', 'siteAlamo', 'siteClubSportiva'],
-  'v-healthcare': ['siteWillowCreek'],
+  'v-healthcare': ['siteMolina', 'siteWillowCreek'],
 };
 
 // Extra real work shown inside a case study, after the key results.
@@ -216,6 +217,7 @@ export const SITE_CAPTURES: Record<string, { domain: string; built?: boolean }> 
   streetstrider: { domain: 'streetstrider.com' },
   'centennial-real-estate': { domain: 'centennialrec.com' },
   microsoft: { domain: 'microsoft.com/education' },
+  'axe-unilever': { domain: 'axe.com' },
   // The one site here that we designed and built.
   'central-florida-talent': { domain: 'cftalent.com', built: true },
 };
@@ -232,7 +234,7 @@ export const THUMBS: Record<string, { src: string; alt: string; pos?: string; do
   barsha: { src: '/images/work/barsha.jpg', alt: 'Barsha plated prawns and wine', pos: '60% center' },
   streetstrider: { src: '/images/work/streetstrider-blue-trike-on-beach-1.jpg', alt: 'A blue three wheeled stand up elliptical bike parked on pale sand in side profile.' },
   ...Object.fromEntries(
-    ['tupperware', 'netgear-arlo', 'polynesian-cultural-center', 'selectquote-insurance', 'centennial-real-estate', 'microsoft', 'central-florida-talent'].map((slug) => [
+    ['tupperware', 'netgear-arlo', 'polynesian-cultural-center', 'selectquote-insurance', 'centennial-real-estate', 'microsoft', 'central-florida-talent', 'axe-unilever'].map((slug) => [
       slug,
       { src: `/images/sites/${slug}.jpg`, alt: `${SITE_CAPTURES[slug].domain} home page, ${CAPTURED}`, pos: 'center top', domain: SITE_CAPTURES[slug].domain, built: SITE_CAPTURES[slug].built },
     ]),
