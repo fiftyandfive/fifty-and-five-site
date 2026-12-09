@@ -5,6 +5,7 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Hotel & Resort Social Media Agency | Fifty & Five' },
@@ -276,6 +277,7 @@ export default function HospitalityLandingPage() {
         </p>
       </section>
 
+      <WorkStrip set="hospitality" />
       {/* Why it works */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -304,6 +306,7 @@ export default function HospitalityLandingPage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
+      <WorkStrip set="hospitalityB" flip />
       {/* FAQ */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

@@ -5,7 +5,9 @@ import { FACTS } from '@/lib/site-facts';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { CASE_STUDIES, VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
+import Image from 'next/image';
 import { GlassCard } from '@/components/ui/GlassCard';
+import { THUMBS } from '@/lib/data/workImages';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { DurationBadge, VerticalPill } from '@/components/ui/DurationBadge';
 import { FilterBar } from '@/components/ui/FilterBar';
@@ -64,16 +66,34 @@ export function WorkPageContent() {
             const hex = VERTICAL_COLOR_HEX[cs.verticalColor] ?? '#C41E3A';
             return (
               <SimpleReveal key={cs.slug} delay={Math.min(i * 0.05, 0.3)} className="h-full">
-                <Link href={`/work/${cs.slug}`} className="block h-full group">
-                  <TiltCard tiltStrength={4} className="h-full">
-                    <GlassCard padded={false} className="h-full flex overflow-hidden">
+                <Link href={`/work/${cs.slug}`} className="flex flex-col h-full group">
+                  {THUMBS[cs.slug] ? (
+                    <div className="work-thumb">
+                      {THUMBS[cs.slug].domain && <div className="ev-site__bar">{THUMBS[cs.slug].domain}</div>}
+                      <div className="work-thumb__img">
+                        <Image
+                          src={THUMBS[cs.slug].src}
+                          alt={THUMBS[cs.slug].alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 620px"
+                          style={{ objectFit: 'cover', objectPosition: THUMBS[cs.slug].pos ?? 'center' }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="work-thumb work-thumb--type" aria-hidden>
+                      {cs.durationBadge}
+                    </div>
+                  )}
+                  <TiltCard tiltStrength={4} className="flex-1 flex flex-col">
+                    <GlassCard padded={false} className="flex-1 flex overflow-hidden">
                       <div
                         className="w-1.5 shrink-0 self-stretch transition-all duration-300 group-hover:w-2"
                         style={{ background: hex }}
                         aria-hidden
                       />
-                      <div className="flex-1 flex flex-col p-6">
-                        <div className="flex items-start justify-between gap-4">
+                      <div className="flex-1 min-w-0 flex flex-col p-6">
+                        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                           <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
                           <DurationBadge>{cs.durationBadge}</DurationBadge>
                         </div>

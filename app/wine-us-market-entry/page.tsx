@@ -6,6 +6,7 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { FACTS } from '@/lib/site-facts';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 const URL = 'https://fiftyandfive.com/wine-us-market-entry';
 const TITLE = 'Imported Wine & Spirits: US Market Entry';
@@ -260,6 +261,7 @@ export default function WineUsMarketEntryPage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
+      <WorkStrip set="wineB" />
       {/* FAQ */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

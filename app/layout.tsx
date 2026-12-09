@@ -8,6 +8,7 @@ import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
 import { StickyCtaButton } from '@/components/ui/StickyCtaButton';
 import { ExitIntentBar } from '@/components/ui/ExitIntentBar';
 import { StockTicker } from '@/components/ui/StockTicker';
+import { MarkerObserver } from '@/components/ui/MarkerObserver';
 import { Analytics } from '@/components/layout/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { FACTS } from '@/lib/site-facts';
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${GeistMono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('hl-js')" }} />
 
         {/* JSON-LD: AEO-optimized Organization for entity recognition */}
         <script
@@ -307,6 +309,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <NoiseOverlay />
         <Navigation />
         <main className="relative z-[2]">{children}</main>
+        <MarkerObserver />
         <StockTicker />
         <Footer />
         <StickyCtaButton />

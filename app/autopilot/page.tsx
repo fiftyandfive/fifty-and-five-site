@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FACTS } from '@/lib/site-facts';
 import Link from 'next/link';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: 'Autopilot Social | 20 Posts/Mo from $500',
@@ -323,6 +324,7 @@ export default function AutopilotPage() {
         </p>
       </section>
 
+      <WorkStrip set="nationalB" />
       {/* Social Proof */}
       <section className="container-edge py-10 md:py-14">
         <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-5">

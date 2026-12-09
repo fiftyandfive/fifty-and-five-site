@@ -4,6 +4,7 @@ import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Florida Social Media Marketing Agency | Fifty & Five' },
@@ -212,6 +213,7 @@ export default function FloridaLandingPage() {
         </div>
       </section>
 
+      <WorkStrip set="florida" />
       {/* Local roots, global roster */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">

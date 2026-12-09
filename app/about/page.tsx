@@ -6,6 +6,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
 import { CTASection } from '@/components/layout/CTASection';
 import { FACTS } from '@/lib/site-facts';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 const ABOUT_TITLE = `About | ${FACTS.yearsOperating} Years, ${FACTS.brandsManaged} Brands`;
 const ABOUT_DESCRIPTION = `${FACTS.brandsManaged}+ brands across five continents since ${FACTS.founded}. Senior-led practices, an AI-leveraged operating model, and the decade-long retainers that prove it works.`;
@@ -100,7 +101,7 @@ export default function AboutPage() {
         <SimpleReveal delay={0.5}>
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
             <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary">
+              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
                 {`${FACTS.brandsManaged}+`}
               </div>
               <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
@@ -108,7 +109,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary">
+              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
                 {FACTS.yearsOperating}
               </div>
               <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
@@ -116,7 +117,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary">
+              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
                 {`${FACTS.avgRetainerYears}+`}
               </div>
               <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
@@ -195,6 +196,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <WorkStrip set="national" />
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-4xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -331,6 +333,7 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <WorkStrip set="nationalB" flip />
       <section className="container-edge py-24 md:py-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">

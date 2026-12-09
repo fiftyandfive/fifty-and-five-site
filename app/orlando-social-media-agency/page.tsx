@@ -9,6 +9,7 @@ import { VerticalPill } from '@/components/ui/DurationBadge';
 import { getCaseStudy, VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
 import { FACTS } from '@/lib/site-facts';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 // Role of this page: the local service page for businesses in Orlando and
 // Central Florida hiring for social media. The Florida page covers statewide
@@ -295,6 +296,7 @@ export default function OrlandoLandingPage() {
         </p>
       </section>
 
+      <WorkStrip set="florida" />
       {/* SENIOR LEADERSHIP */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -385,6 +387,7 @@ export default function OrlandoLandingPage() {
         </p>
       </section>
 
+      <WorkStrip set="nationalC" flip />
       {/* PROCESS + REPORTING */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

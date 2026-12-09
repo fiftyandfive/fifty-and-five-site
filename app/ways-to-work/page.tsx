@@ -6,6 +6,7 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { CTASection } from '@/components/layout/CTASection';
 import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSection';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: 'Ways to Work With Us',
@@ -274,6 +275,7 @@ export default function WaysToWorkPage() {
         </div>
       </section>
 
+      <WorkStrip set="national" />
       {/* Proof */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

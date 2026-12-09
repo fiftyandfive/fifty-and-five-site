@@ -3,6 +3,7 @@ import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSecti
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Franchise Social Media Agency | Fifty & Five' },
@@ -368,6 +369,7 @@ export default function FranchisePage() {
         </div>
       </section>
 
+      <WorkStrip set="franchise" />
       {/* WHY FRANCHISES CHOOSE US */}
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-3xl">
@@ -436,7 +438,7 @@ export default function FranchisePage() {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
           <SimpleReveal>
             <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
+              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent stat-fig">
                 400%
               </div>
               <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
@@ -450,7 +452,7 @@ export default function FranchisePage() {
           </SimpleReveal>
           <SimpleReveal delay={0.1}>
             <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
+              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent stat-fig">
                 6 brands
               </div>
               <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
@@ -464,7 +466,7 @@ export default function FranchisePage() {
           </SimpleReveal>
           <SimpleReveal delay={0.2}>
             <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
+              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent stat-fig">
                 3+ yrs
               </div>
               <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
@@ -481,6 +483,7 @@ export default function FranchisePage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
+      <WorkStrip set="nationalC" flip />
       {/* FAQ */}
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-3xl">

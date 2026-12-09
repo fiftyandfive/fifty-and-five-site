@@ -9,6 +9,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { DurationBadge, VerticalPill } from '@/components/ui/DurationBadge';
 import { CTASection } from '@/components/layout/CTASection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export function generateStaticParams() {
   return VERTICALS.map((v) => ({ slug: v.slug }));
@@ -180,6 +181,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
+      <WorkStrip set={/wine/.test(v.slug) ? 'wine' : /hospitality|tourism|luxury/.test(v.slug) ? 'hospitality' : /restaurant|retail/.test(v.slug) ? 'franchise' : 'national'} />
       {/* Expertise / Value Props */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">

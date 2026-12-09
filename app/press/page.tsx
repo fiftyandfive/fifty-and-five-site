@@ -5,6 +5,7 @@ import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Fifty & Five in the Press | Media and Commentary' },
@@ -171,6 +172,7 @@ export default function PressPage() {
         </div>
       </section>
 
+      <WorkStrip set="nationalC" />
       {/* Thought Leadership */}
       <section className="container-edge pb-20 md:pb-28">
         <div className="max-w-3xl">

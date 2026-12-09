@@ -452,3 +452,78 @@ main :where(p:not(.font-mono):not(.font-sans)) { font-family: Georgia, 'Times Ne
 .cta-close a { white-space: normal; max-width: 100%; text-align: center; }
 /* Colour bars on cards read as template chrome; the vertical pill already carries the colour. */
 .w-1\.5.shrink-0.self-stretch, .w-1.shrink-0[aria-hidden] { display: none; }
+
+/* ── The marker. Results get one stroke of highlighter, drawn once as they scroll into view. ── */
+mark.hl { background-color: transparent; color: #000; font-weight: 650; padding: 0 .14em; margin: 0 -.14em; border-radius: 1px;
+  background-image: linear-gradient(rgba(196, 30, 58, .3), rgba(196, 30, 58, .3)); background-repeat: no-repeat;
+  background-position: 0 86%; background-size: 100% 46%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl-js mark.hl { background-size: 0% 46%; transition: background-size .8s cubic-bezier(.22, .8, .2, 1); }
+.hl-js mark.hl.is-in { background-size: 100% 46%; }
+.case-receipt b mark.hl { color: #000; font-weight: inherit; padding: 0 .06em; margin: 0 -.06em; background-size: 100% 34%; background-position: 0 82%; background-image: linear-gradient(rgba(196, 30, 58, .9), rgba(196, 30, 58, .9)); }
+.hl-js .case-receipt b mark.hl { background-size: 0% 34%; transition-duration: 1.1s; }
+.hl-js .case-receipt b mark.hl.is-in { background-size: 100% 34%; }
+.case-receipt b { color: #000; }
+/* Stand-alone figures: the same stroke, drawn as a rule under the number. */
+.stat-fig { position: relative; display: inline-block; padding-bottom: .16em; color: #000 !important; }
+.stat-fig::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: .12em; background: var(--ed-cardinal, #C41E3A); transform-origin: left; transform: scaleX(1); }
+.hl-js .stat-fig::after { transform: scaleX(0); transition: transform .9s cubic-bezier(.22, .8, .2, 1); transition-delay: inherit; }
+.hl-js .stat-fig.is-in::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .hl-js mark.hl, .hl-js .case-receipt b mark.hl { background-size: 100% 46%; transition: none; }
+  .hl-js .stat-fig::after { transform: scaleX(1); transition: none; }
+}
+
+/* ── Evidence. Real client work set into the text pages. ── */
+.ev-shot { margin: 0; }
+.ev-shot__img { position: relative; overflow: hidden; border-radius: 2px; background: #F1EFE4; }
+.ev-shot__img img, .ev-shot--natural > img { transition: transform 1.4s cubic-bezier(.2, .7, .1, 1); }
+.ev-shot:hover .ev-shot__img img { transform: scale(1.035); }
+.ev-shot figcaption, .ev-site figcaption, .ev-posts figcaption { margin-top: 10px; font-family: var(--font-sans, Inter), system-ui, sans-serif; font-size: 13.5px; line-height: 1.4; color: #666; }
+.ev-shot figcaption b, .ev-site figcaption b { color: #000; font-weight: 600; margin-right: 6px; }
+.ev-shot figcaption a { color: inherit; text-decoration: none; }
+.ev-shot figcaption a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ev-strip-wrap { padding-top: 8px; padding-bottom: clamp(64px, 9vw, 120px); }
+.ev-strip { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 28px); max-width: 1280px; align-items: start; }
+.ev-strip--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr); }
+.ev-strip--flip .ev-strip__lead { order: 2; }
+.ev-strip__lead .ev-shot__img { aspect-ratio: 4 / 3; }
+.ev-strip__side { display: grid; gap: clamp(14px, 2vw, 28px); padding-top: clamp(28px, 5vw, 72px); }
+.ev-strip__side .ev-shot__img { aspect-ratio: 3 / 2; }
+@media (max-width: 760px) {
+  .ev-strip, .ev-strip--flip { grid-template-columns: 1fr; }
+  .ev-strip--flip .ev-strip__lead { order: 0; }
+  .ev-strip__side { grid-template-columns: 1fr 1fr; padding-top: 0; }
+  .ev-strip__side .ev-shot__img { aspect-ratio: 1 / 1; }
+}
+.ev-gallery { display: grid; gap: 18px; margin: 0 0 56px; align-items: start; }
+.ev-gallery--2 { grid-template-columns: 1fr 1fr; }
+.ev-gallery--3 { grid-template-columns: 1fr 1fr 1fr; }
+.ev-shot--natural > img { width: 100%; height: auto; display: block; border-radius: 2px; }
+@media (max-width: 560px) { .ev-gallery--3 { grid-template-columns: 1fr 1fr; } }
+.ev-posts { margin: 0 0 56px; }
+.ev-posts__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 264px); justify-content: start; gap: 16px; align-items: start; }
+.ev-posts__post { border: 1px solid #DEDBCF; border-radius: 14px; overflow: hidden; background: #fff; }
+.ev-posts__post img { width: 100%; height: auto; display: block; }
+.ev-posts__post:nth-child(2) { margin-top: 28px; }
+@media (max-width: 560px) {
+  .ev-posts__row { grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .ev-posts__post { scroll-snap-align: start; }
+  .ev-posts__post:nth-child(2) { margin-top: 0; }
+}
+.ev-site { margin: 0 0 56px; }
+.ev-site__frame { border: 1px solid #000; border-radius: 3px; overflow: hidden; background: #fff; }
+.ev-site__bar { padding: 7px 12px; border-bottom: 1px solid #000; font-family: ui-monospace, 'Geist Mono', SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.3; color: #000; background: #FFFEF7; }
+.ev-site__frame img { width: 100%; height: auto; display: block; }
+.ev-site--aside { margin: 28px 0 0; }
+aside .ev-site { margin: 28px 0 0; }
+/* Inside a case study the pictures run wider than the text measure. */
+@media (min-width: 1180px) { article > .ev-gallery, article > .ev-posts, article > .ev-site { margin-right: -200px; } }
+.ev-gallery--1 { max-width: 100%; }
+.ev-gallery--2.ev-gallery--tall > .ev-shot > img, .ev-gallery--3.ev-gallery--tall > .ev-shot > img { aspect-ratio: 4 / 5; object-fit: cover; }
+.ev-gallery--2.ev-gallery--wide { grid-template-columns: 1fr; }
+.work-thumb { border-radius: 2px; overflow: hidden; background: #F1EFE4; margin-bottom: 18px; display: flex; flex-direction: column; aspect-ratio: 16 / 10; }
+.work-thumb__img { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.work-thumb__img img { transition: transform 1.4s cubic-bezier(.2, .7, .1, 1); }
+.group:hover .work-thumb__img img { transform: scale(1.035); }
+.work-thumb .ev-site__bar { border: 1px solid #000; border-radius: 2px 2px 0 0; }
+.work-thumb--type { align-items: flex-start; justify-content: flex-end; padding: 22px 24px; font-family: var(--font-sans); font-size: clamp(26px, 3vw, 40px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 620; color: #000; }

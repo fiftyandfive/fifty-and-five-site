@@ -7,6 +7,7 @@ import { TiltCard } from '@/components/ui/TiltCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { VERTICALS } from '@/lib/data/verticals';
 import { VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: 'Services | Social, Paid, Content, Brand',
@@ -161,6 +162,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <WorkStrip set="nationalC" />
       <section className="container-edge py-24 md:py-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -337,6 +339,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <WorkStrip set="nationalB" flip />
       {/* Industries We Serve */}
       <section className="container-edge py-20 md:py-28">
         <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">

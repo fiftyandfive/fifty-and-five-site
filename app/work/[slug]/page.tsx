@@ -11,6 +11,9 @@ import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { CTASection } from '@/components/layout/CTASection';
 import { ProseSections } from '@/components/ui/ProseSection';
+import { Marked } from '@/components/ui/Marker';
+import { PostShots, SiteCapture, WorkGallery } from '@/components/ui/Evidence';
+import { GALLERY, POSTS, SITE_CAPTURES } from '@/lib/data/workImages';
 
 // Our own campaign photography (public/images/work). Only real work is shown
 // here; case studies without a real photo open with the receipt instead.
@@ -20,6 +23,12 @@ const REAL_WORK: Record<string, { src: string; alt: string; pos: string }> = {
   'resorts-world': { src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', pos: 'center 30%' },
   'enterprise-holdings': { src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', pos: 'center' },
   barsha: { src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', pos: '100% center' },
+  mezzacorona: { src: '/images/work/mezzacorona-wine-day.jpg', alt: 'Mezzacorona red wine with a cheese and fruit board', pos: 'center 60%' },
+};
+
+const POST_CAPTIONS: Record<string, string> = {
+  streetstrider: 'Creator posts from the StreetStrider program, as they appeared on Instagram.',
+  mezzacorona: 'Creator posts for Mezzacorona Pinot Grigio, as they appeared on Instagram.',
 };
 
 // The first metric, split into a large number and the sentence that explains it.
@@ -154,7 +163,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           {receipt && (
             <div className="case-receipt">
               <div>
-                {receipt.big && <b>{receipt.big}</b>}
+                {receipt.big && (
+                  <b>
+                    <mark className="hl">{receipt.big}</mark>
+                  </b>
+                )}
                 <span>{receipt.rest}</span>
               </div>
             </div>
@@ -177,13 +190,19 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                     {cs.metrics.map((m, i) => (
                       <li key={i} className="flex items-start gap-3 text-body text-text-secondary">
                         <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden />
-                        {m}
+                        <span>
+                          <Marked text={m} />
+                        </span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </SimpleReveal>
             )}
+
+            {GALLERY[cs.slug] && <WorkGallery keys={GALLERY[cs.slug]} />}
+            {POSTS[cs.slug] && <PostShots slug={cs.slug} caption={POST_CAPTIONS[cs.slug] ?? ''} />}
+            {!REAL_WORK[cs.slug] && SITE_CAPTURES[cs.slug] && <SiteCapture slug={cs.slug} client={cs.client} />}
 
             <Section label="01, The Challenge" title="What the brand needed.">
               {cs.challenge}
@@ -251,6 +270,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                   </MagneticButton>
                 </div>
               </GlassCard>
+              {REAL_WORK[cs.slug] && SITE_CAPTURES[cs.slug] && <SiteCapture slug={cs.slug} client={cs.client} />}
             </div>
           </aside>
         </div>

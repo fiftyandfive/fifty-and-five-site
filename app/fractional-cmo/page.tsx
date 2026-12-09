@@ -8,6 +8,7 @@ import { CASE_STUDIES } from '@/lib/data/caseStudies';
 import { PRICING, SITE } from '@/lib/constants';
 import { FACTS } from '@/lib/site-facts';
 import { ClutchProof } from '@/components/ui/ClutchProof';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Fractional CMO for $1M to $20M Companies | Fifty & Five' },
@@ -248,6 +249,7 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
+      <WorkStrip set="nationalB" />
       {/* Seven signs */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -384,6 +386,7 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
+      <WorkStrip set="national" flip />
       {/* Case studies */}
       <section className="container-edge py-16 md:py-24">
         <SimpleReveal>
