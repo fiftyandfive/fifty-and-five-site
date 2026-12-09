@@ -31,7 +31,7 @@ export const WORK = {
   lebron: img('lebron-blaze.jpg', 1500, 2250, 'Blaze Pizza', 'LeBron James integration', 'LeBron James carrying Blaze Pizza boxes', 'blaze-pizza', 'center 22%'),
   blazeTwitter: img('blaze-twitter-2021.jpg', 1300, 1447, 'Blaze Pizza', 'Twitter, 2021', 'A run of Blaze Pizza tweets from 2021', 'blaze-pizza', 'center top'),
   kjLifestyle: img('kendall-jackson-breckenridge-lifestyle.jpg', 1400, 1400, 'Kendall-Jackson', 'Breckenridge winter shoot', 'Kendall-Jackson winter shoot in Breckenridge', 'kendall-jackson'),
-  kj01: img('kendall-jackson-breckenridge-01.jpg', 4000, 4000, 'Kendall-Jackson', 'Breckenridge winter shoot', 'Kendall-Jackson Breckenridge winter shoot', 'kendall-jackson'),
+  kj01: img('kendall-jackson-breckenridge-01.jpg', 2000, 2000, 'Kendall-Jackson', 'Breckenridge winter shoot', 'Kendall-Jackson Breckenridge winter shoot', 'kendall-jackson'),
   kj02: img('kendall-jackson-breckenridge-02.jpg', 4000, 5000, 'Kendall-Jackson', 'Breckenridge winter shoot', 'Kendall-Jackson Breckenridge winter shoot', 'kendall-jackson'),
   lilJon: img('resorts-world-lil-jon.jpg', 1200, 1200, 'Resorts World Bimini', 'Lil Jon concert sweepstakes', 'Resorts World Bimini Lil Jon concert sweepstakes', 'resorts-world', 'center 30%'),
   biminiMarina: img('resorts-world-bimini-marina.jpg', 1600, 800, 'Resorts World Bimini', 'Social content, 2016', 'Aerial view of the Resorts World Bimini marina', 'resorts-world'),
@@ -248,16 +248,17 @@ export const THUMBS: Record<string, { src: string; alt: string; pos?: string; do
 
 // The homepage hero: client work in orbit around the phone, in ring order.
 // Homepage images only (leads may travel; the rest appear nowhere else).
-export const ORBIT: { key: WorkKey; name: string; line: string; pos?: string }[] = [
-  { key: 'lebron', name: 'Blaze Pizza', line: 'Ten years, day zero to 300+ locations', pos: 'center 22%' },
+export const ORBIT: { key: WorkKey; name: string; line: string; pos?: string; zoom?: number; origin?: string }[] = [
+  { key: 'st1', name: 'StreetStrider', line: 'An influencer engine built from zero', pos: '75% center' },
   { key: 'r7', name: 'Rotari', line: 'Part of the Mezzacorona portfolio' },
   { key: 'enterpriseRoad', name: 'Enterprise Holdings', line: 'Six brands across the US and LATAM', pos: '42% center' },
   { key: 'barsha', name: 'Barsha', line: 'LA Times 101 Best Restaurants, two years running', pos: '60% center' },
-  { key: 'm2', name: 'Mezzacorona', line: 'Ten years across the portfolio' },
-  { key: 'st1', name: 'StreetStrider', line: 'An influencer engine built from zero', pos: '35% center' },
+  { key: 'm2', name: 'Mezzacorona', line: 'Ten years across the portfolio', pos: 'left 60%' },
+  { key: 'lebron', name: 'Blaze Pizza', line: 'Ten years, day zero to 300+ locations', pos: 'center 22%' },
   { key: 'kj01', name: 'Kendall-Jackson', line: 'Holidays in Breckenridge' },
-  { key: 'lilJon', name: 'Resorts World', line: 'Lil Jon sweepstakes, Bimini', pos: 'center 30%' },
+  // Cropped in to the headline and photo; the partner logos lower on the flyer stay out of the hero.
+  { key: 'lilJon', name: 'Resorts World', line: 'Lil Jon sweepstakes, Bimini', pos: 'center top', zoom: 1.42, origin: '50% 7%' },
   { key: 'm12', name: 'Mezzacorona', line: 'About 1M followers added' },
-  { key: 'k17', name: 'Kendall-Jackson', line: 'A partnership running since 2020', pos: '70% center' },
-  { key: 'mezzaWineDay', name: 'Mezzacorona', line: 'National Wine Day', pos: '58% 60%' },
+  { key: 'k17', name: 'Kendall-Jackson', line: 'A partnership running since 2020', pos: 'right center' },
+  { key: 'mezzaWineDay', name: 'Mezzacorona', line: 'National Wine Day, 2021', pos: '58% 60%' },
 ];

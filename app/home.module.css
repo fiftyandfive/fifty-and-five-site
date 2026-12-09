@@ -39,11 +39,11 @@
 .clutch { margin-top: 16px; }
 
 /* phone feed */
-.stage { position: relative; isolation: isolate; perspective: 1800px; display: flex; justify-content: center; padding: 10px 0 30px; touch-action: pan-y; cursor: grab;
+.stage { position: relative; isolation: isolate; perspective: 1800px; display: flex; justify-content: center; padding: 10px 0 30px; touch-action: pan-y pinch-zoom; cursor: grab;
   --or: 290px; --os: 0.285; --otx: -20deg; --otz: -13deg; --ocy: 58px; }
 .stage[data-dragging] { cursor: grabbing; }
 .phone { --ph: 540px; position: relative; z-index: 0; width: 340px; height: 705px; border-radius: 56px; background: #1a1a1c; padding: 11px;
-  transform: rotateY(-20deg) rotateX(7deg) rotateZ(2.5deg);
+  transform: rotateY(-20deg) rotateX(7deg) rotateZ(2.5deg) scale(var(--phs, 1));
   box-shadow: inset 0 0 0 2px #3a3a3e, 40px 60px 80px -30px rgba(16, 23, 49, 0.45), 12px 18px 30px -10px rgba(16, 23, 49, 0.25); }
 .phone::after { content: ''; position: absolute; inset: 0; border-radius: 56px; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 28%); }
 .screen { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #fff; }
@@ -90,15 +90,26 @@
 .ocap b { display: block; font-size: 28px; font-weight: 620; letter-spacing: -0.015em; line-height: 1.15; }
 .ocap span { display: block; margin-top: 5px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.3; opacity: 0.94; }
 
-/* desktop: scrolling the hero flies inside the ring before the page goes on */
+.opause { position: absolute; right: 0; top: 6px; z-index: 4000; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); color: var(--charcoal); opacity: 0.6; cursor: pointer; transition: opacity 0.2s; }
+.opause:hover, .opause:focus-visible { opacity: 1; }
+.opause:focus-visible { outline: 2px solid var(--cardinal); outline-offset: 3px; }
+.stage[data-paused] .feed, .stage[data-paused] .media img { animation-play-state: paused; }
+
+/* desktop: scrolling the hero flies inside the ring before the page goes on.
+   The pin and its runway exist only once HeroOrbit is running (data-fly). */
 @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
-  :global(html.hl-js) .pin { position: sticky; top: var(--pinTop, 0px); min-height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: center; }
-  :global(html.hl-js) .runway { display: block; height: 100vh; }
-  :global(html.hl-js) .inside { display: block; position: absolute; left: 0; right: 0; bottom: clamp(18px, 4vh, 40px); margin: 0; text-align: center; font-family: var(--serif); font-size: 18px; color: var(--charcoal); opacity: 0; pointer-events: none; }
+  :global(html.hl-js) .pin { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .hero[data-fly] .pin { position: sticky; top: var(--pinTop, 0px); overflow: hidden; overflow: clip; }
+  .hero[data-fly] .runway { display: block; height: 100vh; }
+  .hero[data-fly] .inside { display: block; visibility: hidden; position: absolute; left: 0; right: 0; bottom: clamp(18px, 4vh, 40px); margin: 0; text-align: center; font-family: var(--serif); font-size: 18px; color: var(--charcoal); opacity: 0; pointer-events: none; }
 }
 
-@media (min-width: 1360px) { .stage { padding-left: 28px; } }
-@media (max-width: 1359px) { .stage { --or: 266px; --os: 0.265; --ocy: 54px; } }
+/* The ring's size steps with the window so it always clears the headline:
+   measured gap of at least 24px across a full turn at every width. Below 1380px
+   the last headline line stops wrapping and runs longer, so the ring tightens. */
+@media (min-width: 1380px) { .stage { padding-left: 28px; } }
+@media (max-width: 1379px) { .stage { --or: 250px; --os: 0.26; --ocy: 54px; } }
+@media (max-width: 1299px) { .stage { --or: 266px; --os: 0.265; --ocy: 54px; } }
 @media (max-width: 1179px) { .stage { --or: 222px; --os: 0.235; --ocy: 50px; } }
 
 /* proof */
@@ -207,9 +218,11 @@
 
 @media (max-width: 1000px) {
   .heroGrid, .proof, .secHead, .cmoGrid { grid-template-columns: 1fr; gap: 28px; }
-  .stage { padding: 24px 0 8px; --or: 205px; --os: 0.2; --otx: -18deg; --otz: -9deg; --ocy: 40px; }
+  .stage { padding: 24px 0 8px; --or: 205px; --os: 0.8; --otx: -18deg; --otz: -9deg; --ocy: 40px; }
+  .otile { width: 100px; height: 126.5px; border-radius: 3px; box-shadow: 0 16px 24px -14px rgba(16, 23, 49, 0.6), 0 5px 10px -6px rgba(16, 23, 49, 0.32); }
+  .otile:focus-visible { outline-width: 3px; outline-offset: 3px; }
   .ocap { display: none; }
-  .phone { --ph: 428px; transform: rotateY(-14deg) rotateX(5deg) rotateZ(2deg); width: 290px; height: 602px; border-radius: 48px; }
+  .phone { --ph: 428px; transform: rotateY(-14deg) rotateX(5deg) rotateZ(2deg) scale(var(--phs, 1)); width: 290px; height: 602px; border-radius: 48px; }
   .phone::after { border-radius: 48px; }
   .screen { border-radius: 38px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -241,8 +254,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .feed, .media img, .tile img { animation: none !important; }
+  .opause { display: none; }
 }
 @media (max-width: 640px) { .axis span:nth-child(even) { display: none; } }
+@media print { .otile, .opause, .inside, .runway { display: none !important; } }
 .axis span:first-child { transform: none; }
 .axis span:last-child { transform: translateX(-100%); }
 

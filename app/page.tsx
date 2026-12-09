@@ -73,7 +73,7 @@ const WORK = [
 // Client work in orbit around the hero phone. Each tile opens its case study.
 const ORBIT_TILES = ORBIT.map((o) => {
   const w: WorkImage = WORK_IMAGES[o.key];
-  return { href: `/work/${w.slug}`, src: w.src, alt: w.alt, name: o.name, line: o.line, pos: o.pos ?? w.pos };
+  return { href: `/work/${w.slug}`, src: w.src, alt: w.alt, name: o.name, line: o.line, pos: o.pos ?? w.pos, zoom: o.zoom, origin: o.origin };
 });
 
 // Timeline positions: (year - 2008) / 18.9 of the width.
