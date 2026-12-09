@@ -366,7 +366,7 @@ export default function WineSocialMediaLandingPage() {
         </p>
       </section>
 
-      <WorkStrip set="wine" />
+      <WorkStrip set="wine-1" />
       {/* Why it works */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -395,7 +395,7 @@ export default function WineSocialMediaLandingPage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
-      <WorkStrip set="wineB" flip />
+      <WorkStrip set="wine-2" flip />
       {/* FAQ */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

@@ -43,11 +43,11 @@ const SEAT_MENU = [
 const FAQS = [
   {
     q: 'Why not hire a full-time marketer?',
-    a: 'You could. A real CMO runs $200K+. A coordinator runs $65K and still needs managing. A seat gives you senior judgment on call, at a fraction of the cost.',
+    a: 'You could. A real CMO runs $200K+. A coordinator runs $65K and still needs managing. An engagement gives you senior judgment on call, at a fraction of the cost.',
   },
   {
     q: 'What if we already have a marketing person?',
-    a: 'Keep them. The seat gives them direction, systems, and a senior sounding board instead of guessing alone.',
+    a: 'Keep them. The engagement gives them direction, systems, and a senior sounding board instead of guessing alone.',
   },
   {
     q: 'What results should we expect?',
@@ -59,11 +59,11 @@ const FAQS = [
   },
   {
     q: 'What does a fractional CMO actually do?',
-    a: 'A fractional CMO sets marketing strategy, budget, and channel priorities on a part-time basis and stays accountable for the result, without becoming a full-time hire. In practice that is a monthly strategy session, a written brief covering what moved and what is next, one prioritized recommendation scoped and ready to execute, and direct access in between. Hands-on execution is priced separately so the seat stays strategic.',
+    a: 'A fractional CMO sets marketing strategy, budget, and channel priorities on a part-time basis and stays accountable for the result, without becoming a full-time hire. In practice that is a monthly strategy session, a written brief covering what moved and what is next, one prioritized recommendation scoped and ready to execute, and direct access in between. Hands-on execution is priced separately so the engagement stays strategic.',
   },
   {
     q: 'How much does a fractional CMO cost compared to a full-time CMO?',
-    a: 'A full-time CMO runs $200,000 or more per year before benefits, bonus, and equity. A fractional CMO seat starts at $4,000 per month on a month-to-month basis with 30 days notice. The seat is not just cheaper, it is a different shape: you are buying senior judgment and accountability rather than headcount you have to manage, onboard, and eventually replace.',
+    a: 'A full-time CMO runs $200,000 or more per year before benefits, bonus, and equity. A fractional CMO engagement starts at $4,000 per month on a month-to-month basis with 30 days notice. The engagement is not just cheaper, it is a different shape: you are buying senior judgment and accountability rather than headcount you have to manage, onboard, and eventually replace.',
   },
   {
     q: 'What size company needs a fractional CMO?',
@@ -71,7 +71,7 @@ const FAQS = [
   },
   {
     q: 'Is a fractional CMO better than an agency?',
-    a: 'They solve different problems. An agency gives you a team and production capacity: content, campaigns, paid media. A fractional CMO gives you senior strategy and ownership of the number, without embedded execution. Many companies use both, with the seat setting strategy and an agency or in-house coordinator executing it. If you already have a plan and just need more of it shipped, you want the retainer, not the seat.',
+    a: 'They solve different problems. An agency gives you a team and production capacity: content, campaigns, paid media. A fractional CMO gives you senior strategy and ownership of the number, without embedded execution. Many companies use both, with the engagement setting strategy and an agency or in-house coordinator executing it. If you already have a plan and just need more of it shipped, you want the retainer, not the engagement.',
   },
   {
     q: 'Why hire Fifty & Five instead of a fractional CMO?',
@@ -84,8 +84,8 @@ const SEVEN_SIGNS = [
   { sign: 'You are comparing a $200K salary to doing nothing', why: 'Those are rarely the only two options, but they are the only two most owners have priced out.' },
   { sign: 'Your digital presence is ten years behind your work', why: 'Referral-built businesses are prone to this. The work is excellent and nobody with senior marketing judgment has owned the storefront.' },
   { sign: 'You have a marketing person, but no marketing direction', why: 'A coordinator can execute. Most cannot set strategy, and should not be asked to. The gap is seniority, not headcount.' },
-  { sign: 'You want strategy, not another person to manage', why: 'Hiring in-house means onboarding, managing, and eventually replacing someone. The seat is built to skip that.' },
-  { sign: 'You are doing $1M to $20M in revenue', why: 'Below that, the founder can usually still hold marketing. Above $20M, most companies can staff a full team. In between is where the seat earns its cost.' },
+  { sign: 'You want strategy, not another person to manage', why: 'Hiring in-house means onboarding, managing, and eventually replacing someone. The engagement is built to skip that.' },
+  { sign: 'You are doing $1M to $20M in revenue', why: 'Below that, the founder can usually still hold marketing. Above $20M, most companies can staff a full team. In between is where the engagement earns its cost.' },
   { sign: 'You want the option to walk away', why: 'A full-time hire is a long commitment either way it goes. Month to month with 30 days notice is a different kind of bet.' },
 ];
 
@@ -93,14 +93,14 @@ const COST_COMPARISON = [
   { option: 'Full-time CMO', cost: '$200,000+ per year', get: 'Full ownership and senior strategy, plus a fixed cost and a hire to manage', fits: 'Companies past roughly $20M' },
   { option: 'Marketing coordinator', cost: 'About $65,000 per year', get: 'Execution capacity. A coordinator runs a plan, they do not set one', fits: 'Any of the above, once someone senior sets direction' },
   { option: 'Agency retainer', cost: 'From $4,000 per month', get: 'A team and production capacity: content, campaigns, paid media', fits: 'When you need volume shipped' },
-  { option: 'Fractional CMO seat', cost: 'From $4,000 per month', get: 'Senior strategy and accountability on call, with no headcount to manage', fits: '$1M to $20M owner-operators' },
+  { option: 'Fractional CMO engagement', cost: 'From $4,000 per month', get: 'Senior strategy and accountability on call, with no headcount to manage', fits: '$1M to $20M owner-operators' },
 ];
 
 const REVENUE_BANDS = [
-  { band: '$1M to $3M', what: 'The founder is still the marketing department. The seat buys back the 11pm shift and puts one prioritized move in front of you each month instead of ten half-finished ones.' },
-  { band: '$3M to $10M', what: 'There is usually a coordinator or an agency, and nobody senior directing either. The seat sets the plan, holds the vendors to it, and builds the scoreboard.' },
-  { band: '$10M to $20M', what: 'Budget is real enough that the wrong channel mix costs six figures a year. The seat owns budget allocation and the decision of what to stop doing.' },
-  { band: 'Above $20M', what: 'Most companies here can justify a full-time CMO and an in-house team. We will tell you that rather than sell you a seat you have outgrown.' },
+  { band: '$1M to $3M', what: 'The founder is still the marketing department. The engagement buys back the 11pm shift and puts one prioritized move in front of you each month instead of ten half-finished ones.' },
+  { band: '$3M to $10M', what: 'There is usually a coordinator or an agency, and nobody senior directing either. The engagement sets the plan, holds the vendors to it, and builds the scoreboard.' },
+  { band: '$10M to $20M', what: 'Budget is real enough that the wrong channel mix costs six figures a year. The engagement owns budget allocation and the decision of what to stop doing.' },
+  { band: 'Above $20M', what: 'Most companies here can justify a full-time CMO and an in-house team. We will tell you that rather than sell you an engagement you have outgrown.' },
 ];
 
 const PROOF_STATS = [
@@ -249,7 +249,7 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
-      <WorkStrip set="nationalB" />
+      <WorkStrip set="cmo-1" />
       {/* Seven signs */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -262,7 +262,7 @@ export default function FractionalCmoPage() {
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
             You need a fractional CMO when nobody senior owns where marketing goes next and the
             business is large enough that guessing costs real money. If two or more of these sound
-            like your company, the seat is worth a conversation.
+            like your company, the engagement is worth a conversation.
           </p>
         </div>
         <div className="mt-12 max-w-3xl space-y-4">
@@ -296,7 +296,7 @@ export default function FractionalCmoPage() {
           <div className="md:col-span-8">
             <ul className="space-y-4 text-body-lg text-text-secondary leading-[1.6] max-w-2xl">
               <li>
-                Pre-revenue or early-stage. The seat is built for $1M-20M operators with a real
+                Pre-revenue or early-stage. The engagement is built for $1M-20M operators with a real
                 business to protect, not a startup still validating an idea.
               </li>
               <li>
@@ -304,7 +304,7 @@ export default function FractionalCmoPage() {
                 post, hire a coordinator instead.
               </li>
               <li>
-                Anyone who wants content volume without strategy. That is a retainer, not a seat.
+                Anyone who wants content volume without strategy. That is a retainer, not an engagement.
                 See <Link href="/services" className="text-accent hover:text-accent-light underline underline-offset-2">Services</Link> for that.
               </li>
             </ul>
@@ -322,7 +322,7 @@ export default function FractionalCmoPage() {
             Fractional CMO for companies doing $1M to $20M
           </h2>
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
-            The seat is built for owner-operated companies between $1M and $20M in revenue, and
+            The engagement is built for owner-operated companies between $1M and $20M in revenue, and
             what it does changes across that range. Here is what the job actually looks like at
             each size.
           </p>
@@ -348,7 +348,7 @@ export default function FractionalCmoPage() {
             The menu
           </div>
           <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
-            What a seat includes.
+            What an engagement includes.
           </h2>
         </div>
         <div className="mt-12 max-w-3xl space-y-4">
@@ -386,7 +386,7 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
-      <WorkStrip set="national" flip />
+      <WorkStrip set="cmo-2" flip />
       {/* Case studies */}
       <section className="container-edge py-16 md:py-24">
         <SimpleReveal>
@@ -402,7 +402,7 @@ export default function FractionalCmoPage() {
                   We made their ads worse. Store revenue went up 156%.
                 </h2>
                 <p className="mt-4 text-body-lg text-text-secondary max-w-2xl leading-[1.7]">
-                  A DTC apparel brand was underwater on every ad dollar. We took the seat as a
+                  A DTC apparel brand was underwater on every ad dollar. We took the engagement as a
                   fractional CMO, not a media buyer, and fixed the revenue system instead of the ad
                   account. Six weeks, same budget.
                 </p>
@@ -440,7 +440,7 @@ export default function FractionalCmoPage() {
                 </h2>
                 <p className="mt-4 text-body-lg text-text-secondary max-w-2xl leading-[1.7]">
                   A general contractor&rsquo;s decade-old WordPress site was the actual bottleneck,
-                  not ad spend or content volume. We took the seat, rebuilt the site as the first
+                  not ad spend or content volume. We took the engagement, rebuilt the site as the first
                   move, and the results showed up in two weeks.
                 </p>
                 <div className="mt-8 grid grid-cols-2 gap-6 max-w-2xl">
@@ -479,7 +479,7 @@ export default function FractionalCmoPage() {
           </h2>
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
             A full-time CMO runs $200,000 or more per year before benefits, bonus, and equity. A
-            fractional CMO seat starts at $4,000 per month. The point is not that the seat is
+            fractional CMO engagement starts at $4,000 per month. The point is not that the engagement is
             cheaper, it is that it is the right shape for a company that needs senior direction
             without needing a full-time executive.
           </p>
@@ -519,7 +519,7 @@ export default function FractionalCmoPage() {
           </table>
         </div>
         <p className="mt-6 max-w-3xl text-body text-text-secondary leading-[1.65]">
-          None of these are mutually exclusive. The setup we see work most often is a seat setting
+          None of these are mutually exclusive. The setup we see work most often is an engagement setting
           strategy, a coordinator or agency executing it, and the owner finally out of the 11pm
           marketing shift.
         </p>
@@ -542,16 +542,16 @@ export default function FractionalCmoPage() {
           </div>
           <div className="mt-6 pt-6 border-t border-glass-border">
             <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-              Not included in the seat
+              Not included in the engagement
             </div>
             <p className="mt-2 text-body text-text-secondary leading-[1.6]">
               Hands-on execution: content production, ad management, website builds. That is real
-              work, priced and scoped separately so the seat stays strategic advice, not another
+              work, priced and scoped separately so the engagement stays strategic advice, not another
               vendor bill in disguise.
             </p>
           </div>
           <p className="mt-5 text-body-lg text-text-secondary leading-[1.7]">
-            Projects (site rebuilds, ad management at scale) priced separately so the seat stays
+            Projects (site rebuilds, ad management at scale) priced separately so the engagement stays
             strategic.
           </p>
           <div className="mt-6 pt-6 border-t border-glass-border">
@@ -561,15 +561,6 @@ export default function FractionalCmoPage() {
             <p className="mt-2 text-body text-text-secondary leading-[1.6]">
               No contract. Thirty days is the whole commitment. If the work is not earning its
               keep, you walk. No penalty, no hard feelings.
-            </p>
-          </div>
-          <div className="mt-6 pt-6 border-t border-glass-border">
-            <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-              Why the seat is capped
-            </div>
-            <p className="mt-2 text-body text-text-secondary leading-[1.6]">
-              We hold a maximum of three seats at a time. Senior attention does not scale past
-              that without becoming the exact problem a fractional seat is supposed to solve.
             </p>
           </div>
         </div>
@@ -619,7 +610,7 @@ export default function FractionalCmoPage() {
             Fractional CMO by industry
           </h2>
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
-            The seat is the same in every category. What changes is how much of the first quarter
+            The engagement is the same in every category. What changes is how much of the first quarter
             goes to learning your rules instead of fixing your bottleneck. Four categories where
             we start on day one instead of month seven.
           </p>
@@ -667,7 +658,7 @@ export default function FractionalCmoPage() {
             <GlassCard className="h-full flex flex-col p-7">
               <h3 className="font-serif text-[22px] leading-[1.2] text-text-primary">B2B and tech</h3>
               <p className="mt-3 text-body text-text-secondary leading-[1.6] flex-1">
-                B2B buyers decide in the sales call, not in a feed. The seat sets strategy, budget,
+                B2B buyers decide in the sales call, not in a feed. The engagement sets strategy, budget,
                 and channel priorities around that cycle and directs the people already doing the
                 work. Past brands include Microsoft, SAP, and NETGEAR.
               </p>
@@ -686,7 +677,7 @@ export default function FractionalCmoPage() {
             Frequently asked
           </div>
           <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
-            Straight answers about the seat.
+            Straight answers about the engagement.
           </h2>
         </div>
         <div className="mt-12 max-w-3xl space-y-5">
@@ -719,7 +710,7 @@ export default function FractionalCmoPage() {
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            Local seat
+            Local engagement
           </div>
           <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
             Fractional CMO in Orlando
@@ -748,7 +739,7 @@ export default function FractionalCmoPage() {
         <p className="mt-3 text-meta text-text-tertiary">
           Based in Central Florida?{' '}
           <Link href="/fractional-cmo-orlando" className="text-accent hover:text-accent-light underline underline-offset-2">
-            Meet the operator behind the seat
+            Meet the operator behind the engagement
           </Link>.
         </p>
         <div className="mt-10 flex flex-col items-center gap-3">

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     images: ['/opengraph-image'],
     title: 'Fractional CMO Orlando | Lucas Vandenberg, Fifty & Five',
     description:
-      `Founder-led fractional CMO seat for Orlando-area owner-operators. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands, one senior operator on call.`,
+      `Founder-led fractional CMO engagement for Orlando-area owner-operators. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands, one senior operator on call.`,
     url: 'https://fiftyandfive.com/fractional-cmo-orlando',
     type: 'website',
   },
@@ -49,7 +49,7 @@ const TIMELINE = [
 const LOCAL_WORK = [
   {
     client: 'Landmark Contracting',
-    what: 'A Central Florida general contractor whose decade-old website had produced one request for quote in ten years. I took the seat, called the site the actual bottleneck, and rebuilt it first. Four requests for quote came in the first two weeks.',
+    what: 'A Central Florida general contractor whose decade-old website had produced one request for quote in ten years. I took the engagement, called the site the actual bottleneck, and rebuilt it first. Four requests for quote came in the first two weeks.',
   },
   {
     client: 'Central Florida Talent',
@@ -68,7 +68,7 @@ const LOCAL_WORK = [
 const FAQS = [
   {
     q: 'What does a fractional CMO in Orlando cost?',
-    a: 'My seats start at $4,000 per month, scoped to the business and how much oversight it needs, on a month-to-month basis with no long-term contract. That is a fraction of what a full-time CMO costs before benefits and equity.',
+    a: 'My engagements start at $4,000 per month, scoped to the business and how much oversight it needs, on a month-to-month basis with no long-term contract. That is a fraction of what a full-time CMO costs before benefits and equity.',
   },
   {
     q: "What is Lucas Vandenberg's background?",
@@ -76,7 +76,7 @@ const FAQS = [
   },
   {
     q: 'Does a fractional CMO replace my in-house marketing person?',
-    a: 'No. I set strategy and direction; your existing marketing person or agency still executes. Most clients keep their in-house hire and use the seat to give them a plan and a senior sounding board instead of guessing alone.',
+    a: 'No. I set strategy and direction; your existing marketing person or agency still executes. Most clients keep their in-house hire and use the engagement to give them a plan and a senior sounding board instead of guessing alone.',
   },
   {
     q: 'What size company is a good fit?',
@@ -88,7 +88,7 @@ const FAQS = [
   },
   {
     q: 'What does a fractional CMO in Orlando do?',
-    a: 'The same job a full-time CMO does, part-time, for a local owner-operator. I set marketing strategy, budget, and channel priorities, oversee whoever executes, and stay accountable for the number. In Orlando specifically that has meant calling a general contractor\'s website the bottleneck rather than his ad spend, and rebuilding a thirty-year talent agency\'s digital presence so casting directors and AI assistants could both find it. The full menu of what the seat includes is on the fractional CMO seat page.',
+    a: 'The same job a full-time CMO does, part-time, for a local owner-operator. I set marketing strategy, budget, and channel priorities, oversee whoever executes, and stay accountable for the number. In Orlando specifically that has meant calling a general contractor\'s website the bottleneck rather than his ad spend, and rebuilding a thirty-year talent agency\'s digital presence so casting directors and AI assistants could both find it. The full menu of what the engagement includes is on the fractional CMO engagement page.',
   },
   {
     q: 'Which Orlando companies has Lucas Vandenberg worked with?',
@@ -96,11 +96,11 @@ const FAQS = [
   },
   {
     q: 'Do you take fractional CMO clients outside Orlando?',
-    a: 'Yes, the seat is not restricted to Central Florida, and several clients are not local. The reason this page exists is that proximity genuinely changes the first ninety days for an Orlando owner-operator: I can sit in your office, walk your location, and meet the people who answer your phone. If you are outside the market, the seat works the same way and the fractional CMO page is the better starting point.',
+    a: 'Yes, the engagement is not restricted to Central Florida, and several clients are not local. The reason this page exists is that proximity genuinely changes the first ninety days for an Orlando owner-operator: I can sit in your office, walk your location, and meet the people who answer your phone. If you are outside the market, the engagement works the same way and the fractional CMO page is the better starting point.',
   },
   {
     q: 'Why hire a fractional CMO in Orlando instead of a national firm?',
-    a: 'A national fractional CMO firm assigns you a consultant you may never meet in person and who has not run this specific market. I am based in Orlando, run Fifty & Five from here, and take the seat myself, not a firm placement.',
+    a: 'A national fractional CMO firm assigns you a consultant you may never meet in person and who has not run this specific market. I am based in Orlando, run Fifty & Five from here, and take the engagement myself, not a firm placement.',
   },
 ];
 
@@ -154,7 +154,7 @@ export default function FractionalCmoOrlandoPage() {
                 category: 'Marketing Leadership',
                 name: 'Fractional CMO, Orlando',
                 description:
-                  'Founder-led fractional CMO seat for Orlando-area owner-operators. Strategy, budget, and channel oversight from the operator behind 222+ brands.',
+                  'Founder-led fractional CMO engagement for Orlando-area owner-operators. Strategy, budget, and channel oversight from the operator behind 222+ brands.',
                 provider: { '@id': 'https://fiftyandfive.com/#lucas-vandenberg' },
                 offers: {
                   '@type': 'Offer',
@@ -222,16 +222,16 @@ export default function FractionalCmoOrlandoPage() {
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             The fractional CMO in Orlando at Fifty &amp; Five is Lucas Vandenberg, the founder,
-            not a placement from a national firm. The seat is for owner-operators doing $1M to
+            not a placement from a national firm. The engagement is for owner-operators doing $1M to
             $20M in revenue in Orlando, Winter Park, Lake Nona, and the rest of Central Florida
             who need senior marketing judgment on call without adding a full-time hire. I have
             led marketing and social strategy for 222+ brands across 5 continents since founding
-            Fifty &amp; Five in 2008, and I take the seat myself.
+            Fifty &amp; Five in 2008, and I take the engagement myself.
           </p>
         </SimpleReveal>
         <SimpleReveal delay={0.35}>
           <p className="mt-4 text-meta text-text-tertiary">
-            This is the Orlando seat of Fifty &amp; Five&rsquo;s national{' '}
+            This is the Orlando side of Fifty &amp; Five&rsquo;s national{' '}
             <Link href="/fractional-cmo" className="text-accent hover:text-accent-light underline underline-offset-2">
               Fractional CMO practice
             </Link>
@@ -276,7 +276,7 @@ export default function FractionalCmoOrlandoPage() {
         </div>
       </section>
 
-      <WorkStrip set="florida" />
+      <WorkStrip set="cmo-orlando" />
       {/* Local work */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -288,7 +288,7 @@ export default function FractionalCmoOrlandoPage() {
           </h2>
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
             The Fortune 500 logos are real, and they are not why an Orlando owner-operator should
-            hire me. This is the local work, in this market, where I was the one holding the seat.
+            hire me. This is the local work, in this market, where I was the one leading the engagement.
           </p>
         </div>
         <div className="mt-12 max-w-3xl space-y-4">
@@ -310,7 +310,7 @@ export default function FractionalCmoOrlandoPage() {
             engagement includes, what it costs, and how it compares to a full-time hire lives on
             the{' '}
             <Link href="/fractional-cmo" className="text-accent hover:text-accent-light underline underline-offset-2">
-              fractional CMO seat
+              fractional CMO engagement
             </Link>{' '}
             page. This page is about who holds it here.
           </p>
@@ -376,7 +376,7 @@ export default function FractionalCmoOrlandoPage() {
             Frequently asked
           </div>
           <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
-            Straight answers about the seat.
+            Straight answers about the engagement.
           </h2>
         </div>
         <div className="mt-12 max-w-3xl space-y-5">

@@ -13,7 +13,7 @@ Do NOT ship expiring Dropbox `?st=` hotlinks.
 | `lebron-blaze.jpg` | Hero (right) | Blaze × LeBron |
 | `kendall-jackson-breckenridge-lifestyle.jpg` | Hero (left) | Kendall-Jackson |
 | `kendall-jackson-breckenridge-01.jpg` | Work 1 | Kendall-Jackson |
-| `barsha.png` | Work 2 | Barsha (LA Times 101 Best) |
+| `barsha.jpg` | Work 2 | Barsha (LA Times 101 Best) |
 | `kendall-jackson-breckenridge-02.jpg` | Work 3 | Kendall-Jackson |
 | `resorts-world-lil-jon.jpg` | Work 4 | Resorts World |
 | `enterprise-road.jpg` | Work 5 | Enterprise |

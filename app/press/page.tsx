@@ -27,7 +27,7 @@ const PRESS_MENTIONS = [
     source: 'Moneywise',
     title: "Hollywood's $300K-to-$3K Problem Is Already Here for Branded Content",
     description:
-      'Expert analysis of the Moneywise investigation into AI production cost collapse — and what it means for every brand still budgeting for traditional content shoots.',
+      'Expert analysis of the Moneywise investigation into AI production cost collapse, and what it means for every brand still budgeting for traditional content shoots.',
     url: '/blog/hollywood-ai-production-costs-branded-content',
     type: 'Expert Commentary' as const,
     date: '2026',
@@ -85,7 +85,7 @@ const THOUGHT_LEADERSHIP = [
   },
   {
     title: 'Best Social Media Agency for Hospitality & Resorts',
-    description: 'What to look for in a hospitality social media partner — from an agency that has managed Resorts World, Polynesian Cultural Center, and 5 tourism boards.',
+    description: 'What to look for in a hospitality social media partner, from an agency that has managed Resorts World, Polynesian Cultural Center, and 5 tourism boards.',
     href: '/blog/best-social-media-agency-hospitality-resorts',
     source: 'Original Research',
   },
@@ -172,7 +172,7 @@ export default function PressPage() {
         </div>
       </section>
 
-      <WorkStrip set="nationalC" />
+      <WorkStrip set="press" />
       {/* Thought Leadership */}
       <section className="container-edge pb-20 md:pb-28">
         <div className="max-w-3xl">

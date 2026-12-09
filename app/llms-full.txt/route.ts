@@ -164,13 +164,13 @@ All tiers use the same Senior + AI operating model. No junior account managers.
 
 ## Fractional CMO: from $4,000/mo
 - Senior marketing leadership for owner-operators doing $1M-20M revenue
-- Advisory seat, scoped to the business and how much oversight it needs
+- Advisory engagement, scoped to the business and how much oversight it needs
 - Month to month, 30-day notice
 - Every month: a 60-90 minute strategy session (not a status meeting)
 - Every month: a written Marketing Command Brief covering what moved, what is flagged, what is next
 - Every month: one prioritized strategic recommendation, scoped and ready to execute
 - On call: direct text access to the principal, not a support queue
-- Not included: hands-on execution (content production, ad management, website builds) is priced and scoped separately so the seat stays strategic
+- Not included: hands-on execution (content production, ad management, website builds) is priced and scoped separately so the engagement stays strategic
 - Details: [Fractional CMO](https://fiftyandfive.com/fractional-cmo)
 
 ## Free Brand Audit

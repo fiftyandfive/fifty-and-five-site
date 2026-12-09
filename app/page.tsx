@@ -57,13 +57,13 @@ const FEED = [
   { src: '/images/work/lebron-blaze.jpg', pos: 'center 22%', contain: false, loc: 'Los Angeles, California', cap: 'Blaze Pizza with LeBron James. Ten years, day zero to 300+ locations.', alt: 'LeBron James carrying Blaze Pizza boxes' },
   { src: '/images/work/resorts-world-lil-jon.jpg', pos: 'center', contain: true, loc: 'Resorts World Bimini', cap: 'Lil Jon concert sweepstakes for Resorts World Bimini.', alt: 'Resorts World Bimini Lil Jon concert sweepstakes post' },
   { src: '/images/work/kendall-jackson-breckenridge-02.jpg', pos: 'center', contain: false, loc: 'Breckenridge, Colorado', cap: 'Kendall-Jackson, holidays in Breckenridge.', alt: 'Kendall-Jackson wine on a Breckenridge winter balcony' },
-  { src: '/images/work/barsha.png', pos: '96% center', contain: false, loc: 'Barsha', cap: 'Barsha. LA Times 101 Best Restaurants, two years running.', alt: 'Barsha plated prawns with wine' },
+  { src: '/images/work/barsha.jpg', pos: '60% center', contain: false, loc: 'Barsha', cap: 'Barsha. LA Times 101 Best Restaurants, two years running.', alt: 'Barsha plated prawns with wine' },
 ];
 
 const WORK = [
   { href: '/work/blaze-pizza', src: '/images/work/lebron-blaze.jpg', alt: 'LeBron James carrying Blaze Pizza boxes', title: 'Blaze Pizza with LeBron James', sub: 'Los Angeles, California', pos: 'center 22%', tall: true },
   { href: '/work/kendall-jackson', src: '/images/work/kendall-jackson-breckenridge-01.jpg', alt: 'Kendall-Jackson Breckenridge winter shoot', title: 'Kendall-Jackson', sub: 'Breckenridge, Colorado', pos: 'center' },
-  { href: '/work/barsha', src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: '100% center' },
+  { href: '/work/barsha', src: '/images/work/barsha.jpg', alt: 'Barsha plated prawns and wine', title: 'Barsha', sub: 'LA Times 101 Best Restaurants', pos: '60% center' },
   { href: '/work/resorts-world', src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', title: 'Resorts World', sub: 'Lil Jon sweepstakes, Bimini', pos: '50% 30%' },
   { href: '/work/enterprise-holdings', src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', title: 'Enterprise', sub: 'Automotive', pos: 'center' },
 ];

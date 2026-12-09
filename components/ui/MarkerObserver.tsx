@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { RESULT_RE, isResult } from '@/lib/marker';
+import { RESULT_RE, isResult, startsClean } from '@/lib/marker';
 
 // Pages that keep their own treatment, or whose content React re-renders.
 const SKIP = [/^\/$/, /^\/work$/, /^\/blog/, /^\/audit/, /^\/contact/, /^\/privacy/, /^\/terms/, /^\/demo/, /^\/review/];
@@ -21,7 +21,7 @@ function markBlock(el: Element, seen: Set<string>) {
       let m: RegExpExecArray | null;
       while ((m = RESULT_RE.exec(text))) {
         const i = m.index;
-        if (i > 0 && /[\w$.,]/.test(text[i - 1])) continue;
+        if (!startsClean(text, i)) continue;
         if (!isResult(m[0], text.slice(i + m[0].length, i + m[0].length + 8))) continue;
         if (seen.has(m[0])) continue; // each figure is marked once per page
         seen.add(m[0]);
@@ -48,7 +48,7 @@ export function MarkerObserver() {
       if (!main) return;
       if (!SKIP.some((re) => re.test(pathname || '/'))) {
         const seen = new Set<string>();
-        main.querySelectorAll('mark.hl').forEach((m) => seen.add(m.textContent || ''));
+        main.querySelectorAll('mark.hl, .stat-fig').forEach((m) => seen.add((m.textContent || '').trim()));
         main.querySelectorAll(BLOCKS).forEach((el) => markBlock(el, seen));
       }
       const marks = Array.from(main.querySelectorAll<HTMLElement>('mark.hl, .stat-fig'));

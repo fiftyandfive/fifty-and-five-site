@@ -77,7 +77,7 @@ const TIERS = [
 
 const QUOTES = [
   {
-    text: 'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company — we have a real relationship.',
+    text: 'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company. We have a real relationship.',
     role: 'Director of Digital Growth',
     company: 'Blaze Pizza',
   },
@@ -274,22 +274,22 @@ export default function AutopilotPage() {
             <li className="flex gap-2.5 items-start">
               <span className="text-[#C41E3A] font-semibold shrink-0 mt-px">✓</span>
               <span>
-                <strong className="font-semibold">Blue-ocean niche analysis</strong>{' '}
-                <span className="text-graphite">— the angle your category isn't claiming yet</span>
+                <strong className="font-semibold">Blue-ocean niche analysis:</strong>{' '}
+                <span className="text-graphite">the angle your category isn't claiming yet</span>
               </span>
             </li>
             <li className="flex gap-2.5 items-start">
               <span className="text-[#C41E3A] font-semibold shrink-0 mt-px">✓</span>
               <span>
-                <strong className="font-semibold">Competitor gap report</strong>{' '}
-                <span className="text-graphite">— three rivals dissected, openings flagged</span>
+                <strong className="font-semibold">Competitor gap report:</strong>{' '}
+                <span className="text-graphite">three rivals dissected, openings flagged</span>
               </span>
             </li>
             <li className="flex gap-2.5 items-start">
               <span className="text-[#C41E3A] font-semibold shrink-0 mt-px">✓</span>
               <span>
-                <strong className="font-semibold">90-day posting roadmap</strong>{' '}
-                <span className="text-graphite">— week-by-week cadence, pillars, and KPIs</span>
+                <strong className="font-semibold">90-day posting roadmap:</strong>{' '}
+                <span className="text-graphite">week-by-week cadence, pillars, and KPIs</span>
               </span>
             </li>
           </ul>
@@ -324,7 +324,7 @@ export default function AutopilotPage() {
         </p>
       </section>
 
-      <WorkStrip set="nationalB" />
+      <WorkStrip set="autopilot" />
       {/* Social Proof */}
       <section className="container-edge py-10 md:py-14">
         <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-5">

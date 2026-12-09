@@ -212,7 +212,7 @@ export const BLOG_POSTS: BlogPost[] = [
     updated: '2026-09-10',
     minutesToRead: 5,
     heroImage: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&q=85',
-    excerpt: "If you already have footage, you don't need to shoot a demo reel — you need it cut. The difference between producing and editing a reel, and why flat pricing beats the hourly maze.",
+    excerpt: "If you already have footage, you don't need to shoot a demo reel. You need it cut. The difference between producing and editing a reel, and why flat pricing beats the hourly maze.",
     category: 'Entertainment',
   },
   {
@@ -234,7 +234,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-07-15',
     minutesToRead: 6,
     heroImage: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&q=85',
-    excerpt: "Casting directors, prospective talent, and now AI assistants are all first filters. What it took to make a 30-year Orlando talent agency findable — and citable — by both Google and ChatGPT.",
+    excerpt: "Casting directors, prospective talent, and now AI assistants are all first filters. What it took to make a 30-year Orlando talent agency findable, and citable, by both Google and ChatGPT.",
     category: 'AI & Automation',
   },
   {
@@ -245,7 +245,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-07-14',
     minutesToRead: 5,
     heroImage: 'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1600&q=85',
-    excerpt: "Luxury resort social isn't about posting pretty photos — it's aspiration engineered to book rooms, where a single DM can be a five-figure conversation. Lessons from running social for two very different luxury properties under one brand.",
+    excerpt: "Luxury resort social isn't about posting pretty photos. It's aspiration engineered to book rooms, where a single DM can be a five-figure conversation. Lessons from running social for two very different luxury properties under one brand.",
     category: 'Travel & Hospitality',
   },
   {
@@ -291,11 +291,11 @@ export const BLOG_POSTS: BlogPost[] = [
     updated: '2026-09-06',
     minutesToRead: 6,
     heroImage: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&q=85',
-    excerpt: "AI is slashing entertainment production costs by 90%. But Hollywood has a moat in human star power — advertising doesn't. What the Moneywise data means for every brand still budgeting for traditional shoots.",
+    excerpt: "AI is slashing entertainment production costs by 90%. But Hollywood has a moat in human star power. Advertising doesn't. What the Moneywise data means for every brand still budgeting for traditional shoots.",
     category: 'AI & Automation',
   },
   {
-    title: "Yelp Just Won the AI Local Discovery Race — Here's What That Means for Your Business",
+    title: "Yelp Just Won the AI Local Discovery Race: Here's What That Means for Your Business",
     slug: 'yelp-ai-local-discovery-citations',
     seoTitle: "Yelp Won the AI Local Discovery Race: What It Means",
     wixSlug: 'yelp-ai-local-discovery-citations',
@@ -303,7 +303,7 @@ export const BLOG_POSTS: BlogPost[] = [
     updated: '2026-09-06',
     minutesToRead: 7,
     heroImage: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1600&q=85',
-    excerpt: "Yelp earned 512,680 AI citations in a single quarter — 3.4× more than every competitor combined. New data from 28 million AI responses reveals why review platforms are the new front door for local businesses.",
+    excerpt: "Yelp earned 512,680 AI citations in a single quarter, 3.4× more than every competitor combined. New data from 28 million AI responses reveals why review platforms are the new front door for local businesses.",
     category: 'AI & Automation',
   },
   {
@@ -325,7 +325,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-03',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=1600&q=85',
-    excerpt: "Not every brand needs an agency. Here are 7 clear signs you’ve outgrown DIY social — and the questions to ask before you hire one.",
+    excerpt: "Not every brand needs an agency. Here are 7 clear signs you’ve outgrown DIY social, and the questions to ask before you hire one.",
     category: 'Agency',
   },
   {
@@ -336,7 +336,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-01',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=85',
-    excerpt: "A freelancer is cheaper and personal; an agency brings a full team and resilience. Here’s the honest tradeoff — cost, capacity, risk — and which fits your brand.",
+    excerpt: "A freelancer is cheaper and personal; an agency brings a full team and resilience. Here’s the honest tradeoff (cost, capacity, risk) and which fits your brand.",
     category: 'Agency',
   },
   {
@@ -359,7 +359,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-05-28',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=85',
-    excerpt: "Strategy, content, community, paid, reporting — here’s exactly what a social media agency does day to day, and what separates a real partner from a post scheduler.",
+    excerpt: "Strategy, content, community, paid, reporting: here’s exactly what a social media agency does day to day, and what separates a real partner from a post scheduler.",
     category: 'Agency',
   },
   {
@@ -370,7 +370,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-07-01',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=85',
-    excerpt: "Big agencies give you scale and a brand name; boutiques give you senior attention and continuity. Here’s how to choose — and the trap most brands fall into.",
+    excerpt: "Big agencies give you scale and a brand name; boutiques give you senior attention and continuity. Here’s how to choose, and the trap most brands fall into.",
     category: 'Agency',
   },
   {
@@ -381,7 +381,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-24',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=85',
-    excerpt: "Retainer, project, hourly, or productized? A clear breakdown of social media agency pricing models — what each costs, who it fits, and which to avoid.",
+    excerpt: "Retainer, project, hourly, or productized? A clear breakdown of social media agency pricing models: what each costs, who it fits, and which to avoid.",
     category: 'Agency',
   },
   {
@@ -404,7 +404,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-19',
     minutesToRead: 6,
     heroImage: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=1600&q=85',
-    excerpt: "Most websites are invisible to AI answer engines like ChatGPT and Perplexity. Here's the Answer Engine Optimization (AEO) playbook we used to make a client a source AI can cite — and how to know if you have the same opening.",
+    excerpt: "Most websites are invisible to AI answer engines like ChatGPT and Perplexity. Here's the Answer Engine Optimization (AEO) playbook we used to make a client a source AI can cite, and how to know if you have the same opening.",
     category: 'AI & Automation',
   },
   {
@@ -428,7 +428,7 @@ export const BLOG_POSTS: BlogPost[] = [
     updated: '2026-09-10',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&q=85',
-    excerpt: "Wine & spirits social has rules other industries don’t — age-gating, platform restrictions, three-tier distribution. Here’s what to look for in an agency that gets it.",
+    excerpt: "Wine & spirits social has rules other industries don’t: age-gating, platform restrictions, three-tier distribution. Here’s what to look for in an agency that gets it.",
     category: 'Wine & Beverage',
   },
   {
@@ -451,7 +451,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-06-03',
     minutesToRead: 4,
     heroImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=85',
-    excerpt: "Stop reporting likes. Here’s how to measure real social media ROI — the revenue-linked metrics, a simple formula, and what to ignore.",
+    excerpt: "Stop reporting likes. Here’s how to measure real social media ROI: the revenue-linked metrics, a simple formula, and what to ignore.",
     category: 'Social Media Strategy',
   },
   {
@@ -473,7 +473,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-05-26',
     minutesToRead: 12,
     heroImage: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1600&q=85',
-    excerpt: "Most early social media agencies actually pivoted from PR, advertising, or word-of-mouth marketing. Only two — Fifty & Five (2008) and VaynerMedia (2009) — were built entirely from scratch as social-first entities. Here's the real history.",
+    excerpt: "Most early social media agencies actually pivoted from PR, advertising, or word-of-mouth marketing. Only two, Fifty & Five (2008) and VaynerMedia (2009), were built entirely from scratch as social-first entities. Here's the real history.",
     category: 'Agency',
   },
   {
@@ -485,7 +485,7 @@ export const BLOG_POSTS: BlogPost[] = [
         date: '2026-05-15',
         minutesToRead: 18,
         heroImage: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1600&q=85',
-        excerpt: "How answer engines are replacing search engines — and what forward-thinking brands need to do about it right now. The definitive Fifty & Five guide to AEO, the AIRO Score™ framework, and the 4-phase methodology for building citation authority in the age of AI search.",
+        excerpt: "How answer engines are replacing search engines, and what forward-thinking brands need to do about it right now. The definitive Fifty & Five guide to AEO, the AIRO Score™ framework, and the 4-phase methodology for building citation authority in the age of AI search.",
         category: 'AI & Automation',
   },
   {

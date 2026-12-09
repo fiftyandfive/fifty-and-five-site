@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: 'Does Fifty & Five offer fractional CMO services in Florida?',
-    a: 'Yes. Alongside social media retainers, Fifty & Five offers a founder-led fractional CMO seat for Florida owner-operators doing $1M-20M in revenue, priced from $4,000 per month.',
+    a: 'Yes. Alongside social media retainers, Fifty & Five offers a founder-led fractional CMO engagement for Florida owner-operators doing $1M-20M in revenue, priced from $4,000 per month.',
   },
 ];
 

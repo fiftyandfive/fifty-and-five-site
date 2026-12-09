@@ -12,14 +12,28 @@ export function isResult(token: string, after: string): boolean {
   return true;
 }
 
-export function splitResults(text: string, limit = 2): Array<{ t: string; hl: boolean }> {
+/** False when the match is the tail of a longer token or the end of a range ("$1M-20M"). */
+export function startsClean(text: string, i: number): boolean {
+  if (i > 0 && /[\w$.,]/.test(text[i - 1])) return false;
+  if (/[\dkKmMbB%][-–]$/.test(text.slice(0, i))) return false;
+  return true;
+}
+
+/** True when the whole string is one result figure, e.g. "400%" but not "6". */
+export function isFigure(token: string, after: string): boolean {
+  const m = token.match(RESULT_RE);
+  return !!m && m.length === 1 && m[0] === token && isResult(token, after);
+}
+
+export function splitResults(text: string, limit = 2, skip: string[] = []): Array<{ t: string; hl: boolean }> {
   const out: Array<{ t: string; hl: boolean }> = [];
   let last = 0;
   let n = 0;
   for (const m of text.matchAll(RESULT_RE)) {
     const i = m.index ?? 0;
     if (n >= limit) break;
-    if (i > 0 && /[\w$.,]/.test(text[i - 1])) continue; // part of a longer token
+    if (!startsClean(text, i)) continue;
+    if (skip.includes(m[0])) continue; // already marked elsewhere on the page
     if (!isResult(m[0], text.slice(i + m[0].length, i + m[0].length + 8))) continue;
     if (i > last) out.push({ t: text.slice(last, i), hl: false });
     out.push({ t: m[0], hl: true });

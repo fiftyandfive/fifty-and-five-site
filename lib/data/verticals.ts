@@ -125,7 +125,7 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'How does Fifty & Five drive bookings, not just impressions, for hospitality brands?',
-        a: 'Every campaign ladders back to a bookable action — room nights, package upsells, restaurant covers, attraction tickets. We measure RevPAR and ADR lift, not just engagement.',
+        a: 'Every campaign ladders back to a bookable action: room nights, package upsells, restaurant covers, attraction tickets. We measure RevPAR and ADR lift, not just engagement.',
       },
       {
         q: 'Is Fifty & Five experienced with hospitality crisis communications?',
@@ -163,8 +163,8 @@ export const VERTICALS: Vertical[] = [
     ],
     expertise: [
       'Destination-level storytelling that converts: from awareness to itinerary to booking.',
-      'Multi-market campaigns across 5 continents — we know how to localize without diluting the brand.',
-      'Crisis-ready: weather events, travel advisories, brand reputation — we\u2019ve operated through all of it.',
+      'Multi-market campaigns across 5 continents. We know how to localize without diluting the brand.',
+      'Crisis-ready: weather events, travel advisories, brand reputation. We\u2019ve operated through all of it.',
     ],
     featuredCaseStudies: ['polynesian-cultural-center', 'resorts-world'],
     faqs: [
@@ -174,7 +174,7 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'How does Fifty & Five handle multi-market tourism campaigns?',
-        a: 'Localization without dilution \u2014 we adapt creative, channels, and messaging per market while protecting the global brand. We\u2019ve operated campaigns across 40+ countries.',
+        a: 'Localization without dilution: we adapt creative, channels, and messaging per market while protecting the global brand. We\u2019ve operated campaigns across 40+ countries.',
       },
       {
         q: 'Does Fifty & Five handle crisis communications for tourism brands?',
@@ -197,9 +197,9 @@ export const VERTICALS: Vertical[] = [
     colorKey: 'restaurant',
     headline: 'Restaurant Social Media Agency',
     subhead:
-      'Senior-led social for restaurant brands \u2014 local, regional, and national. 222+ brands across 5 continents since 2008.',
+      'Senior-led social for restaurant brands: local, regional, and national. 222+ brands across 5 continents since 2008.',
     metaDescription:
-      'Restaurant social media agency. Senior-led social for QSR, fast-casual, and fine dining \u2014 Blaze Pizza and 222+ brands since 2008.',
+      'Restaurant social media agency. Senior-led social for QSR, fast-casual, and fine dining: Blaze Pizza and 222+ brands since 2008.',
     clients: [
       'Blaze Pizza',
       "Shakey's Pizza",
@@ -211,9 +211,9 @@ export const VERTICALS: Vertical[] = [
       "Lenny and Larry's",
     ],
     expertise: [
-      'We\u2019ve run social for QSR (Blaze Pizza) and fine-dining concepts \u2014 same senior team, different playbook.',
+      'We\u2019ve run social for QSR (Blaze Pizza) and fine-dining concepts. Same senior team, different playbook.',
       'Local + national balance: store-level campaigns that feed national brand equity.',
-      'Food content that actually drives covers and orders \u2014 not just likes.',
+      'Food content that actually drives covers and orders, not just likes.',
     ],
     featuredCaseStudies: ['blaze-pizza'],
     faqs: [
@@ -223,7 +223,7 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'How does Fifty & Five drive covers and orders, not just likes?',
-        a: 'Every campaign ladders back to a bookable action \u2014 table reservations, app orders, store visits. We measure behavior change, not vanity metrics.',
+        a: 'Every campaign ladders back to a bookable action: table reservations, app orders, store visits. We measure behavior change, not vanity metrics.',
       },
       {
         q: 'Does Fifty & Five work with single-location restaurants or only national chains?',
@@ -248,7 +248,7 @@ export const VERTICALS: Vertical[] = [
     subhead:
       'Premium brand voice. Senior-led execution. No junior bench. The boutique agency luxury brands call.',
     metaDescription:
-      'Luxury brand social media agency. Premium voice protection, senior-led execution \u2014 Kendall-Jackson and 222+ brands since 2008.',
+      'Luxury brand social media agency. Premium voice protection, senior-led execution: Kendall-Jackson and 222+ brands since 2008.',
     clients: [
       'Kendall-Jackson',
       'Penfolds',
@@ -261,7 +261,7 @@ export const VERTICALS: Vertical[] = [
     ],
     expertise: [
       'Voice protection: every post passes through a senior strategist before it ships. No content-mill output.',
-      'Worked with Kendall-Jackson and other premium brands \u2014 we understand restraint as much as reach.',
+      'Worked with Kendall-Jackson and other premium brands. We understand restraint as much as reach.',
       'Brand-equity-first metrics: we don\u2019t trade taste for engagement.',
       'Luxury social fails in a specific way: the brand chases engagement, wins it with something slightly off-brand, and spends the next two years explaining to its best customers why the feed no longer feels like the product. Restraint is the discipline. Every post passes a senior strategist before it ships, brand voice frameworks are written by principals rather than coordinators, and we will argue against a piece of content that would perform well and cost you positioning.',
     ],
@@ -269,7 +269,7 @@ export const VERTICALS: Vertical[] = [
     faqs: [
       {
         q: 'What luxury brand experience does Fifty & Five have?',
-        a: 'We\u2019ve run social for Kendall-Jackson and premium brands across our 222-brand portfolio. Every post passes through a senior strategist \u2014 no junior bench, no content-mill output.',
+        a: 'We\u2019ve run social for Kendall-Jackson and premium brands across our 222-brand portfolio. Every post passes through a senior strategist. No junior bench, no content-mill output.',
       },
       {
         q: 'How does Fifty & Five protect luxury brand voice?',
@@ -288,9 +288,9 @@ export const VERTICALS: Vertical[] = [
     colorKey: 'fitness',
     headline: 'Fitness & Wellness Social Media Agency',
     subhead:
-      'Senior-led social for fitness brands \u2014 boutique studios to national franchises. Conversion-grade content that actually fills classes.',
+      'Senior-led social for fitness brands: boutique studios to national franchises. Conversion-grade content that actually fills classes.',
     metaDescription:
-      'Fitness social media agency. Senior-led social for boutique studios to national franchises \u2014 Bodybar Pilates and 222+ brands since 2008.',
+      'Fitness social media agency. Senior-led social for boutique studios to national franchises: Bodybar Pilates and 222+ brands since 2008.',
     clients: [
       'Orangetheory Fitness',
       'BODYBar SoDo',
@@ -302,24 +302,24 @@ export const VERTICALS: Vertical[] = [
       'StreetStrider',
     ],
     expertise: [
-      'Studio-level + national-brand expertise \u2014 we\u2019ve operated both stacks for Bodybar Pilates.',
+      'Studio-level + national-brand expertise: we\u2019ve operated both stacks for Bodybar Pilates.',
       'Class-fill conversion mechanics built in: every post ladders back to a bookable action.',
-      'Influencer + UGC + paid social orchestration \u2014 no single-channel bets.',
+      'Influencer + UGC + paid social orchestration: no single-channel bets.',
       'Fitness marketing lives or dies on the trial-to-paid conversion, not the follower count. A studio can grow an audience of people who will never walk in, and a national franchise can post daily without filling a single 6am class. We build the content calendar backwards from the booking: what makes someone try, what makes them come back a second time, and what makes them buy the package. That is why the reporting we send tracks class fills and trial conversions rather than reach.',
     ],
     featuredCaseStudies: [],
     faqs: [
       {
         q: 'What fitness brands has Fifty & Five worked with?',
-        a: 'Bodybar Pilates and other fitness/wellness brands. Senior-led on every account \u2014 we\u2019ve operated both studio-level and national-franchise stacks.',
+        a: 'Bodybar Pilates and other fitness/wellness brands. Senior-led on every account. We\u2019ve operated both studio-level and national-franchise stacks.',
       },
       {
         q: 'How does Fifty & Five drive class-fill conversions for fitness brands?',
-        a: 'Every post ladders back to a bookable action \u2014 class signups, free trials, app downloads. Conversion mechanics are baked into the content calendar.',
+        a: 'Every post ladders back to a bookable action: class signups, free trials, app downloads. Conversion mechanics are baked into the content calendar.',
       },
       {
         q: 'What’s Fifty & Five’s approach to fitness influencer marketing?',
-        a: 'Influencer + UGC + paid social orchestrated together \u2014 no single-channel bets. We measure trial-to-paid conversion, not follower counts.',
+        a: 'Influencer + UGC + paid social orchestrated together. No single-channel bets. We measure trial-to-paid conversion, not follower counts.',
       },
     ],
   },
@@ -332,7 +332,7 @@ export const VERTICALS: Vertical[] = [
     subhead:
       'Social that translates technical depth into pipeline. We\u2019ve run social for Microsoft, SAP, NetGear, and 222+ brands across 5 continents.',
     metaDescription:
-      'Tech & SaaS social media agency. B2B + B2C fluency \u2014 Microsoft, NetGear/Arlo, SAP, and 222+ brands since 2008. Now offering AEO.',
+      'Tech & SaaS social media agency. B2B + B2C fluency: Microsoft, NetGear/Arlo, SAP, and 222+ brands since 2008. Now offering AEO.',
     clients: [
       'Microsoft',
       'SAP',
@@ -344,9 +344,9 @@ export const VERTICALS: Vertical[] = [
       'SkyBell',
     ],
     expertise: [
-      'We translate technical content into demand signal \u2014 without dumbing it down.',
+      'We translate technical content into demand signal, without dumbing it down.',
       'B2B + B2C fluency: we\u2019ve run consumer launches (Arlo) and enterprise GTM (Microsoft) from the same playbook.',
-      'Now also offering Answer Engine Optimization (AEO) \u2014 tech brands win the AI-search consideration set, not just the SERP.',
+      'Now also offering Answer Engine Optimization (AEO): tech brands win the AI-search consideration set, not just the SERP.',
     ],
     featuredCaseStudies: ['microsoft', 'netgear-arlo'],
     faqs: [
@@ -356,11 +356,11 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'Does Fifty & Five do AEO (Answer Engine Optimization) for tech brands?',
-        a: 'Yes \u2014 we offer dedicated AEO audits and Recommendation Engineering retainers. Tech brands need to win the AI-search consideration set, not just rank in Google.',
+        a: 'Yes, we offer dedicated AEO audits and Recommendation Engineering retainers. Tech brands need to win the AI-search consideration set, not just rank in Google.',
       },
       {
         q: 'How does Fifty & Five translate technical content for social?',
-        a: 'We don\u2019t dumb it down \u2014 we translate technical depth into demand signal using audience-specific frameworks. B2B fluency without B2C feel.',
+        a: 'We don\u2019t dumb it down. We translate technical depth into demand signal using audience-specific frameworks. B2B fluency without B2C feel.',
       },
     ],
   },
@@ -401,7 +401,7 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'Does Fifty & Five handle DTC + retail dual-channel CPG brands?',
-        a: 'Yes — we’ve operated DTC e-commerce alongside shelf-presence retail strategy for multiple CPG clients. The playbook flexes by channel without splitting the brand voice.',
+        a: 'Yes, we’ve operated DTC e-commerce alongside shelf-presence retail strategy for multiple CPG clients. The playbook flexes by channel without splitting the brand voice.',
       },
     ],
   },
@@ -432,15 +432,15 @@ export const VERTICALS: Vertical[] = [
     faqs: [
       {
         q: 'Does Fifty & Five work with healthcare brands?',
-        a: 'Yes — within HIPAA-aware guardrails. We run social for healthcare and wellness brands where the legal/regulatory framing is built into the retainer from day one. Senior-led, no junior content output that creates compliance exposure.',
+        a: 'Yes, within HIPAA-aware guardrails. We run social for healthcare and wellness brands where the legal/regulatory framing is built into the retainer from day one. Senior-led, no junior content output that creates compliance exposure.',
       },
       {
         q: 'How does Fifty & Five handle healthcare compliance on social?',
-        a: 'Compliance baked into the workflow — pre-approval routes, claim-substantiation logs, AE reporting paths. Senior strategists own the framework; we don’t ship to clients without it.',
+        a: 'Compliance baked into the workflow: pre-approval routes, claim-substantiation logs, AE reporting paths. Senior strategists own the framework; we don’t ship to clients without it.',
       },
       {
         q: 'What kind of healthcare clients fit Fifty & Five?',
-        a: 'Consumer-facing healthcare brands, wellness companies, fitness/health-adjacent CPG, and healthcare services. Not pharma DTC — that requires a different agency model.',
+        a: 'Consumer-facing healthcare brands, wellness companies, fitness/health-adjacent CPG, and healthcare services. Not pharma DTC. That requires a different agency model.',
       },
     ],
   },
@@ -475,11 +475,11 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'How does Fifty & Five drive leasing and sales for real estate brands?',
-        a: 'Every campaign ladders back to tour bookings, lease inquiries, or buyer leads. We integrate paid social with CRM attribution — social spend mapped to leasing velocity.',
+        a: 'Every campaign ladders back to tour bookings, lease inquiries, or buyer leads. We integrate paid social with CRM attribution: social spend mapped to leasing velocity.',
       },
       {
         q: 'Is Fifty & Five experienced with mixed-use and lifestyle real estate?',
-        a: 'Yes — we’ve run social for mixed-use developments, lifestyle brands, and luxury residential. We treat real estate as both a property and a community story.',
+        a: 'Yes, we’ve run social for mixed-use developments, lifestyle brands, and luxury residential. We treat real estate as both a property and a community story.',
       },
     ],
   },
@@ -518,7 +518,7 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'Does Fifty & Five work with automotive aftermarket and dealer brands?',
-        a: 'Yes — from manufacturer to retailer to enthusiast brand. The senior team has run programs at all three layers, so we know how the dollars and the messaging flow across the chain.',
+        a: 'Yes, from manufacturer to retailer to enthusiast brand. The senior team has run programs at all three layers, so we know how the dollars and the messaging flow across the chain.',
       },
     ],
   },
@@ -557,11 +557,11 @@ export const VERTICALS: Vertical[] = [
       },
       {
         q: 'How does Fifty & Five drive viewership and engagement for entertainment brands?',
-        a: 'Tune-in social ladders directly to broadcast and streaming windows — we model social peak to viewership lift, then optimize against the actual conversion signal, not impressions.',
+        a: 'Tune-in social ladders directly to broadcast and streaming windows. We model social peak to viewership lift, then optimize against the actual conversion signal, not impressions.',
       },
       {
         q: 'Is Fifty & Five experienced with talent + IP-driven social?',
-        a: 'Yes — we’ve run social for talent-led brands, franchise IP, and live event activations. Talent voice protection is part of every brief.',
+        a: 'Yes, we’ve run social for talent-led brands, franchise IP, and live event activations. Talent voice protection is part of every brief.',
       },
     ],
   },

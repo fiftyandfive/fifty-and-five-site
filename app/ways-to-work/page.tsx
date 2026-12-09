@@ -11,7 +11,7 @@ import { WorkStrip } from '@/components/ui/Evidence';
 export const metadata: Metadata = {
   title: 'Ways to Work With Us',
   description:
-    'Same senior team at every depth. Run the work, lead the function, or both. Retainers and fractional CMO seats from $4,000/mo.',
+    'Same senior team at every depth. Run the work, lead the function, or both. Retainers and fractional CMO engagements from $4,000/mo.',
   alternates: { canonical: 'https://fiftyandfive.com/ways-to-work' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -93,7 +93,7 @@ const SECTIONS: ProseSectionData[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Published, not quoted on request. Retainers run four tiers and scope decides the tier, not negotiation. The fractional CMO seat is separate and priced on its own.',
+        text: 'Published, not quoted on request. Retainers run four tiers and scope decides the tier, not negotiation. The fractional CMO engagement is separate and priced on its own.',
       },
       {
         type: 'table',
@@ -103,7 +103,7 @@ const SECTIONS: ProseSectionData[] = [
           ['Premium', '$7,500 to $12,000', 'More platforms and content volume, paid media oversight layered in'],
           ['Scale', '$15,000 to $25,000', 'Multi location or multi market, a central brand system with local room'],
           ['Enterprise', '$30,000 to $50,000+', 'Portfolios, sub brands, hundreds of locations, scoped and not templated'],
-          ['Fractional CMO', 'From $4,000', 'The seat itself, month to month with 30 days notice'],
+          ['Fractional CMO', 'From $4,000', 'The engagement itself, month to month with 30 days notice'],
         ],
       },
       {
@@ -156,11 +156,11 @@ const WAYS_FAQS = [
   },
   {
     q: 'Can I switch between them later?',
-    a: 'Yes, and it happens often in both directions. Companies start with a fractional CMO seat, hire a full time leader once the function is built, and keep us on execution. Others start with a retainer, lose their marketing leader, and ask us to hold the seat while they search. The engagement is month to month with 30 days notice, so changing shape does not mean renegotiating a contract.',
+    a: 'Yes, and it happens often in both directions. Companies start with a fractional CMO engagement, hire a full time leader once the function is built, and keep us on execution. Others start with a retainer, lose their marketing leader, and ask us to lead the function while they search. The engagement is month to month with 30 days notice, so changing shape does not mean renegotiating a contract.',
   },
   {
     q: 'What is the minimum commitment?',
-    a: 'There is no minimum term. Retainers and the fractional CMO seat both run month to month with 30 days notice. We would rather earn the next month than trap you in a twelve month agreement, and a client who stays because leaving is expensive is not a reference we can use anyway.',
+    a: 'There is no minimum term. Retainers and the fractional CMO engagement both run month to month with 30 days notice. We would rather earn the next month than trap you in a twelve month agreement, and a client who stays because leaving is expensive is not a reference we can use anyway.',
   },
   {
     q: 'Do you work with clients outside Orlando?',
@@ -171,8 +171,8 @@ const WAYS_FAQS = [
     a: 'Senior practitioners, and the same ones through the life of the engagement. There is no junior account layer, no handoff after the pitch, and no holding company markup sitting on top of the invoice. This is the reason the price floor is where it is: the model only works if the people who sold the work are the people doing it.',
   },
   {
-    q: 'How is the fractional CMO seat different from hiring a consultant?',
-    a: 'A consultant recommends and leaves. The seat owns the number, the budget, and the channel mix, and reports against them like an employee would. We hold a maximum of three seats at a time because senior attention does not scale past that, which is also why the seat is not something we can always offer on the timeline you want.',
+    q: 'How is the fractional CMO engagement different from hiring a consultant?',
+    a: 'A consultant recommends and leaves. The engagement owns the number, the budget, and the channel mix, and reports against them like an employee would.',
   },
 ];
 
@@ -187,7 +187,7 @@ const DOORS = [
     name: 'Lead the function',
     copy: 'No marketing leader in the building. Someone has to own the number, the budget, and the channel mix.',
     href: '/fractional-cmo',
-    cta: 'See the seat',
+    cta: 'See the engagement',
   },
   {
     name: 'Both',
@@ -275,7 +275,7 @@ export default function WaysToWorkPage() {
         </div>
       </section>
 
-      <WorkStrip set="national" />
+      <WorkStrip set="ways" />
       {/* Proof */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

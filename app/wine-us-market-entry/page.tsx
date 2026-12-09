@@ -261,7 +261,7 @@ export default function WineUsMarketEntryPage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
-      <WorkStrip set="wineB" />
+      <WorkStrip set="wine-entry" />
       {/* FAQ */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

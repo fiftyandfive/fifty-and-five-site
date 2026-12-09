@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SITE } from '@/lib/constants';
 
 const ITEMS = [
-  { label: 'Profile audit', detail: 'Bio, link-in-bio, highlights, pinned posts — does every element earn its spot?' },
+  { label: 'Profile audit', detail: 'Bio, link-in-bio, highlights, pinned posts: does every element earn its spot?' },
   { label: 'Content-market fit', detail: 'Pull your last 20 posts. How many would make a stranger follow you? Be honest.' },
   { label: 'Engagement ratio', detail: 'Divide comments + saves by impressions. Under 1%? Your content is being seen, not felt.' },
   { label: 'Competitor gap', detail: 'Find 3 competitors with higher engagement. What are they doing that you\'re not?' },
@@ -56,7 +56,7 @@ export function AuditChecklistContent() {
             </h1>
             <p className="mt-4 text-body-lg text-text-secondary max-w-xl leading-[1.65]">
               Set a timer. Run through these 10 checks. By the end you&rsquo;ll know
-              exactly where your social presence is strong — and where it&rsquo;s leaking value.
+              exactly where your social presence is strong, and where it&rsquo;s leaking value.
             </p>
           </div>
           <button
@@ -99,7 +99,7 @@ export function AuditChecklistContent() {
             &ldquo;Most brands know something is off. This checklist tells you where.&rdquo;
           </p>
           <p className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">
-            — Lucas Vandenberg, Founding Principal
+            Lucas Vandenberg, Founding Principal
           </p>
         </div>
 

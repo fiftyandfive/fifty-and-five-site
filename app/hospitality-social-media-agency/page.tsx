@@ -126,7 +126,7 @@ const DEEP_SECTIONS: ProseSectionData[] = [
       },
       {
         type: 'p',
-        text: 'Hospitality groups that need more than social, such as a marketing lead across properties, budget and channel decisions, and agency oversight, can bring the same thinking in through a fractional CMO seat.',
+        text: 'Hospitality groups that need more than social, such as a marketing lead across properties, budget and channel decisions, and agency oversight, can bring the same thinking in through a fractional CMO engagement.',
         href: '/fractional-cmo',
         anchor: 'Fractional CMO for hospitality',
       },
@@ -277,7 +277,7 @@ export default function HospitalityLandingPage() {
         </p>
       </section>
 
-      <WorkStrip set="hospitality" />
+      <WorkStrip set="hospitality-1" />
       {/* Why it works */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -306,7 +306,7 @@ export default function HospitalityLandingPage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
-      <WorkStrip set="hospitalityB" flip />
+      <WorkStrip set="hospitality-2" flip />
       {/* FAQ */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

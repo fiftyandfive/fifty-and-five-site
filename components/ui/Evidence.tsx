@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CAPTURED, POSTS, SITE_CAPTURES, STRIPS, WORK, type WorkImage, type WorkKey } from '@/lib/data/workImages';
+import { CAPTURED, SITE_CAPTURES, STRIPS, WORK, type WorkImage, type WorkKey } from '@/lib/data/workImages';
 
 function Caption({ item, link = true }: { item: WorkImage; link?: boolean }) {
   const text = (
@@ -27,8 +27,9 @@ function Shot({ item, sizes, link = true }: { item: WorkImage; sizes: string; li
 }
 
 /** Three pieces of real client work, one leading, set between sections of a text page. */
-export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set: keyof typeof STRIPS | string; flip?: boolean; label?: string }) {
-  const keys = STRIPS[set] ?? STRIPS.national;
+export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set: string; flip?: boolean; label?: string }) {
+  const keys = STRIPS[set];
+  if (!keys) return null; // no images set aside for this page: show nothing rather than repeat
   const [lead, a, b] = keys.map((k) => WORK[k]);
   return (
     <section className="ev-strip-wrap container-edge" aria-label={label} data-nohl>
@@ -63,24 +64,6 @@ export function WorkGallery({ keys }: { keys: WorkKey[] }) {
   );
 }
 
-/** Creator posts as they appeared on Instagram. */
-export function PostShots({ slug, caption }: { slug: string; caption: string }) {
-  const posts = POSTS[slug];
-  if (!posts) return null;
-  return (
-    <figure className="ev-posts" data-nohl>
-      <div className="ev-posts__row">
-        {posts.map((p) => (
-          <div key={p.src} className="ev-posts__post">
-            <Image src={p.src} alt={p.alt} width={720} height={1088} sizes="(max-width: 760px) 62vw, 220px" />
-          </div>
-        ))}
-      </div>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
 /** The client's own site, framed and dated, so it reads as context. */
 export function SiteCapture({ slug, client }: { slug: string; client: string }) {
   const site = SITE_CAPTURES[slug];
@@ -92,7 +75,7 @@ export function SiteCapture({ slug, client }: { slug: string; client: string }) 
         <Image src={`/images/sites/${slug}.jpg`} alt={`${client} website home page, ${CAPTURED}`} width={1440} height={900} sizes="(max-width: 760px) 100vw, 680px" />
       </div>
       <figcaption>
-        <b>{client}</b> {site.domain}, captured {CAPTURED}
+        <b>{client}</b> {site.domain}, {site.built ? 'designed and built by Fifty & Five, ' : ''}captured {CAPTURED}
       </figcaption>
     </figure>
   );

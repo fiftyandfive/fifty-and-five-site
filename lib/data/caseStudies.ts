@@ -116,7 +116,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     size: 'wide',
     heroImage: '/images/case-studies/kendall-jackson.jpg',
     metrics: [
-      'Multi-year retainer — one of the longest-running wine social partnerships at the boutique agency level',
+      'Multi-year retainer: one of the longest-running wine social partnerships at the boutique agency level',
       'Content strategy spanning Instagram, Facebook, TikTok, and Pinterest',
       'Unified voice across varietal education, food pairings, vineyard storytelling, and seasonal campaigns',
     ],
@@ -195,7 +195,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     size: 'standard',
     heroImage: '/images/case-studies/mezzacorona.jpg',
     metrics: [
-      'Decade-long retainer — one of the longest continuous agency engagements in the wine category',
+      'Decade-long retainer: one of the longest continuous agency engagements in the wine category',
       'Built entire English-language social presence from the ground up for a U.S. market entry',
       'Adapted strategy through every major platform shift: organic-to-paid, Reels, TikTok, shoppable content',
     ],
@@ -286,7 +286,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     size: 'standard',
     heroImage: '/images/case-studies/blaze-pizza.jpg',
     testimonial: {
-      quote: 'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company, we have a real relationship, and we always have access to them.',
+      quote: 'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company. We have a real relationship, and we always have access to them.',
       author: 'Jerry Shen',
       title: 'Director of Digital Growth, Blaze Pizza',
       avatarSrc: '/images/testimonials/jerry-shen.jpg',
@@ -373,7 +373,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metrics: [
       '6 distinct brands managed simultaneously under one corporate umbrella',
       'Cross-market coordination across U.S. and LATAM',
-      'Enterprise-scale execution with a boutique-size team — no 20-person agency pod',
+      'Enterprise-scale execution with a boutique-size team: no 20-person agency pod',
     ],
   },
   {
@@ -1047,20 +1047,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge:
       'Build visibility for an independent LA restaurant and wine bar in one of the most competitive dining markets in the country. No paid media budget. No PR agency. Just the food, the wine list, and whatever social could do.',
     approach:
-      'Built an Instagram-first content strategy around Barsha’s Mediterranean-meets-California menu and curated natural wine program. Seeded content to food writers, local influencers, and neighborhood tastemakers organically—no pay-for-play, no gifted-meal programs. Every post was shot to make the scroll stop. Let the food and the room do the talking.',
+      'Built an Instagram-first content strategy around Barsha’s Mediterranean-meets-California menu and curated natural wine program. Seeded content to food writers, local influencers, and neighborhood tastemakers organically. No pay-for-play, no gifted-meal programs. Every post was shot to make the scroll stop. Let the food and the room do the talking.',
     outcome:
-      'Barsha landed on the LA Times Top 101 Restaurants list two years running. BuzzFeed, Thrillist, and NBC LA followed—all organic, no PR retainer. The kind of result that proves social media can drive real-world press when the content is good enough to share on its own.',
+      'Barsha landed on the LA Times Top 101 Restaurants list two years running. BuzzFeed, Thrillist, and NBC LA followed, all organic, no PR retainer. The kind of result that proves social media can drive real-world press when the content is good enough to share on its own.',
     testimonial: {
-      quote: 'They’ve grown our Instagram and Facebook presence — professional, creative, and a real pleasure to work with. The photos and videos they capture are beautiful and captivating.',
+      quote: 'They’ve grown our Instagram and Facebook presence. Professional, creative, and a real pleasure to work with. The photos and videos they capture are beautiful and captivating.',
       author: 'Lenora Marouani',
       title: 'Co-Owner, Barsha',
       avatarSrc: '/images/testimonials/lenora-marouani.jpg',
       linkedinUrl: 'https://www.linkedin.com/in/lenora-marouani-6b863a90/',
     },
     metrics: [
-      'LA Times Top 101 Restaurants — two years running',
-      'Featured in BuzzFeed, Thrillist, and NBC LA — all organic, no PR retainer',
-      'Zero paid media budget — all growth from organic social and influencer seeding',
+      'LA Times Top 101 Restaurants: two years running',
+      'Featured in BuzzFeed, Thrillist, and NBC LA, all organic, no PR retainer',
+      'Zero paid media budget: all growth from organic social and influencer seeding',
     ],
   },
   {
@@ -1130,11 +1130,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     durationBadge: '100+ Creator Deals',
     platforms: ['Instagram', 'Facebook', 'YouTube', 'TikTok'],
     tagline:
-      'Built an influencer engine from zero—Natalie Jill, Olympic medalists, and 100+ creator partnerships for an outdoor fitness brand.',
+      'Built an influencer engine from zero: Natalie Jill, Olympic medalists, and 100+ creator partnerships for an outdoor fitness brand.',
     challenge:
       'Launch and scale social for an outdoor fitness product with no existing influencer relationships, no creator pipeline, and a product category most people had never heard of. Build awareness from scratch in a market dominated by Peloton, Mirror, and gym culture.',
     approach:
-      'Built a full influencer engine from the ground up. Identified, pitched, and closed 100+ creator partnerships across fitness, wellness, and outdoor lifestyle verticals. Landed Natalie Jill, Olympic medalists, and CrossFit athletes as organic ambassadors. Created a content system that turned every creator partnership into reusable social assets—workout clips, testimonials, unboxings—that fed the organic feed for months after each deal closed.',
+      'Built a full influencer engine from the ground up. Identified, pitched, and closed 100+ creator partnerships across fitness, wellness, and outdoor lifestyle verticals. Landed Natalie Jill, Olympic medalists, and CrossFit athletes as organic ambassadors. Created a content system that turned every creator partnership into reusable social assets (workout clips, testimonials, unboxings) that fed the organic feed for months after each deal closed.',
     outcome:
       'Scaled from zero influencer relationships to 100+ active creator partnerships. Built a repeatable creator pipeline that became the brand’s primary acquisition channel. Proved that influencer marketing works for niche fitness products when you match the creator to the community, not just the follower count.',
     testimonial: {
@@ -1145,7 +1145,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       linkedinUrl: 'https://www.linkedin.com/in/matthew-kemper-levl/',
     },
     metrics: [
-      '100+ creator partnerships built from zero — Natalie Jill, Olympic medalists, CrossFit athletes',
+      '100+ creator partnerships built from zero: Natalie Jill, Olympic medalists, CrossFit athletes',
       'Influencer engine became the brand’s primary acquisition channel',
       'Repeatable creator pipeline spanning fitness, wellness, and outdoor lifestyle verticals',
     ],
@@ -1242,17 +1242,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     tagline:
       'Built a 30-year Orlando talent agency a modern website engineered to be found and cited by both search engines and AI.',
     challenge:
-      'Central Florida Talent has been Orlando’s longest-operating SAG-AFTRA franchised agency since 1994 — three decades of placements, from Stranger Things to national Disney and Lay’s campaigns. But its digital presence didn’t reflect its standing. The bigger shift: casting directors, prospective talent, and now AI assistants are all first filters. When someone asks an AI “who’s a good talent agency in Florida,” the answer is built from structured, verifiable content a site explicitly provides. CFT needed a site as authoritative online — to both Google and the AI layer above it — as the agency is on set.',
+      'Central Florida Talent has been Orlando’s longest-operating SAG-AFTRA franchised agency since 1994, three decades of placements, from Stranger Things to national Disney and Lay’s campaigns. But its digital presence didn’t reflect its standing. The bigger shift: casting directors, prospective talent, and now AI assistants are all first filters. When someone asks an AI “who’s a good talent agency in Florida,” the answer is built from structured, verifiable content a site explicitly provides. CFT needed a site as authoritative online, to both Google and the AI layer above it, as the agency is on set.',
     approach:
-      'We rebuilt CFT on a modern, server-rendered Next.js foundation — fast, crawlable, clean — then engineered it for both traditional search and Answer Engine Optimization (AEO), the emerging layer where AI assistants decide which businesses to name. The work centered on making CFT answerable. We built a structured FAQ layer addressing the exact questions prospects and LLMs ask (“Does the agency charge upfront fees?”, “Is it SAG-AFTRA franchised?”, “How do I submit?”) and marked it up with FAQPage schema so machines read it as labeled Q&A. We published verifiable entity signals — SAG-AFTRA Agency ID 000347, FL license TA# 498, named credits — that build the machine-readable trust both Google’s E-E-A-T standards and AI models require before citing a source. And we layered in LocalBusiness/EmploymentAgency and WebSite schema for a complete structured-data stack.',
+      'We rebuilt CFT on a modern, server-rendered Next.js foundation (fast, crawlable, clean), then engineered it for both traditional search and Answer Engine Optimization (AEO), the emerging layer where AI assistants decide which businesses to name. The work centered on making CFT answerable. We built a structured FAQ layer addressing the exact questions prospects and LLMs ask (“Does the agency charge upfront fees?”, “Is it SAG-AFTRA franchised?”, “How do I submit?”) and marked it up with FAQPage schema so machines read it as labeled Q&A. We published verifiable entity signals (SAG-AFTRA Agency ID 000347, FL license TA# 498, named credits) that build the machine-readable trust both Google’s E-E-A-T standards and AI models require before citing a source. And we layered in LocalBusiness/EmploymentAgency and WebSite schema for a complete structured-data stack.',
     outcome:
-      'CFT’s site now carries a complete AEO foundation — verified live in the page source: three JSON-LD schema blocks including FAQPage, a structured answer layer, and published license and credential facts. It’s a website built not just to rank, but to be cited by the AI tools an increasing share of clients and talent now use to find representation. The playbook built here — modern framework + structured answer content + verifiable entity signals — is now how Fifty & Five approaches every local-authority and professional-services brand that needs to win both Google and the AI layer above it.',
+      'CFT’s site now carries a complete AEO foundation, verified live in the page source: three JSON-LD schema blocks including FAQPage, a structured answer layer, and published license and credential facts. It’s a website built not just to rank, but to be cited by the AI tools an increasing share of clients and talent now use to find representation. The playbook built here (modern framework + structured answer content + verifiable entity signals) is now how Fifty & Five approaches every local-authority and professional-services brand that needs to win both Google and the AI layer above it.',
     metrics: [
       'Full AEO schema stack live: EmploymentAgency (LocalBusiness), WebSite, and FAQPage structured data',
       'Structured FAQ layer answering the literal questions prospects and AI assistants ask',
       'Published entity signals for machine-readable trust: SAG-AFTRA Agency ID 000347, FL license TA# 498',
       '463 backlinks across 241 referring domains (Ahrefs)',
-      'Modern Next.js build — fast, server-rendered, and fully crawlable',
+      'Modern Next.js build: fast, server-rendered, and fully crawlable',
     ],
   },
 ];

@@ -292,11 +292,11 @@ export default function OrlandoLandingPage() {
           Full scope, tiers, and the operating model are on the{' '}
           <Link href="/services" className={link}>services page</Link>. If the gap is marketing
           leadership rather than execution, see the{' '}
-          <Link href="/fractional-cmo-orlando" className={link}>fractional CMO seat in Orlando</Link>.
+          <Link href="/fractional-cmo-orlando" className={link}>fractional CMO engagement in Orlando</Link>.
         </p>
       </section>
 
-      <WorkStrip set="florida" />
+      <WorkStrip set="orlando-1" />
       {/* SENIOR LEADERSHIP */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -347,7 +347,7 @@ export default function OrlandoLandingPage() {
             The two local engagements with documented outcomes were website and search work, not
             social retainers. Landmark Contracting, a Central Florida general contractor, had a
             site that produced one request for quote in ten years; after we took the fractional CMO
-            seat and rebuilt it, four arrived in the first two weeks. For{' '}
+            engagement and rebuilt it, four arrived in the first two weeks. For{' '}
             <Link href="/work/central-florida-talent" className={link}>Central Florida Talent</Link>,
             we built a site designed to be found and cited by search engines and AI assistants.
           </p>
@@ -387,7 +387,7 @@ export default function OrlandoLandingPage() {
         </p>
       </section>
 
-      <WorkStrip set="nationalC" flip />
+      <WorkStrip set="orlando-2" flip />
       {/* PROCESS + REPORTING */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">

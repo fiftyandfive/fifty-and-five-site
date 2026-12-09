@@ -181,7 +181,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      <WorkStrip set={/wine/.test(v.slug) ? 'wine' : /hospitality|tourism|luxury/.test(v.slug) ? 'hospitality' : /restaurant|retail/.test(v.slug) ? 'franchise' : 'national'} />
+      <WorkStrip set={`v-${v.slug}`} />
       {/* Expertise / Value Props */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -380,7 +380,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
 
       <CTASection
         headline={`Run social for ${v.shortLabel.toLowerCase()}?`}
-        body="Book a 30-min working session — no pitch deck, no proposal until we know it's a fit."
+        body="Book a 30-min working session. No pitch deck, no proposal until we know it's a fit."
         ctaLabel={`Get a ${v.shortLabel.toLowerCase()} social strategy`}
       />
     </>

@@ -75,7 +75,7 @@ const SECTIONS: ProseSectionData[] = [
     blocks: [
       {
         type: 'p',
-        text: 'The audit is most useful for owner-operated businesses doing $1M to $20M in revenue, where marketing has outgrown running on instinct but there is nobody senior owning where it goes next. That is the same profile the fractional CMO seat is built for, and the audit is often how that conversation starts.',
+        text: 'The audit is most useful for owner-operated businesses doing $1M to $20M in revenue, where marketing has outgrown running on instinct but there is nobody senior owning where it goes next. That is the same profile the fractional CMO engagement is built for, and the audit is often how that conversation starts.',
       },
       {
         type: 'p',

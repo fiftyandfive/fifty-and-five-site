@@ -41,7 +41,7 @@ const CONTACT_FAQS = [
   },
   {
     q: 'What does working with Fifty & Five cost?',
-    a: 'Retainers start at $4,000 per month for ad management and scale to $50,000 or more per month for full-service, always-on programs with content production. A fractional CMO seat starts at $4,000 per month, month to month with 30 days notice. Every engagement is senior-led with no junior account management and no holding-company markup.',
+    a: 'Retainers start at $4,000 per month for ad management and scale to $50,000 or more per month for full-service, always-on programs with content production. A fractional CMO engagement starts at $4,000 per month, month to month with 30 days notice. Every engagement is senior-led with no junior account management and no holding-company markup.',
   },
   {
     q: 'Do you work with clients outside Orlando?',
@@ -109,7 +109,7 @@ export default function ContactPage() {
               </a>
             </p>
             <p className="mt-2 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-              Or call &mdash;{' '}
+              Or call:{' '}
               <a href={`tel:${SITE.phone.e164}`} className="text-accent hover:text-accent-light">
                 {SITE.phone.display}
               </a>
@@ -124,11 +124,6 @@ export default function ContactPage() {
           <SimpleReveal>
             <div>
               <CalendlyEmbed />
-              {/* Scarcity line — Change #8 */}
-              <p className="mt-6 text-body text-text-secondary text-center max-w-lg mx-auto">
-                We staff a limited number of new principal-led engagements per quarter.
-                Currently accepting Q3 2026 conversations.
-              </p>
             </div>
           </SimpleReveal>
 

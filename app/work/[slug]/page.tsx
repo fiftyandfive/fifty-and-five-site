@@ -12,24 +12,22 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { CTASection } from '@/components/layout/CTASection';
 import { ProseSections } from '@/components/ui/ProseSection';
 import { Marked } from '@/components/ui/Marker';
-import { PostShots, SiteCapture, WorkGallery } from '@/components/ui/Evidence';
-import { GALLERY, POSTS, SITE_CAPTURES } from '@/lib/data/workImages';
+import { isFigure } from '@/lib/marker';
+import { SiteCapture, WorkGallery } from '@/components/ui/Evidence';
+import { GALLERY, SITE_CAPTURES } from '@/lib/data/workImages';
 
 // Our own campaign photography (public/images/work). Only real work is shown
 // here; case studies without a real photo open with the receipt instead.
 const REAL_WORK: Record<string, { src: string; alt: string; pos: string }> = {
   'blaze-pizza': { src: '/images/work/lebron-blaze.jpg', alt: 'LeBron James carrying Blaze Pizza boxes', pos: 'center 25%' },
-  'kendall-jackson': { src: '/images/work/kendall-jackson-breckenridge-lifestyle.jpg', alt: 'Kendall-Jackson winter shoot in Breckenridge', pos: 'center' },
+  'kendall-jackson': { src: '/images/work/kendall-jackson-breckenridge-01.jpg', alt: 'Kendall-Jackson Breckenridge winter shoot', pos: 'center' },
   'resorts-world': { src: '/images/work/resorts-world-lil-jon.jpg', alt: 'Resorts World Bimini Lil Jon concert sweepstakes', pos: 'center 30%' },
   'enterprise-holdings': { src: '/images/work/enterprise-road.jpg', alt: 'Enterprise Rent-A-Car open road', pos: 'center' },
-  barsha: { src: '/images/work/barsha.png', alt: 'Barsha plated prawns and wine', pos: '100% center' },
+  barsha: { src: '/images/work/barsha.jpg', alt: 'Barsha plated prawns and wine', pos: '60% center' },
+  streetstrider: { src: '/images/work/streetstrider-blue-trike-on-beach-1.jpg', alt: 'A blue three wheeled stand up elliptical bike parked on pale sand in side profile.', pos: 'center' },
   mezzacorona: { src: '/images/work/mezzacorona-wine-day.jpg', alt: 'Mezzacorona red wine with a cheese and fruit board', pos: 'center 60%' },
 };
 
-const POST_CAPTIONS: Record<string, string> = {
-  streetstrider: 'Creator posts from the StreetStrider program, as they appeared on Instagram.',
-  mezzacorona: 'Creator posts for Mezzacorona Pinot Grigio, as they appeared on Instagram.',
-};
 
 // The first metric, split into a large number and the sentence that explains it.
 function toReceipt(metric?: string) {
@@ -164,9 +162,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <div className="case-receipt">
               <div>
                 {receipt.big && (
-                  <b>
-                    <mark className="hl">{receipt.big}</mark>
-                  </b>
+                  <b>{isFigure(receipt.big, ` ${receipt.rest}`) ? <mark className="hl">{receipt.big}</mark> : receipt.big}</b>
                 )}
                 <span>{receipt.rest}</span>
               </div>
@@ -191,7 +187,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                       <li key={i} className="flex items-start gap-3 text-body text-text-secondary">
                         <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden />
                         <span>
-                          <Marked text={m} />
+                          <Marked text={m} skip={receipt?.big ? [receipt.big] : []} />
                         </span>
                       </li>
                     ))}
@@ -201,7 +197,6 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             )}
 
             {GALLERY[cs.slug] && <WorkGallery keys={GALLERY[cs.slug]} />}
-            {POSTS[cs.slug] && <PostShots slug={cs.slug} caption={POST_CAPTIONS[cs.slug] ?? ''} />}
             {!REAL_WORK[cs.slug] && SITE_CAPTURES[cs.slug] && <SiteCapture slug={cs.slug} client={cs.client} />}
 
             <Section label="01, The Challenge" title="What the brand needed.">
