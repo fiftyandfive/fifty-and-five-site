@@ -257,7 +257,7 @@ export const ORBIT: { key: WorkKey; name: string; line: string; pos?: string; zo
   { key: 'lebron', name: 'Blaze Pizza', line: 'Ten years, day zero to 300+ locations', pos: 'center 22%' },
   { key: 'kj01', name: 'Kendall-Jackson', line: 'Holidays in Breckenridge' },
   // Cropped in to the headline and photo; the partner logos lower on the flyer stay out of the hero.
-  { key: 'lilJon', name: 'Resorts World', line: 'Lil Jon sweepstakes, Bimini', pos: 'center top', zoom: 1.42, origin: '50% 7%' },
+  { key: 'lilJon', name: 'Resorts World', line: 'Lil Jon sweepstakes, Bimini', pos: 'center top', zoom: 1.78, origin: '50% 3%' },
   { key: 'm12', name: 'Mezzacorona', line: 'About 1M followers added' },
   { key: 'k17', name: 'Kendall-Jackson', line: 'A partnership running since 2020', pos: 'right center' },
   { key: 'mezzaWineDay', name: 'Mezzacorona', line: 'National Wine Day, 2021', pos: '58% 60%' },

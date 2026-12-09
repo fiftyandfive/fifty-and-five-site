@@ -23,7 +23,7 @@ export type OrbitTile = { href: string; src: string; alt: string; name: string; 
 
 const START = 14; // ring angle at load, degrees
 const SPEED = 5; // idle rotation, degrees per second
-const DEPTH = 1800; // must match .stage perspective
+const DEPTH = 1800; // camera distance; each tile carries its own perspective() so every engine projects it the same way
 const WALL_R = 700;
 const WALL_Z = 770;
 const WALL_SCALE = 0.9;
@@ -45,7 +45,7 @@ function restStyle(i: number, n: number) {
   const theta = START + (i * 360) / n;
   const c = Math.cos(rad(theta));
   return {
-    transform: `translate(-50%, -50%) translate3d(0px, var(--ocy), 0px) rotateZ(var(--otz)) rotateX(var(--otx)) rotateY(${theta.toFixed(2)}deg) translateZ(var(--or)) rotateY(${faces(c, 0.15)}deg) scale(var(--os))`,
+    transform: `translate(0px, var(--ocy)) perspective(${DEPTH}px) translateZ(0px) rotateZ(var(--otz)) rotateX(var(--otx)) rotateY(${theta.toFixed(2)}deg) translateZ(var(--or)) rotateY(${faces(c, 0.15)}deg) scale(var(--os)) translate(-50%, -50%)`,
     opacity: Number((c < 0 ? 1 + 0.55 * c : 1).toFixed(3)),
     zIndex: Math.round(c * 250) || 1,
   };
@@ -180,9 +180,11 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
         const base = st.free + (st.snap - st.free) * smooth(clamp(p / 0.3)) + pan;
         // A tile with keyboard focus is brought where it can be seen: to the
         // front while the ring is still a ring, to the middle of the wall after.
-        const want = st.focus === null ? 0 : turn((p < 0.12 ? 0 : 180) - base - st.focus * step);
+        // The offset always takes the short way from where the ring already is,
+        // so the tile in focus never swings round through the faded near side.
+        const want = st.focus === null ? st.fx - turn(st.fx) : st.fx + turn((p < 0.12 ? 0 : 180) - base - st.fx - st.focus * step);
         st.fx += (want - st.fx) * follow;
-        if (Math.abs(want - st.fx) < 0.02) st.fx = want;
+        if (Math.abs(want - st.fx) < 0.02) st.fx = st.focus === null ? 0 : want;
         angle = base + st.fx;
       }
 
@@ -207,7 +209,6 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
       }
       const cosTx = Math.cos(rad(tx));
 
-      stage.style.perspectiveOrigin = e > 0 ? `calc(50% + ${cx.toFixed(1)}px) calc(50% + ${cy.toFixed(1)}px)` : '';
       stage.style.setProperty('--cap', clamp((e - 0.72) / 0.28).toFixed(3));
       stage.style.cursor = flying ? 'auto' : '';
 
@@ -218,10 +219,10 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
         const near = 1 - smooth(clamp((zw - NEAR_FADE[0] * nearK) / ((NEAR_FADE[1] - NEAR_FADE[0]) * nearK)));
         const o = lerp(c < 0 ? 1 + 0.55 * c : 1, 1, e) * near;
         const el = els[i];
-        el.style.transform = `translate(-50%, -50%) translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, ${cz.toFixed(1)}px) rotateZ(${tz.toFixed(2)}deg) rotateX(${tx.toFixed(2)}deg) rotateY(${theta.toFixed(2)}deg) translateZ(${R.toFixed(1)}px) rotateY(${faces(c, edge)}deg) scale(${sc.toFixed(3)})`;
-        el.style.opacity = o.toFixed(3);
+        el.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) perspective(${DEPTH}px) translateZ(${cz.toFixed(1)}px) rotateZ(${tz.toFixed(2)}deg) rotateX(${tx.toFixed(2)}deg) rotateY(${theta.toFixed(2)}deg) translateZ(${R.toFixed(1)}px) rotateY(${faces(c, edge)}deg) scale(${sc.toFixed(3)}) translate(-50%, -50%)`;
+        el.style.opacity = (i === st.focus ? Math.max(o, 0.6) : o).toFixed(3);
         el.style.zIndex = String(Math.round(zw) || (zw < 0 ? -1 : 1));
-        el.style.visibility = o < 0.02 ? 'hidden' : '';
+        el.style.visibility = o < 0.02 && i !== st.focus ? 'hidden' : '';
       }
 
       const gone = smooth(clamp((p - 0.02) / 0.17));
@@ -314,7 +315,13 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
     };
     const focusIn = (ev: FocusEvent) => {
       const el = (ev.target as HTMLElement).closest?.('[data-orbit-tile]') as HTMLElement | null;
-      st.focus = el && el.matches(':focus-visible') ? els.indexOf(el) : null;
+      let keyboard = true;
+      try {
+        keyboard = !!el && el.matches(':focus-visible');
+      } catch {
+        /* older Safari has no :focus-visible; treat focus as keyboard focus */
+      }
+      st.focus = el && keyboard ? els.indexOf(el) : null;
     };
     const focusOut = () => {
       st.focus = null;
@@ -346,10 +353,14 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
     const pinWhenSafe = () => {
       if (!canPin()) return;
       window.removeEventListener('scroll', pinWhenSafe);
+      window.removeEventListener('load', pinWhenSafe);
       enablePin();
     };
     if (!firstMount || canPin()) enablePin();
-    else window.addEventListener('scroll', pinWhenSafe, { passive: true });
+    else {
+      window.addEventListener('scroll', pinWhenSafe, { passive: true });
+      window.addEventListener('load', pinWhenSafe, { once: true });
+    }
 
     // The ring only needs thumbnails. The wall shows the same photos about four
     // times larger, so on desktop the larger files are fetched once the page has
@@ -397,6 +408,7 @@ export function HeroOrbit({ tiles, children }: { tiles: OrbitTile[]; children: R
       if (idleHandle && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleHandle);
       window.removeEventListener('load', whenSettled);
       window.removeEventListener('scroll', pinWhenSafe);
+      window.removeEventListener('load', pinWhenSafe);
       io.disconnect();
       ro.disconnect();
       stage.removeEventListener('pointerdown', down);
