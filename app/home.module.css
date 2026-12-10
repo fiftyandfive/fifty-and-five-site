@@ -32,7 +32,7 @@
 .h1 { font-family: var(--sans); font-weight: 650; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -0.035em; margin: 0; max-width: 15ch; text-wrap: balance; color: var(--ink); }
 .tagline { margin: 24px 0 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; font-weight: 600; color: var(--ink); max-width: 30em; }
 .tagline span { display: inline-block; }
-.tagline span + span::before { content: ' '; }
+.tagline span:not(:last-child) { margin-right: 0.3em; }
 .tagline span:last-child { color: var(--cardinal); }
 .sub { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 21px); color: var(--charcoal); margin: 24px 0 0; }
 .ctas { display: flex; gap: 14px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
@@ -292,4 +292,4 @@
 /* skills pass 2026-12: secondary button readable on the navy close */
 .close [data-variant='secondary'] { color: var(--paper); border-color: rgba(255, 254, 247, 0.7); }
 .close [data-variant='secondary']:hover { background: var(--paper); color: var(--navy); border-color: var(--paper); }
-.close :focus-visible { outline-color: #F2808F; }
+.page .close a:focus-visible, .close :focus-visible { outline-color: #F2808F; }

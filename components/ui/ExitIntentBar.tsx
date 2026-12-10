@@ -51,7 +51,7 @@ export function ExitIntentBar() {
                   <button
                     onClick={() => setOpen(false)}
                     aria-label="Close"
-                    className="-m-3 inline-flex h-11 w-11 items-center justify-center text-text-tertiary hover:text-text-primary leading-none text-xl"
+                    className="-m-3 inline-flex h-11 w-11 shrink-0 items-center justify-center text-text-tertiary hover:text-text-primary leading-none text-xl"
                   >
                     ×
                   </button>
