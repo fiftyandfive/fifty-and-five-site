@@ -281,7 +281,7 @@ export default function HomePage() {
             <tbody>
               <tr><td className={s.client}>Blaze Pizza</td><td className={s.dur}>10 yrs</td><td className={s.what}>National restaurant program. Built and ran the social layer during Blaze&rsquo;s rise to one of the fastest-growing chains in U.S. history.</td></tr>
               <tr><td className={s.client}>Mezzacorona</td><td className={s.dur}>10 yrs</td><td className={s.what}>Italian wine portfolio. ~1M followers added across the portfolio over a decade-long partnership.</td></tr>
-              <tr><td className={s.client}>Wine &amp; Spirits Brands</td><td className={s.dur}>{FACTS.wineSpiritsBrands}</td><td className={s.what}>Across producers, distributors, and importers. The home vertical since 2008.</td></tr>
+              <tr><td className={s.client}>Wine &amp; Spirits Brands</td><td className={s.dur}>{FACTS.wineSpiritsBrands} brands</td><td className={s.what}>Across producers, distributors, and importers. The home vertical since 2008.</td></tr>
             </tbody>
           </table>
 
