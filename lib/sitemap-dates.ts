@@ -45,7 +45,7 @@ export const ROUTE_DEPS: Record<string, string[]> = {
 
 /** Last substantive content change per static route. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-09',
+  '/': '2026-12-10',
   '/work': '2026-12-09',
   '/services': '2026-12-09',
   '/fractional-cmo': '2026-12-09',

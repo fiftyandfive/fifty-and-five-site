@@ -76,15 +76,6 @@ const ORBIT_TILES = ORBIT.map((o) => {
   return { href: `/work/${w.slug}`, src: w.src, alt: w.alt, name: o.name, line: o.line, pos: o.pos ?? w.pos, zoom: o.zoom, origin: o.origin };
 });
 
-// Timeline positions: (year - 2008) / 18.9 of the width.
-const PLATFORMS = [
-  { name: 'Instagram', left: 10.6, live: true },
-  { name: 'Google+', left: 15.9, width: 42.3, end: 'shut down 2019' },
-  { name: 'Vine', left: 26.5, width: 21.2, end: 'shut down 2017' },
-  { name: 'Periscope', left: 37, width: 31.7, end: 'shut down 2021' },
-];
-const AXIS = [2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
-
 const VOICES = [
   { href: '/work/barsha', head: 'LA Times Top 101, 2 years running', sub: 'Plus BuzzFeed, Thrillist, NBC LA. All organic.', name: 'Lenora Marouani', title: 'Co-Owner, Barsha', img: '/images/testimonials/lenora-marouani.jpg' },
   { href: '/work/streetstrider', head: 'Influencer engine from zero', sub: 'Natalie Jill, Olympic medalists, 100+ creator deals.', name: 'Matt Kemper', title: 'CMO, StreetStrider', img: '/images/testimonials/matt-kemper.jpg' },
@@ -111,7 +102,7 @@ function Icons() {
 
 export default function HomePage() {
   const feed = [...FEED, FEED[0]];
-  const featured = ['blaze-pizza', 'resorts-world', 'kendall-jackson', 'enterprise-holdings']
+  const featured = ['mezzacorona', 'microsoft', 'tupperware', 'axe-unilever']
     .map((slug) => getCaseStudy(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   return (
@@ -153,9 +144,11 @@ export default function HomePage() {
               <MagneticButton href="/work" variant="secondary" size="large" trackName="Hero CTA — See the work">
                 See the work
               </MagneticButton>
-              <a className={s.audit} href="/audit">Get your free brand audit</a>
             </div>
-            <ClutchProof className={s.clutch} />
+            <figure className={s.pull}>
+              <blockquote>&ldquo;They grew our engagement 400%.&rdquo;</blockquote>
+              <figcaption>Jerry Shen, Director of Digital Growth, Blaze Pizza</figcaption>
+            </figure>
           </div>
 
           <HeroOrbit tiles={ORBIT_TILES}>
@@ -268,37 +261,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PLATFORMS WE'VE OUTLASTED */}
-      <section className={`${s.wrap} ${s.tl}`} aria-labelledby="tl">
-        <div className={s.tlHead}>
-          <h2 id="tl">Platforms we&rsquo;ve outlasted</h2>
-          <p>We started before Instagram. Here is what launched and shut down while we kept working.</p>
-        </div>
-        <div className={s.rows}>
-          <div className={`${s.row} ${s.ff}`}>
-            <span className={s.name}>Fifty &amp; Five</span>
-            <div className={s.bar} style={{ left: 0 }}><span className={s.end}>2008 to today</span></div>
-          </div>
-          {PLATFORMS.map((p) => (
-            <div className={s.row} key={p.name}>
-              <span className={s.name}>{p.name}{p.end && <em className={s.mend}>, {p.end}</em>}</span>
-              <div
-                className={`${s.bar} ${p.live ? s.live : ''}`}
-                style={p.live ? { left: `${p.left}%`, right: 0 } : { left: `${p.left}%`, width: `${p.width}%` }}
-              >
-                {p.end && <span className={s.end}>{p.end}</span>}
-              </div>
-            </div>
-          ))}
-          <div className={s.axis} aria-hidden="true">
-            {AXIS.map((y) => (
-              <span key={y} style={{ left: `${((y - 2008) / 18.9) * 100}%` }}>{y}</span>
-            ))}
-          </div>
-        </div>
-        <p className={s.gone}>
-          Also gone: Path, Meerkat, Orkut, Yik Yak, Peach, Ello, Friendster, Canary and Posterous. Clubhouse is on life support, MySpace kind of, BeReal sort of. Twitter became X.
-        </p>
+      {/* ORIGIN */}
+      <section className={`${s.wrap} ${s.origin}`} aria-label="Since 2008">
+        <p>Built social-first in 2008, two years before Instagram existed. Still here.</p>
       </section>
 
       {/* THE MOAT + RECEIPTS */}
@@ -316,7 +281,7 @@ export default function HomePage() {
             <tbody>
               <tr><td className={s.client}>Blaze Pizza</td><td className={s.dur}>10 yrs</td><td className={s.what}>National restaurant program. Built and ran the social layer during Blaze&rsquo;s rise to one of the fastest-growing chains in U.S. history.</td></tr>
               <tr><td className={s.client}>Mezzacorona</td><td className={s.dur}>10 yrs</td><td className={s.what}>Italian wine portfolio. ~1M followers added across the portfolio over a decade-long partnership.</td></tr>
-              <tr><td className={s.client}>Wine &amp; Spirits Brands</td><td className={s.dur}>{FACTS.wineSpiritsBrands}+</td><td className={s.what}>Across producers, distributors, and importers. The home vertical since 2008.</td></tr>
+              <tr><td className={s.client}>Wine &amp; Spirits Brands</td><td className={s.dur}>{FACTS.wineSpiritsBrands}</td><td className={s.what}>Across producers, distributors, and importers. The home vertical since 2008.</td></tr>
             </tbody>
           </table>
 
@@ -332,6 +297,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <ClutchProof className={s.clutch} />
         </div>
       </section>
 

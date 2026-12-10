@@ -36,7 +36,10 @@
 .sub { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 21px); color: var(--charcoal); margin: 24px 0 0; }
 .ctas { display: flex; gap: 14px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
 .audit { font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-.clutch { margin-top: 16px; }
+.clutch { margin-top: 40px; }
+.pull { margin: 28px 0 0; padding-left: 18px; border-left: 3px solid var(--cardinal); }
+.pull blockquote { margin: 0; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.3; color: var(--ink); }
+.pull figcaption { margin-top: 8px; font-size: 14px; color: var(--dim); }
 
 /* phone feed */
 .stage { position: relative; isolation: isolate; display: flex; justify-content: center; padding: 10px 0 30px; touch-action: pan-y pinch-zoom; cursor: grab;
@@ -153,7 +156,11 @@
 .tile figcaption span { font-family: var(--serif); font-style: italic; font-size: 16px; opacity: 0.92; }
 .tile figure { margin: 0; height: 100%; position: relative; }
 
-/* timeline */
+/* origin line */
+.origin { padding-top: 8px; padding-bottom: 56px; }
+.origin p { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2vw, 26px); color: var(--charcoal); }
+
+/* timeline (retired from the homepage 2026-12) */
 .tl { padding-top: 24px; padding-bottom: 64px; }
 .tlHead { display: flex; justify-content: space-between; align-items: end; margin-bottom: 44px; gap: 40px; flex-wrap: wrap; }
 .tlHead h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; font-weight: 620; margin: 0; line-height: 1.05; }
