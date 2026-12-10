@@ -64,10 +64,10 @@ const config: Config = {
         h1: ['clamp(40px, 6vw, 64px)', { lineHeight: '1.0', letterSpacing: '-0.032em' }],
         h2: ['clamp(30px, 4.2vw, 54px)', { lineHeight: '1.04', letterSpacing: '-0.023em' }],
         h3: ['clamp(24px, 3vw, 34px)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
-        'body-lg': ['20px', { lineHeight: '1.45', letterSpacing: '-0.018em' }],
-        body: ['16px', { lineHeight: '1.4', letterSpacing: '-0.018em' }],
+        'body-lg': ['20px', { lineHeight: '1.5', letterSpacing: '-0.005em' }],
+        body: ['16px', { lineHeight: '1.55', letterSpacing: '0' }],
         subheading: ['20px', { lineHeight: '1.4', letterSpacing: '-0.018em' }],
-        meta: ['14px', { lineHeight: '1.43', letterSpacing: '-0.018em' }],
+        meta: ['14px', { lineHeight: '1.5', letterSpacing: '0' }],
         caption: ['12px', { lineHeight: '1.43', letterSpacing: '0.04em' }],
       },
       maxWidth: {

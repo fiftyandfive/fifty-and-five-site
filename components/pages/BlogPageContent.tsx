@@ -61,7 +61,7 @@ export function BlogPageContent() {
         <div className="mt-10 flex flex-wrap gap-2">
           <button
             onClick={() => setActiveCategory(null)}
-            className="px-4 py-2 rounded-full transition-all"
+            className="px-4 py-2 rounded-full transition-colors"
             style={{
               fontSize: 13,
               fontWeight: 500,
@@ -80,7 +80,7 @@ export function BlogPageContent() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-4 py-2 rounded-full transition-all"
+                className="px-4 py-2 rounded-full transition-colors"
                 style={{
                   fontSize: 13,
                   fontWeight: 500,

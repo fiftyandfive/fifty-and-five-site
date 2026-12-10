@@ -172,6 +172,7 @@ export function MagneticButton({
         onClick={handleClick}
         aria-label={ariaLabel}
         className={cls}
+        data-variant={variant}
         style={buttonStyle}
         {...eventHandlers}
       >
@@ -187,6 +188,7 @@ export function MagneticButton({
       onClick={handleClick}
       aria-label={ariaLabel}
       className={cls}
+      data-variant={variant}
       style={buttonStyle}
       {...eventHandlers}
     >

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { trackEvent, gtagEvent } from '@/components/layout/Analytics';
 
 const inputClass =
-  'w-full bg-transparent border border-glass-border rounded-full px-5 py-3 text-[15px] text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors';
+  'w-full bg-transparent border border-glass-border rounded-full px-5 py-3 text-[15px] text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors';
 
 export function AuditForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -64,18 +64,19 @@ export function AuditForm() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" name="name" required placeholder="Name" className={inputClass} />
-        <input type="email" name="email" required placeholder="Email" className={inputClass} />
+        <input type="text" name="name" required placeholder="Name" aria-label="Name" autoComplete="name" className={inputClass} />
+        <input type="email" name="email" required placeholder="Email" aria-label="Email" autoComplete="email" spellCheck={false} className={inputClass} />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" name="company" required placeholder="Company" className={inputClass} />
-        <input type="text" name="website" required placeholder="Website" className={inputClass} />
+        <input type="text" name="company" required placeholder="Company" aria-label="Company" autoComplete="organization" className={inputClass} />
+        <input type="text" name="website" required placeholder="Website" aria-label="Website" autoComplete="url" inputMode="url" spellCheck={false} className={inputClass} />
       </div>
       <textarea
         name="frustration"
+        aria-label="Your biggest marketing frustration"
         rows={4}
         placeholder="What's your biggest marketing frustration?"
-        className="w-full bg-transparent border border-glass-border px-5 py-4 text-[15px] text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors resize-y"
+        className="w-full bg-transparent border border-glass-border px-5 py-4 text-[15px] text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors resize-y"
         style={{ borderRadius: 24 }}
       />
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
@@ -87,7 +88,7 @@ export function AuditForm() {
           {status === 'sending' ? 'Sending…' : 'Get my free audit'}
         </button>
         {status === 'error' && (
-          <p className="text-meta text-accent">
+          <p role="alert" className="text-meta text-accent">
             Something broke. Email us instead: hello@fiftyandfive.com
           </p>
         )}

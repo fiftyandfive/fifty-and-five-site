@@ -116,7 +116,7 @@ export function ContactForm() {
         <select
           name="budget"
           required
-          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary focus:outline-none focus:border-accent transition-colors appearance-none"
+          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary focus:border-accent transition-colors appearance-none"
           defaultValue=""
         >
           <option value="" disabled className="bg-bg-primary text-text-tertiary">
@@ -139,7 +139,7 @@ export function ContactForm() {
           required
           value={source}
           onChange={(e) => setSource(e.target.value)}
-          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary focus:outline-none focus:border-accent transition-colors appearance-none"
+          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary focus:border-accent transition-colors appearance-none"
         >
           <option value="" disabled className="bg-bg-primary text-text-tertiary">
             Select one
@@ -169,13 +169,13 @@ export function ContactForm() {
           aria-invalid={phoneError ? true : undefined}
           aria-describedby="phone-help"
           onChange={() => phoneError && setPhoneError(null)}
-          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors"
+          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors"
         />
         <span id="phone-help" className="mt-2 block text-meta text-text-tertiary">
           {SMS_PHONE_HELPER}
         </span>
         {phoneError && (
-          <span role="alert" className="mt-1 block text-meta text-[#FF6B6B]">
+          <span role="alert" className="mt-1 block text-meta text-accent">
             {phoneError}
           </span>
         )}
@@ -212,7 +212,7 @@ export function ContactForm() {
           {state === 'submitting' ? 'Sending…' : 'Send'}
         </MagneticButton>
         {state === 'error' && (
-          <span className="text-meta text-[#FF6B6B]">
+          <span role="alert" className="text-meta text-accent">
             {error || 'Something went wrong. Try again or email hello@fiftyandfive.com.'}
           </span>
         )}
@@ -244,6 +244,12 @@ function ConsentLabel() {
   );
 }
 
+const AUTOCOMPLETE: Record<string, string | undefined> = {
+  name: 'name',
+  email: 'email',
+  company: 'organization',
+};
+
 function Field({
   label,
   name,
@@ -267,14 +273,16 @@ function Field({
           name={name}
           required={required}
           rows={4}
-          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors resize-none"
+          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors resize-none"
         />
       ) : (
         <input
           name={name}
           type={type}
           required={required}
-          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors"
+          autoComplete={AUTOCOMPLETE[name]}
+          spellCheck={type === 'email' ? false : undefined}
+          className="mt-2 w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-body text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors"
         />
       )}
     </label>

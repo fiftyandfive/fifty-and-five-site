@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { GeistMono } from 'geist/font/mono';
 import { Navigation } from '@/components/layout/Navigation';
@@ -12,6 +12,10 @@ import { MarkerObserver } from '@/components/ui/MarkerObserver';
 import { Analytics } from '@/components/layout/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { FACTS } from '@/lib/site-facts';
+
+export const viewport: Viewport = {
+  themeColor: '#FFFEF7',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://fiftyandfive.com'),
@@ -289,7 +293,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -306,9 +310,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('config', 'G-GR56TJNPEJ');
           `}
         </Script>
+        <a href="#main" className="skip-link">Skip to content</a>
         <NoiseOverlay />
         <Navigation />
-        <main className="relative z-[2]">{children}</main>
+        <main id="main" tabIndex={-1} className="relative z-[2]">{children}</main>
         <MarkerObserver />
         <StockTicker />
         <Footer />

@@ -26,6 +26,15 @@ export function Navigation() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
   }, [open]);
 
   return (
@@ -69,7 +78,9 @@ export function Navigation() {
 
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             className="lg:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-1.5"
             onClick={() => setOpen((o) => !o)}
           >
@@ -94,7 +105,8 @@ export function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 bg-bg-primary lg:hidden"
+            id="mobile-menu"
+            className="fixed inset-0 z-30 bg-bg-primary lg:hidden overscroll-contain"
           >
             <div className="h-full container-edge pt-24 pb-10 flex flex-col">
               <nav className="flex flex-col gap-6 flex-1">

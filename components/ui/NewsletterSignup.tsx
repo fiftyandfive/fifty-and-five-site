@@ -59,7 +59,10 @@ export function NewsletterSignup({ source = 'footer', className = '' }: Props) {
             name="email"
             required
             placeholder="you@company.com"
-            className="flex-1 min-w-0 bg-transparent border border-glass-border rounded-full px-4 py-2.5 text-[14px] text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent"
+            aria-label="Email address"
+            autoComplete="email"
+            spellCheck={false}
+            className="flex-1 min-w-0 bg-transparent border border-glass-border rounded-full px-4 py-2.5 text-[14px] text-text-primary placeholder:text-text-tertiary focus:border-accent"
           />
           <button
             type="submit"
@@ -71,7 +74,7 @@ export function NewsletterSignup({ source = 'footer', className = '' }: Props) {
         </form>
       )}
       {status === 'error' && (
-        <p className="mt-2 text-caption text-accent">Something broke. Try again in a minute.</p>
+        <p role="alert" className="mt-2 text-caption text-accent">Something broke. Try again in a minute.</p>
       )}
     </div>
   );
