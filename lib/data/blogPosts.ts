@@ -19,6 +19,17 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    title: "Wine Trade Associations: What a DTC and Social Workshop Should Cover",
+    slug: 'wine-trade-association-dtc-social-workshop',
+    seoTitle: "Wine Association DTC and Social Workshops",
+    wixSlug: 'wine-trade-association-dtc-social-workshop',
+    date: '2026-12-14',
+    minutesToRead: 8,
+    heroImage: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1600&q=85',
+    excerpt: "A DTC and social workshop should leave each member winery with a plan: the rules, a regional story, a weekly rhythm, a path to direct sales, and metrics.",
+    category: 'Wine & Beverage',
+  },
+  {
     title: "What a Fractional CMO Does for a B2B or Tech Company",
     slug: 'fractional-cmo-for-b2b-and-tech-companies',
     seoTitle: "Fractional CMO for B2B and Tech Companies",
