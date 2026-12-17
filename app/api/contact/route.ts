@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { SMS_CONSENT_LABEL, isPlausiblePhone } from '@/lib/sms-consent';
 import { type LeadSource, leadSourceLabel, normalizeLeadSource } from '@/lib/lead-source';
+import { type ScreenResult, lookupDomainAgeDays, screenLead } from '@/lib/lead-screen';
 
 export const runtime = 'nodejs';
 
@@ -77,9 +78,18 @@ function buildInternalEmail(
   consent: SmsConsentRecord | null = null,
   source: LeadSource | null = null,
   referredBy = '',
+  screen: ScreenResult | null = null,
 ) {
+  const screenBlock =
+    screen && screen.flagged
+      ? `<div style="margin:0 0 16px;padding:12px 16px;border:1px solid #e5c07b;background:#fff8e6;font-size:14px">
+          <p style="margin:0 0 6px"><strong>Screened: this looks like a fake lead or a sales pitch.</strong> Don't share ad account access or open attachments until it checks out.</p>
+          <ul style="margin:0;padding-left:18px">${screen.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+        </div>`
+      : '';
   return `
     <div style="font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;line-height:1.6;color:#111">
+      ${screenBlock}
       <h2 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:400">New inquiry via fiftyandfive.com</h2>
       <p><strong>Heard about us:</strong> ${esc(leadSourceLabel(source))}${referredBy ? ` (referred by ${esc(referredBy)})` : ''}</p>
       <p><strong>Name:</strong> ${esc(name)}</p>
@@ -261,13 +271,20 @@ export async function POST(req: Request) {
   const resend = new Resend(apiKey);
   const isAuditRequest = message.includes('5-minute social media audit checklist');
 
+  // Screen for fake brand leads and sales pitches. A flagged lead is still
+  // delivered, just marked, so nothing real is ever lost.
+  const screen = isAuditRequest
+    ? null
+    : screenLead({ name, email, company, message, domainAgeDays: await lookupDomainAgeDays(email) });
+  if (screen?.flagged) console.log('[contact] screened', JSON.stringify({ email, company, ...screen }));
+
   try {
     await resend.emails.send({
       from,
       to,
       replyTo: email,
-      subject: `New inquiry, ${name}${company ? ` (${company})` : ''}${budget ? ` · ${budget}` : ''}`,
-      html: buildInternalEmail(name, email, company, budget, message, phone, consent, source, referredBy),
+      subject: `${screen?.flagged ? '[Screened] ' : ''}New inquiry, ${name}${company ? ` (${company})` : ''}${budget ? ` · ${budget}` : ''}`,
+      html: buildInternalEmail(name, email, company, budget, message, phone, consent, source, referredBy, screen),
     });
 
     if (isAuditRequest) {
