@@ -51,6 +51,7 @@ const FREE_MAIL_DOMAINS = new Set([
 const AD_ACCESS_ASK_PATTERNS: RegExp[] = [
   /\b(reply with|share|send|provide|what is|what's)\b[^.?]{0,40}email address (associated with|you use for|your team uses for)/i,
   /invitation through (our|my) (MCC|business manager|BM)\b/i,
+  /\bemail (address )?(linked|associated) (to|with) your [^.?]{0,30}\b(google ads|meta|ads? manager|business manager|MCC)\b/i,
 ];
 
 /**
@@ -133,10 +134,9 @@ const PITCH_SOFT_PATTERNS: RegExp[] = [
 
 /**
  * Merchant cash advance brokers. Banks say "line of credit" and "merchant cash
- * management", and a museum can be "MCA", so: the full phrase in the message,
- * or "MCA" as the company with an empty or funding-only message.
+ * management" or "an alternative to a merchant cash advance", and a museum can
+ * be "MCA", so only "MCA" as the company with an empty or funding-only message.
  */
-const FINANCING_MESSAGE = /\bmerchant cash advances?\b/i;
 const FINANCING_COMPANY = /\bMCA\b/;
 const FUNDING_WORDS = /\b(funding|fund|capital|advance|approval)\b/i;
 
@@ -182,7 +182,7 @@ function linkedHosts(message: string): string[] {
 }
 
 /**
- * "Hello, We are ZORVANA, an Australian brand" -> "ZORVANA".
+ * "Hello, We are SAMPLEMARK, an Australian brand" -> "SAMPLEMARK".
  * Only a capitalized name followed by "a ..." or "an ..." counts. Words are
  * separated by exactly one space, which keeps the regex linear: an earlier
  * version with an optional space could take over a minute on a long input.
@@ -245,11 +245,11 @@ export function screenLead(input: ScreenInput): ScreenResult {
 
   const template = matchedPhrases(FAKE_BRAND_TEMPLATE_PATTERNS, message);
   if (template.length > 0) {
-    // One template line can be a coincidence ("a performance bonus"); two is the template.
+    // A client can write "scorecard" and "performance bonus" in one message; three lines is the template.
     add(
       Math.min(template.length * 2, 4),
       `Uses lines from known fake brand templates: ${quoteList(template)}`,
-      template.length >= 2,
+      template.length >= 3,
     );
   }
 
@@ -261,7 +261,6 @@ export function screenLead(input: ScreenInput): ScreenResult {
   if (soft.length > 0) add(Math.min(soft.length, 2), `Pitch-like wording: ${quoteList(soft)}`);
 
   if (
-    FINANCING_MESSAGE.test(message) ||
     (FINANCING_COMPANY.test(company) && (!message.trim() || FUNDING_WORDS.test(message)))
   ) {
     add(3, 'Looks like a merchant cash advance pitch', true);
