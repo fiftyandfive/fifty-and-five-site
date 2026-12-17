@@ -34,6 +34,67 @@ const REAL_LEADS = {
     message:
       'I am reaching out on behalf of a restaurant technology platform, as we are currently exploring potential agency partners in the Orlando area.\n\nWe are looking for a team with strong experience across digital marketing, technology and the restaurant/hospitality space.',
   },
+  adClientMessyBM: {
+    name: 'Nora Client',
+    email: 'nora@examplebistro.com',
+    company: 'Example Bistro',
+    message:
+      "Our Facebook Business Manager is a mess and our old agency still has us under their MCC. Happy to give you read-only access to our Google Analytics so you can take a look.",
+  },
+  creditUnion: {
+    name: 'Ben Client',
+    email: 'ben@examplecu.org',
+    company: 'Example Credit Union',
+    message: 'We are launching a small business line of credit and want a social campaign to promote our working capital loans.',
+  },
+  brandNicknameDiffers: {
+    name: 'Tony Client',
+    email: 'tony@exampleproduce.com',
+    company: 'Sample Bros',
+    message: "Hi, we're Sample Brothers, a produce grower in the valley, and we need help with Instagram.",
+  },
+  gmailNoCompany: {
+    name: 'Mia Client',
+    email: 'mia.client@gmail.com',
+    company: '',
+    message: "Hi! We're Blue Example, a family restaurant downtown. Looking for social help.",
+  },
+  readyToGo: {
+    name: 'Eli Client',
+    email: 'eli@exampleco.com',
+    company: 'Example Co',
+    message: 'Budget approved and we are Ready. Let\'s go.',
+  },
+  outsourceQuote: {
+    name: 'Ana Client',
+    email: 'ana@examplefitness.com',
+    company: 'Example Fitness',
+    message: 'We want to outsource our social media. Can you send an estimated cost for 3 months?',
+  },
+  prFirmForClient: {
+    name: 'Liz Client',
+    email: 'liz@examplepr.com',
+    company: 'Example PR',
+    message: 'Our client, a Napa winery, needs a social agency for 2027. Would you be interested in a call?',
+  },
+  restaurantLookingForAgencies: {
+    name: 'Raj Client',
+    email: 'raj@examplegrill.com',
+    company: 'Example Grill',
+    message: "We're looking for agencies in Orlando and would love to work with your agency on our relaunch.",
+  },
+  nonprofitSawAudit: {
+    name: 'Kim Client',
+    email: 'kim@examplefoundation.org',
+    company: 'Example Foundation',
+    message: 'Saw your free audit offer. Would you be open to doing one for our nonprofit?',
+  },
+  birthYearGmail: {
+    name: 'Rob Client',
+    email: 'rob1984@gmail.com',
+    company: 'Rob Plumbing',
+    message: 'Thinking about whether to outsource our marketing. Can we talk?',
+  },
 };
 
 const FAKE_OR_PITCH = {
@@ -43,13 +104,6 @@ const FAKE_OR_PITCH = {
     company: 'candle-example',
     message:
       "Could you take on three seasonal campaigns for us: Christmas, then Valentine's Day and Mother's Day?\n\nWe're looking for one paid media partner for all three, with a fixed fee per campaign, a performance bonus and media budgets that grow with results.\n\nEach campaign is reviewed against a scorecard we agree upfront.\n\nI'd be happy to share our two-page overview.",
-  },
-  wrongBrand: {
-    name: 'Dana Fake',
-    email: 'dana@knitexample.us',
-    company: 'Knit Example',
-    message:
-      'Hello, we are ZORVANA, an Australian-designed brand specializing in handcrafted accessories. We are looking for a marketing agency to support our digital growth. Could we discuss a potential collaboration?',
   },
   bigBrandLookalikeTemplate: {
     name: 'Riley Fake',
@@ -175,23 +229,57 @@ for (const [label, lead] of Object.entries(FAKE_OR_PITCH)) {
   });
 }
 
+const WRONG_BRAND = {
+  wrongBrand: {
+    name: 'Dana Fake',
+    email: 'dana@knitexample.us',
+    company: 'Knit Example',
+    message:
+      'Hello, we are ZORVANA, an Australian-designed brand specializing in handcrafted accessories. We are looking for a marketing agency to support our digital growth. Could we discuss a potential collaboration?',
+  },
+};
+
+test('a message naming a brand the form does not adds weight but needs a second signal', () => {
+  const alone = screenLead(WRONG_BRAND.wrongBrand);
+  assert.equal(alone.score, 2, alone.reasons.join('; '));
+  assert.ok(alone.reasons.some((x) => x.includes('ZORVANA')));
+  assert.equal(screenLead({ ...WRONG_BRAND.wrongBrand, domainAgeDays: 20 }).flagged, true);
+  const capitalized = screenLead({ ...WRONG_BRAND.wrongBrand, message: WRONG_BRAND.wrongBrand.message.replace('we are', 'We are') });
+  assert.ok(capitalized.reasons.some((x) => x.includes('ZORVANA')));
+});
+
+test('a long hostile message is screened fast (no regex blowup)', () => {
+  const inputs = ['we are ' + 'A'.repeat(4993), 'We are ' + 'Ab '.repeat(1600), 'https://' + 'a.'.repeat(2400) + 'com', 'x'.repeat(5000)];
+  for (const message of inputs) {
+    const t = performance.now();
+    screenLead({ name: 'x', email: 'x@example.com', company: 'X', message });
+    assert.ok(performance.now() - t < 200, `took ${performance.now() - t} ms`);
+  }
+});
+
+test('reasons name the phrases that matched', () => {
+  const r = screenLead({ name: 'x', email: 'x@example.com', company: 'X', message: 'Would you be open to it? We help your clients.' });
+  assert.ok(r.reasons.some((x) => x.toLowerCase().includes('"would you be open"') && x.includes('"your clients"')), r.reasons.join('; '));
+});
+
 test('a brand new domain adds weight but never flags a real lead on its own', () => {
   const r = screenLead({ ...REAL_LEADS.oneLineAsk, domainAgeDays: 20 });
   assert.ok(r.score < SCREEN_THRESHOLD);
   assert.ok(r.reasons.some((x) => x.includes('registered 20 days ago')));
 });
 
-test('a new domain plus a weak signal is enough', () => {
-  const r = screenLead({
+test('a new domain plus a fake template line is enough, a new domain plus an empty form is not', () => {
+  const template = screenLead({
     name: 'Famous Editor',
     email: 'editor@famous-magazine-example.com',
     company: 'Famous Magazine',
-    message: 'Our planned advertising budget is USD 12,000 per month, with a 12-month campaign period.',
+    message: 'We can then share the partnership overview.',
     domainAgeDays: 30,
   });
-  assert.equal(r.score, 2);
-  const withEmpty = screenLead({ name: 'X', email: 'x@new-brand.com', company: 'X', message: '', domainAgeDays: 30 });
-  assert.equal(withEmpty.flagged, true);
+  assert.equal(template.flagged, true);
+  const empty = screenLead({ name: 'X', email: 'x@new-brand.com', company: 'X', message: '', domainAgeDays: 30 });
+  assert.equal(empty.score, 2);
+  assert.equal(empty.flagged, false);
 });
 
 test('free mail detection', () => {

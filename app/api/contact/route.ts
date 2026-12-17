@@ -273,10 +273,18 @@ export async function POST(req: Request) {
 
   // Screen for fake brand leads and sales pitches. A flagged lead is still
   // delivered, just marked, so nothing real is ever lost.
-  const screen = isAuditRequest
-    ? null
-    : screenLead({ name, email, company, message, domainAgeDays: await lookupDomainAgeDays(email) });
-  if (screen?.flagged) console.log('[contact] screened', JSON.stringify({ email, company, ...screen }));
+  // Screening must never cost us the lead: any error here means "not screened".
+  let screen: ScreenResult | null = null;
+  if (!isAuditRequest) {
+    try {
+      screen = screenLead({ name, email, company, message, domainAgeDays: await lookupDomainAgeDays(email) });
+    } catch (err) {
+      console.error('[contact] screening failed, sending unscreened', err);
+    }
+  }
+  if (screen?.flagged) {
+    console.log('[contact] screened', JSON.stringify({ domain: email.split('@')[1] || '', score: screen.score, reasons: screen.reasons }));
+  }
 
   try {
     await resend.emails.send({
