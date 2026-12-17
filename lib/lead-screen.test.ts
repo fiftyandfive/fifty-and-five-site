@@ -4,22 +4,23 @@ import { screenLead, isFreeMailDomain, SCREEN_THRESHOLD } from './lead-screen';
 
 // Fixtures are modeled on real contact form submissions (Sep to Dec 2026).
 // Names, emails, domains and brands are made up. This repo is public: never
-// paste a real submission in here.
+// paste a real submission in here. Gmail fixtures use underscores, which Gmail
+// does not allow in a username, so they can never be a real person's address.
 
 const REAL_LEADS = {
-  wineBrandOnGmail: {
-    name: 'Claire Dumont',
-    email: 'claire.dumont@gmail.com',
-    company: 'Domaine Exemple',
+  familyEstateOnGmail: {
+    name: 'Claire Test',
+    email: 'claire_test_fixture@gmail.com',
+    company: 'Sample Estate',
     message:
-      "Hi,\n\nWe’re exploring agency partnerships for our Rhône Valley wine brand for 2027.\n\nWe’re looking for support with social media management, content creation, community management, Meta advertising and influencer campaigns, primarily targeting the US and UK markets.\n\nWe’d love to learn more about your wine industry experience and receive an initial proposal outlining your services and pricing.",
+      "Hi, we're planning 2027 for our family wine estate and want support with social media, content, Meta ads and influencer campaigns for the US market. Could you send an initial proposal with services and pricing?",
   },
-  tradeAssociation: {
-    name: 'Jordan Hale',
-    email: 'jordan@examplewinealliance.org',
-    company: 'Example Wine Alliance',
+  tradeGroupSession: {
+    name: 'Jordan Test',
+    email: 'jordan@sampletradegroup.org',
+    company: 'Sample Trade Group',
     message:
-      "Hi Fifty & Five team,\n\nI'm reaching out from the Example Wine Alliance, where I serve as Executive Director. We're refreshing our educational programming.\n\nWe're interested in hosting a session on what's actually moving the needle in DTC and how social media and consumer behaviour are evolving.\n\nWould this be of interest to your team? I'd love to connect.",
+      "I run programming for a regional trade group. We'd like to host a session for our members on social media and consumer trends. Would this be of interest to your team?",
   },
   oneLineAsk: {
     name: 'Pat Rivera',
@@ -49,13 +50,13 @@ const REAL_LEADS = {
   },
   brandNicknameDiffers: {
     name: 'Tony Client',
-    email: 'tony@exampleproduce.com',
-    company: 'Sample Bros',
-    message: "Hi, we're Sample Brothers, a produce grower in the valley, and we need help with Instagram.",
+    email: 'tony@samplebakes.com',
+    company: 'Sample Bakes Co',
+    message: "Hi, we're Sample Bakeshop, a family bakery with two locations, and we need help with Instagram.",
   },
   gmailNoCompany: {
     name: 'Mia Client',
-    email: 'mia.client@gmail.com',
+    email: 'mia_test_fixture@gmail.com',
     company: '',
     message: "Hi! We're Blue Example, a family restaurant downtown. Looking for social help.",
   },
@@ -91,9 +92,95 @@ const REAL_LEADS = {
   },
   birthYearGmail: {
     name: 'Rob Client',
-    email: 'rob1984@gmail.com',
+    email: 'rob_1984_fixture@gmail.com',
     company: 'Rob Plumbing',
     message: 'Thinking about whether to outsource our marketing. Can we talk?',
+  },
+  wineryBonus: {
+    name: 'Ava Test',
+    email: 'ava@sampleridgecellars.com',
+    company: 'Sample Ridge Cellars',
+    message: "We're a family winery. Would you be open to a retainer plus a performance bonus tied to wine club signups?",
+  },
+  museumMca: {
+    name: 'Lena Test',
+    email: 'lena@samplemuseum.org',
+    company: 'MCA Sample City',
+    message: 'The MCA is relaunching its membership program and we need social content and paid support.',
+  },
+  bankMerchantCash: {
+    name: 'Tom Test',
+    email: 'tom@samplecommunitybank.com',
+    company: 'Sample Community Bank',
+    message: 'We are rolling out a business line of credit and a merchant cash management product. Need a 90 day social campaign.',
+  },
+  nonprofitRfp: {
+    name: 'Grace Test',
+    email: 'grace@samplefoodbank.org',
+    company: 'Sample Food Bank',
+    message: 'We have an RFP for social media services due January 15. Who would I send it to?',
+  },
+  brandPartners: {
+    name: 'Omar Test',
+    email: 'omar@sampleskincare.com',
+    company: 'Sample Skincare',
+    message: "We're a clean skincare brand looking for agencies to partner with on our 2027 retail launch.",
+  },
+  whiteLabelMaker: {
+    name: 'Sue Test',
+    email: 'sue@samplenutrition.com',
+    company: 'Sample Nutrition',
+    message: 'We manufacture white-label supplements and are launching our own DTC line. Need help with Meta ads and influencers.',
+  },
+  saasStartupNewDomain: {
+    name: 'Dev Test',
+    email: 'dev@trysampleapp.com',
+    company: 'Sample App',
+    message: 'We just launched. Plans start at $19 a month and we need a social launch plan.',
+    domainAgeDays: 25,
+  },
+  startupSoftWords: {
+    name: 'Ari Test',
+    email: 'ari@samplelaunch.io',
+    company: 'Sample Launch',
+    message: "We're pre-launch and need lead generation and organic social. Would you be open to a quick call?",
+    domainAgeDays: 20,
+  },
+  restaurantGroupConcept: {
+    name: 'Marco Test',
+    email: 'marco@samplehospitality.com',
+    company: 'Sample Hospitality Group',
+    message: "Hi, we're Taco Muestra, a fast casual concept with 4 locations. Would you be interested in taking over our Instagram?",
+  },
+  shortLinks: {
+    name: 'Gus Test',
+    email: 'gus@samplegrill.com',
+    company: 'Sample Grill',
+    message: "Here's our listing: https://g.page/r/sample123 and https://wa.me/15550000000. Would you be interested in managing our social?",
+  },
+  secondBrandDomain: {
+    name: 'Bea Test',
+    email: 'bea@samplebean.com',
+    company: 'Sample Bean',
+    message: "Our online shop is https://samplebeancoffee.com and we'd love help with social. Would you be open to a call?",
+  },
+  messyBmAskForResults: {
+    name: 'Nia Test',
+    email: 'nia@sampleboutique.com',
+    company: 'Sample Boutique',
+    message: 'Our Business Manager is a mess. Can you show results you got for your clients? Would you be open to an audit?',
+  },
+  creditUnionMentionsAdEmail: {
+    name: 'Uma Test',
+    email: 'uma@samplecu.org',
+    company: 'Sample Credit Union',
+    message: "I'm writing from my personal phone, not the email address associated with our Meta account. We need a new agency.",
+  },
+  signedClientOnboarding: {
+    name: 'Hal Test',
+    email: 'hal@sampleacademy.edu',
+    company: 'Sample Academy',
+    message: 'Signed the proposal. What Google Ads email should I invite? Please send the access invitation details.',
   },
 };
 
@@ -107,10 +194,10 @@ const FAKE_OR_PITCH = {
   },
   bigBrandLookalikeTemplate: {
     name: 'Riley Fake',
-    email: 'marketing.lead@famousbootsus.com',
-    company: 'famousboots',
+    email: 'marketing.lead@samplebootsus.com',
+    company: 'sampleboots',
     message:
-      "Hello,\nI’m contacting you from Famous Boots about a potential performance marketing and paid media partnership.\nIf this aligns with your capabilities, please reply to the email address provided in this form. We can then share the partnership overview. No formal proposal is required at this stage.",
+      "Hello,\nI’m contacting you from Sample Boots about a potential performance marketing and paid media partnership.\nIf this aligns with your capabilities, please reply to the email address provided in this form. We can then share the partnership overview. No formal proposal is required at this stage.",
   },
   metaAccessOffer: {
     name: 'Morgan Fake',
@@ -142,7 +229,7 @@ const FAKE_OR_PITCH = {
   },
   financingEmptyForm: {
     name: 'Blake Fake',
-    email: 'blake.fake48213@gmail.com',
+    email: 'blake_fixture48213@gmail.com',
     company: 'Buyout MCA',
     message: '',
   },
@@ -201,7 +288,7 @@ const FAKE_OR_PITCH = {
   },
   funnelSite: {
     name: 'Funnel Example',
-    email: 'funnelexample@gmail.com',
+    email: 'funnel_fixture@gmail.com',
     company: 'Funnel Example',
     message:
       "You might be looking for inspiration for the campaigns you run for clients.\nThis site has funnel ideas for your clients.\nI thought you'd find this valuable.",
@@ -235,17 +322,24 @@ const WRONG_BRAND = {
     email: 'dana@knitexample.us',
     company: 'Knit Example',
     message:
-      'Hello, we are ZORVANA, an Australian-designed brand specializing in handcrafted accessories. We are looking for a marketing agency to support our digital growth. Could we discuss a potential collaboration?',
+      'Hello, we are SAMPLEMARK, an Australian-designed brand specializing in handcrafted accessories. We are looking for a marketing agency to support our digital growth. Could we discuss a potential collaboration?',
   },
 };
 
-test('a message naming a brand the form does not adds weight but needs a second signal', () => {
+test('a message naming a brand the form does not adds weight but never flags without a hard tell', () => {
   const alone = screenLead(WRONG_BRAND.wrongBrand);
   assert.equal(alone.score, 2, alone.reasons.join('; '));
-  assert.ok(alone.reasons.some((x) => x.includes('ZORVANA')));
-  assert.equal(screenLead({ ...WRONG_BRAND.wrongBrand, domainAgeDays: 20 }).flagged, true);
+  assert.ok(alone.reasons.some((x) => x.includes('SAMPLEMARK')));
+  const withNewDomain = screenLead({ ...WRONG_BRAND.wrongBrand, domainAgeDays: 20 });
+  assert.equal(withNewDomain.score, 3);
+  assert.equal(withNewDomain.flagged, false);
+  const withTemplate = screenLead({
+    ...WRONG_BRAND.wrongBrand,
+    message: WRONG_BRAND.wrongBrand.message + ' We can share the partnership overview. No formal proposal is required.',
+  });
+  assert.equal(withTemplate.flagged, true);
   const capitalized = screenLead({ ...WRONG_BRAND.wrongBrand, message: WRONG_BRAND.wrongBrand.message.replace('we are', 'We are') });
-  assert.ok(capitalized.reasons.some((x) => x.includes('ZORVANA')));
+  assert.ok(capitalized.reasons.some((x) => x.includes('SAMPLEMARK')));
 });
 
 test('a long hostile message is screened fast (no regex blowup)', () => {
@@ -268,18 +362,28 @@ test('a brand new domain adds weight but never flags a real lead on its own', ()
   assert.ok(r.reasons.some((x) => x.includes('registered 20 days ago')));
 });
 
-test('a new domain plus a fake template line is enough, a new domain plus an empty form is not', () => {
-  const template = screenLead({
-    name: 'Famous Editor',
-    email: 'editor@famous-magazine-example.com',
-    company: 'Famous Magazine',
-    message: 'We can then share the partnership overview.',
-    domainAgeDays: 30,
+test('soft signals never flag on their own, however many', () => {
+  const r = screenLead({
+    name: 'X',
+    email: 'x@new-brand.com',
+    company: 'X',
+    message: 'Our client wants to outsource lead generation. Would you be open to it? Send your estimated cost for your clients.',
+    domainAgeDays: 10,
   });
-  assert.equal(template.flagged, true);
-  const empty = screenLead({ name: 'X', email: 'x@new-brand.com', company: 'X', message: '', domainAgeDays: 30 });
-  assert.equal(empty.score, 2);
-  assert.equal(empty.flagged, false);
+  assert.ok(r.score >= SCREEN_THRESHOLD, `score ${r.score}`);
+  assert.equal(r.flagged, false);
+});
+
+test('one template line is a coincidence, two are the template', () => {
+  const one = screenLead({ name: 'X', email: 'x@new-brand.com', company: 'X', message: 'We can share the partnership overview.', domainAgeDays: 30 });
+  assert.equal(one.flagged, false);
+  const two = screenLead({
+    name: 'X',
+    email: 'x@new-brand.com',
+    company: 'X',
+    message: 'We can share the partnership overview. No formal proposal is required at this stage.',
+  });
+  assert.equal(two.flagged, true);
 });
 
 test('free mail detection', () => {

@@ -8,7 +8,7 @@
  *
  * Bias: a real lead marked as spam costs far more than a spam lead that slips
  * through, so only a "hard tell" (a phrase a real client would not write)
- * flags on its own. Softer phrases add a point each and need a second signal.
+ * flags. Softer phrases add points but can never flag a lead without one.
  *
  * The scoring is pure (no network) so it can be unit tested. The one network
  * signal, domain age, is looked up separately and passed in.
@@ -49,9 +49,7 @@ const FREE_MAIL_DOMAINS = new Set([
  * the account takeover play. A hard tell.
  */
 const AD_ACCESS_ASK_PATTERNS: RegExp[] = [
-  /email address (associated with|you use for|your team uses for)/i,
-  /google ads (email|e-mail)/i,
-  /access invitation/i,
+  /\b(reply with|share|send|provide|what is|what's)\b[^.?]{0,40}email address (associated with|you use for|your team uses for)/i,
   /invitation through (our|my) (MCC|business manager|BM)\b/i,
 ];
 
@@ -79,29 +77,40 @@ const FAKE_BRAND_TEMPLATE_PATTERNS: RegExp[] = [
   /one (paid media|performance) partner/i,
 ];
 
-/** Someone selling to us. A real client would not write these. 3 points each. */
+/**
+ * Someone selling to us, in wording a real client would not use. 3 points
+ * each, and one of these (or an ad account ask, a financing pitch, or two
+ * template lines) is required before anything is flagged.
+ */
 const PITCH_HARD_PATTERNS: RegExp[] = [
-  /white[- ]label/i,
+  /white[- ]label[^.]{0,40}\b(for (marketing )?agencies|your clients|agency partners?)\b/i,
   /under your (own )?(agency'?s? )?(name|brand)/i,
-  /plans start at/i,
-  /\bwho would i send it to\b/i,
   /i have an idea that might fit/i,
   /maximi[sz]e (their|your) exit/i,
   /acquired \d+\+? [a-z ]{0,30}agencies/i,
-  /\bwe (offer|provide|have) [^.]{0,40}virtual assistants?/i,
+  /virtual assistants? (that|who) handle/i,
   /\bresidential proxies\b/i,
   /partnership slots?/i,
   /\bi'?m (now )?freelancing\b/i,
-  /\bmy portfolio\b/i,
-  /\bagencies to partner with\b/i,
+  /\b(send|share)( over)? my portfolio\b/i,
+  /\b(a few|several|some) (local |new |more )?agencies to partner with\b/i,
   /i thought you'?d find this/i,
-  /\bour client,? (https?:\/\/|www\.)/i,
-  /verified (decision[- ]makers|contacts|leads|emails)/i,
+  /similar project example/i,
+  /verified decision[- ]makers/i,
 ];
+
+/** A SaaS sales pitch: a price and a free trial in the same message. */
+const SAAS_PITCH = { price: /plans start at/i, trial: /try it free|free trial for \d+ days/i };
 
 /** Pitch phrases a real client also writes. 1 point each, 2 at most. */
 const PITCH_SOFT_PATTERNS: RegExp[] = [
   /\bwe (offer|provide) [^.]{0,40}\b(agencies|your team|you)\b/i,
+  /white[- ]label/i,
+  /plans start at/i,
+  /\bwho would i send it to\b/i,
+  /\bmy portfolio\b/i,
+  /\bagencies to partner with\b/i,
+  /verified (contacts|leads|emails)/i,
   /\bvirtual assistants?\b/i,
   /\bVAs\b/,
   /\b(for|with) agencies like yours\b/i,
@@ -122,8 +131,17 @@ const PITCH_SOFT_PATTERNS: RegExp[] = [
   /you might be looking for/i,
 ];
 
-/** Merchant cash advance brokers. Banks and credit unions say "line of credit" too, so only these. */
-const FINANCING_PATTERN = /\b(MCA|merchant cash( advance)?)\b/i;
+/**
+ * Merchant cash advance brokers. Banks say "line of credit" and "merchant cash
+ * management", and a museum can be "MCA", so: the full phrase in the message,
+ * or "MCA" as the company with an empty or funding-only message.
+ */
+const FINANCING_MESSAGE = /\bmerchant cash advances?\b/i;
+const FINANCING_COMPANY = /\bMCA\b/;
+const FUNDING_WORDS = /\b(funding|fund|capital|advance|approval)\b/i;
+
+/** Link hosts too short or generic to compare with an email domain. */
+const SHORT_LINK_HOSTS = /^(g\.page|goo\.gl|maps\.app\.goo\.gl|wa\.me|bit\.ly|t\.co|linktr\.ee|lnkd\.in|ow\.ly|tinyurl\.com)$/;
 
 function domainOf(email: string): string {
   return (email.split('@')[1] || '').trim().toLowerCase();
@@ -203,9 +221,13 @@ const quoteList = (xs: string[]) => xs.map((x) => `"${x}"`).join(', ');
 export function screenLead(input: ScreenInput): ScreenResult {
   const reasons: string[] = [];
   let score = 0;
-  const add = (points: number, reason: string) => {
+  // Soft signals add up, but only a hard tell can flag a lead. Without one,
+  // a pile of ordinary phrases is just a client who writes like a marketer.
+  let hardTell = false;
+  const add = (points: number, reason: string, hard = false) => {
     score += points;
     reasons.push(reason);
+    if (hard) hardTell = true;
   };
 
   const message = (input.message || '').slice(0, MAX_SCAN);
@@ -215,7 +237,7 @@ export function screenLead(input: ScreenInput): ScreenResult {
 
   const adAsk = matchedPhrases(AD_ACCESS_ASK_PATTERNS, message);
   if (adAsk.length > 0) {
-    add(3, `Asks for the email on our ad accounts (the account takeover play): ${quoteList(adAsk)}`);
+    add(3, `Asks for the email on our ad accounts (the account takeover play): ${quoteList(adAsk)}`, true);
   } else {
     const adSoft = matchedPhrases(AD_ACCESS_SOFT_PATTERNS, message);
     if (adSoft.length > 0) add(1, `Mentions ad account access: ${quoteList(adSoft)}`);
@@ -223,24 +245,36 @@ export function screenLead(input: ScreenInput): ScreenResult {
 
   const template = matchedPhrases(FAKE_BRAND_TEMPLATE_PATTERNS, message);
   if (template.length > 0) {
-    add(Math.min(template.length * 2, 4), `Uses lines from known fake brand templates: ${quoteList(template)}`);
+    // One template line can be a coincidence ("a performance bonus"); two is the template.
+    add(
+      Math.min(template.length * 2, 4),
+      `Uses lines from known fake brand templates: ${quoteList(template)}`,
+      template.length >= 2,
+    );
   }
 
   const hard = matchedPhrases(PITCH_HARD_PATTERNS, message);
-  if (hard.length > 0) add(3 * hard.length, `Reads like a pitch to us: ${quoteList(hard)}`);
+  if (SAAS_PITCH.price.test(message) && SAAS_PITCH.trial.test(message)) hard.push('plans start at … free trial');
+  if (hard.length > 0) add(3 * hard.length, `Reads like a pitch to us: ${quoteList(hard)}`, true);
 
   const soft = matchedPhrases(PITCH_SOFT_PATTERNS, message);
   if (soft.length > 0) add(Math.min(soft.length, 2), `Pitch-like wording: ${quoteList(soft)}`);
 
-  if (FINANCING_PATTERN.test(`${company} ${message}`)) {
-    add(3, 'Looks like a merchant cash advance pitch');
+  if (
+    FINANCING_MESSAGE.test(message) ||
+    (FINANCING_COMPANY.test(company) && (!message.trim() || FUNDING_WORDS.test(message)))
+  ) {
+    add(3, 'Looks like a merchant cash advance pitch', true);
   }
 
   if (!isFreeMail && domain) {
     const emailBase = baseLabel(domain);
     const mismatched = linkedHosts(message).find((h) => {
       const b = baseLabel(h);
-      return b && b !== emailBase && !h.includes('linkedin.') && (b.includes(emailBase) || emailBase.includes(b));
+      if (!b || b === emailBase || h.includes('linkedin.') || SHORT_LINK_HOSTS.test(h)) return false;
+      if (b.length < 5 || emailBase.length < 5) return false;
+      // A near miss (examplebike vs examplebikes), not a second brand domain (samplebean vs samplebeancoffee).
+      return (b.includes(emailBase) || emailBase.includes(b)) && Math.abs(b.length - emailBase.length) <= 3;
     });
     if (mismatched) {
       add(2, `Email domain ${domain} is close to, but not the same as, the site it links (${mismatched})`);
@@ -263,7 +297,7 @@ export function screenLead(input: ScreenInput): ScreenResult {
     add(1, 'Free email address with a long number in it');
   }
 
-  return { score, flagged: score >= SCREEN_THRESHOLD, reasons };
+  return { score, flagged: hardTell && score >= SCREEN_THRESHOLD, reasons };
 }
 
 export function isFreeMailDomain(email: string): boolean {
