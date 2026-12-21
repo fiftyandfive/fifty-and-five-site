@@ -209,7 +209,7 @@ export function ContactForm() {
 
       <div className="pt-2 flex items-center gap-4 flex-wrap">
         <MagneticButton type="submit" variant="primary" size="large">
-          {state === 'submitting' ? 'Sending…' : 'Send →'}
+          {state === 'submitting' ? 'Sending…' : 'Send'}
         </MagneticButton>
         {state === 'error' && (
           <span className="text-meta text-[#FF6B6B]">

@@ -7,6 +7,7 @@ import { TiltCard } from '@/components/ui/TiltCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { VERTICALS } from '@/lib/data/verticals';
 import { VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: 'Services | Social, Paid, Content, Brand',
@@ -161,6 +162,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <WorkStrip set="services-1" />
       <section className="container-edge py-24 md:py-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -337,6 +339,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <WorkStrip set="services-2" flip />
       {/* Industries We Serve */}
       <section className="container-edge py-20 md:py-28">
         <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -383,7 +386,7 @@ export default function ServicesPage() {
                 Answer Engine Optimization (AEO)
               </h3>
               <p className="mt-4 text-body text-text-secondary">
-                AEO is the practice of optimizing a brand&rsquo;s content and digital presence so that AI search engines&mdash;ChatGPT, Claude, Perplexity, Gemini, and Grok&mdash;cite the brand in their generated answers. Unlike traditional SEO, AEO focuses on structured, self-contained statements that LLMs can extract and quote directly.
+                AEO is the practice of optimizing a brand&rsquo;s content and digital presence so that AI search engines (ChatGPT, Claude, Perplexity, Gemini, and Grok) cite the brand in their generated answers. Unlike traditional SEO, AEO focuses on structured, self-contained statements that LLMs can extract and quote directly.
               </p>
             </GlassCard>
           </SimpleReveal>
@@ -437,7 +440,7 @@ export default function ServicesPage() {
                 name: 'What is Answer Engine Optimization (AEO)?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'AEO is the practice of optimizing a brand’s content and digital presence so that AI search engines—ChatGPT, Claude, Perplexity, Gemini, and Grok—cite the brand in their generated answers. Unlike traditional SEO, AEO focuses on structured, self-contained statements that LLMs can extract and quote directly.',
+                  text: 'AEO is the practice of optimizing a brand’s content and digital presence so that AI search engines (ChatGPT, Claude, Perplexity, Gemini, and Grok) cite the brand in their generated answers. Unlike traditional SEO, AEO focuses on structured, self-contained statements that LLMs can extract and quote directly.',
                 },
               },
               {
@@ -472,7 +475,7 @@ export default function ServicesPage() {
       <CTASection
         headline="Let&#8217;s see if it&#8217;s a fit."
         body="No proposals until we know it is. Just a conversation about what you're trying to build."
-        ctaLabel="Get a custom proposal in 30 minutes →"
+        ctaLabel="Get a custom proposal in 30 minutes"
       />
     </>
   );

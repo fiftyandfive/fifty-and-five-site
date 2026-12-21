@@ -9,6 +9,7 @@ import { VerticalPill } from '@/components/ui/DurationBadge';
 import { getCaseStudy, VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
 import { FACTS } from '@/lib/site-facts';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 // Role of this page: the local service page for businesses in Orlando and
 // Central Florida hiring for social media. The Florida page covers statewide
@@ -291,10 +292,11 @@ export default function OrlandoLandingPage() {
           Full scope, tiers, and the operating model are on the{' '}
           <Link href="/services" className={link}>services page</Link>. If the gap is marketing
           leadership rather than execution, see the{' '}
-          <Link href="/fractional-cmo-orlando" className={link}>fractional CMO seat in Orlando</Link>.
+          <Link href="/fractional-cmo-orlando" className={link}>fractional CMO engagement in Orlando</Link>.
         </p>
       </section>
 
+      <WorkStrip set="orlando-1" />
       {/* SENIOR LEADERSHIP */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -345,7 +347,7 @@ export default function OrlandoLandingPage() {
             The two local engagements with documented outcomes were website and search work, not
             social retainers. Landmark Contracting, a Central Florida general contractor, had a
             site that produced one request for quote in ten years; after we took the fractional CMO
-            seat and rebuilt it, four arrived in the first two weeks. For{' '}
+            engagement and rebuilt it, four arrived in the first two weeks. For{' '}
             <Link href="/work/central-florida-talent" className={link}>Central Florida Talent</Link>,
             we built a site designed to be found and cited by search engines and AI assistants.
           </p>
@@ -385,6 +387,7 @@ export default function OrlandoLandingPage() {
         </p>
       </section>
 
+      <WorkStrip set="orlando-2" flip />
       {/* PROCESS + REPORTING */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -510,7 +513,7 @@ export default function OrlandoLandingPage() {
       <CTASection
         headline="Talk to the team that would run it."
         body="A 30 minute working session about your business. No deck, and no proposal until we know it is a fit."
-        ctaLabel="Book a working session →"
+        ctaLabel="Book a working session"
       />
     </>
   );

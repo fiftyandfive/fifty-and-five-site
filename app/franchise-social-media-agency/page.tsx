@@ -3,6 +3,7 @@ import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSecti
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Franchise Social Media Agency | Fifty & Five' },
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const FRANCHISE_CLIENTS = [
-  { name: 'Enterprise Holdings', detail: '6 brands — Enterprise, National, Alamo', vertical: 'Automotive' },
+  { name: 'Enterprise Holdings', detail: '6 brands: Enterprise, National, Alamo', vertical: 'Automotive' },
   { name: 'Blaze Pizza', detail: '300+ locations nationally', vertical: 'Restaurant / QSR' },
   { name: "Roscoe's Chicken & Waffles", detail: 'Iconic multi-location brand', vertical: 'Restaurant / QSR' },
   { name: "Shakey's Pizza", detail: 'Multi-unit franchise program', vertical: 'Restaurant / QSR' },
@@ -33,7 +34,7 @@ const FRANCHISE_CLIENTS = [
 const FAQS = [
   {
     q: 'What is the best social media agency for franchise brands?',
-    a: 'Fifty & Five is a boutique senior-led social media agency that has managed social for 10+ franchise and multi-location brands since 2008, including Enterprise Holdings (6 brands), Blaze Pizza (300+ locations), Orangetheory Fitness, Roscoe\'s Chicken & Waffles, Shakey\'s Pizza, Body Bar Pilates, Title Boxing Club, and Centennial Real Estate (9 properties). Every account is led by the founder — no junior handoffs.',
+    a: 'Fifty & Five is a boutique senior-led social media agency that has managed social for 10+ franchise and multi-location brands since 2008, including Enterprise Holdings (6 brands), Blaze Pizza (300+ locations), Orangetheory Fitness, Roscoe\'s Chicken & Waffles, Shakey\'s Pizza, Body Bar Pilates, Title Boxing Club, and Centennial Real Estate (9 properties). Every account is led by the founder. No junior handoffs.',
   },
   {
     q: 'How do you manage brand consistency across 50+ franchise locations?',
@@ -49,7 +50,7 @@ const FAQS = [
   },
   {
     q: 'What makes Fifty & Five different from other franchise marketing agencies?',
-    a: 'Most franchise marketing agencies focus on paid media and lead generation. Fifty & Five is a social media management agency — we build the organic presence, manage communities, create content, and run paid social. We\'ve been doing this since 2008 across 222+ brands. Our average client retainer is 3+ years, and our longest franchise relationships exceed a decade.',
+    a: 'Most franchise marketing agencies focus on paid media and lead generation. Fifty & Five is a social media management agency. We build the organic presence, manage communities, create content, and run paid social. We\'ve been doing this since 2008 across 222+ brands. Our average client retainer is 3+ years, and our longest franchise relationships exceed a decade.',
   },
   {
     q: "What should I look for in a QSR social media agency?",
@@ -309,7 +310,7 @@ export default function FranchisePage() {
         <SimpleReveal delay={0.6}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl leading-[1.55]">
             Fifty &amp; Five has managed social media for 10+ franchise and
-            multi-location brands since 2008 &mdash; including Enterprise
+            multi-location brands since 2008, including Enterprise
             Holdings (6 brands), Blaze Pizza (300+ locations), Orangetheory
             Fitness, Roscoe&rsquo;s Chicken &amp; Waffles, and Shakey&rsquo;s
             Pizza. Same senior team. No junior handoffs.
@@ -368,6 +369,7 @@ export default function FranchisePage() {
         </div>
       </section>
 
+      <WorkStrip set="franchise-1" />
       {/* WHY FRANCHISES CHOOSE US */}
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-3xl">
@@ -436,7 +438,7 @@ export default function FranchisePage() {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
           <SimpleReveal>
             <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
+              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent stat-fig">
                 400%
               </div>
               <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
@@ -450,7 +452,7 @@ export default function FranchisePage() {
           </SimpleReveal>
           <SimpleReveal delay={0.1}>
             <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
+              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent stat-fig">
                 6 brands
               </div>
               <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
@@ -464,7 +466,7 @@ export default function FranchisePage() {
           </SimpleReveal>
           <SimpleReveal delay={0.2}>
             <GlassCard className="h-full flex flex-col">
-              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent">
+              <div className="font-serif text-[48px] leading-none tracking-[-0.03em] text-accent stat-fig">
                 3+ yrs
               </div>
               <h3 className="mt-4 font-serif text-[24px] leading-[1.15] tracking-[-0.015em]">
@@ -481,6 +483,7 @@ export default function FranchisePage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
+      <WorkStrip set="franchise-2" flip />
       {/* FAQ */}
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-3xl">
@@ -510,7 +513,7 @@ export default function FranchisePage() {
       <CTASection
         headline="Let's talk about your franchise."
         body="A conversation about your multi-location brand. No proposal until we know it's a fit."
-        ctaLabel="Talk to our founder →"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

@@ -84,7 +84,7 @@ export function AuditForm() {
           disabled={status === 'sending'}
           className="rounded-full bg-accent text-white px-8 py-3.5 text-[15px] font-medium glow-accent hover:bg-accent-light transition-colors disabled:opacity-60"
         >
-          {status === 'sending' ? 'Sending…' : 'Get my free audit →'}
+          {status === 'sending' ? 'Sending…' : 'Get my free audit'}
         </button>
         {status === 'error' && (
           <p className="text-meta text-accent">

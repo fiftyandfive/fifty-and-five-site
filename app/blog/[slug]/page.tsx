@@ -116,7 +116,7 @@ function formatDate(dateStr: string) {
   });
 }
 
-// Category → accent color map (matches site verticals)
+// Category accent color map (matches site verticals)
 const CATEGORY_COLORS: Record<string, string> = {
   'AI & Automation': '#C41E3A',
   'Wine & Beverage': '#9B2335',
@@ -415,10 +415,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               <div className="mt-8 flex flex-col items-center gap-3">
                 <div className="flex flex-wrap items-center justify-center gap-3.5">
                   <MagneticButton href="/contact" variant="primary" size="large">
-                    Get a senior strategist on your brand →
+                    Get a senior strategist on your brand
                   </MagneticButton>
                   <MagneticButton href={SITE.calendly} variant="secondary" size="large">
-                    Run the numbers →
+                    Run the numbers
                   </MagneticButton>
                 </div>
                 <p

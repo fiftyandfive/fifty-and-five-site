@@ -6,6 +6,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
 import { CTASection } from '@/components/layout/CTASection';
 import { FACTS } from '@/lib/site-facts';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 const ABOUT_TITLE = `About | ${FACTS.yearsOperating} Years, ${FACTS.brandsManaged} Brands`;
 const ABOUT_DESCRIPTION = `${FACTS.brandsManaged}+ brands across five continents since ${FACTS.founded}. Senior-led practices, an AI-leveraged operating model, and the decade-long retainers that prove it works.`;
@@ -100,7 +101,7 @@ export default function AboutPage() {
         <SimpleReveal delay={0.5}>
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
             <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary">
+              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
                 {`${FACTS.brandsManaged}+`}
               </div>
               <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
@@ -108,7 +109,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary">
+              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
                 {FACTS.yearsOperating}
               </div>
               <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
@@ -116,7 +117,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary">
+              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
                 {`${FACTS.avgRetainerYears}+`}
               </div>
               <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
@@ -146,55 +147,56 @@ export default function AboutPage() {
           <div className="md:col-span-7 text-body-lg text-text-secondary leading-[1.75] space-y-6">
             <p>
               Lucas Vandenberg has always been the person who digs deeper than the
-              brief&nbsp;&mdash; not because anyone asked, but because that&rsquo;s how he&rsquo;s
+              brief, not because anyone asked, but because that&rsquo;s how he&rsquo;s
               wired.
             </p>
             <p>
               Before Fifty &amp; Five existed, he spent a decade building an instinct for finding
               value where others saw routine. At 23, as a procurement analyst at Northrop Grumman,
               he was processing a Boeing rebuy for B-2 Stealth Bomber parts. Instead of moving it
-              along, he got curious&nbsp;&mdash; read the blueprints, spotted a cross-program
+              along, he got curious: read the blueprints, spotted a cross-program
               overlap from the F-35, and ran a competitive bid on his own initiative. It saved the
               government $6.28 million per purchase.
             </p>
             <p>
-              That curiosity&nbsp;&mdash; the pull toward &ldquo;what if I look one
-              layer deeper?&rdquo;&nbsp;&mdash; became the foundation of everything
+              That curiosity, the pull toward &ldquo;what if I look one
+              layer deeper?&rdquo;, became the foundation of everything
               Fifty &amp; Five does.
             </p>
             <p>
               In 2007, he joined Southern Wine &amp; Spirits and helped build their first
               marketing department from the ground up. Zero wine industry experience on day one.
               Within two years he was running trade marketing across Walgreens, Kroger, CVS, and
-              Target&nbsp;&mdash; 15% average lift in case sales across 200+ new account
+              Target: 15% average lift in case sales across 200+ new account
               distributions. New industry, same operating system: learn fast, earn trust, deliver
               results.
             </p>
             <p>
               Lucas founded Fifty &amp; Five in 2008, formalizing the LLC in July 2009. The wine &amp; spirits vertical came
-              first&nbsp;&mdash; 34 brands, anchored by a 10-year run with Gruppo Mezzacorona
+              first: 34 brands, anchored by a 10-year run with Gruppo Mezzacorona
               across 5+ brands in their portfolio, adding roughly one million followers. Then hospitality, fitness, tech,
               food &amp; beverage, tourism. Kendall-Jackson. Blaze Pizza across 300+
               locations. Enterprise Holdings. Resorts World. Hong Kong Tourism Board.
             </p>
             <p>
-              222 clients across 18 years isn&rsquo;t a number we chase. It&rsquo;s what happens
-              when you build an operating system that transfers across industries&nbsp;&mdash; and
+              222 brands across {FACTS.yearsOperating} years isn&rsquo;t a number we chase. It&rsquo;s what happens
+              when you build an operating system that transfers across industries, and
               pair senior judgment with the leverage of AI.
             </p>
 
             <blockquote className="border-l-2 border-accent/50 pl-6 italic text-text-primary">
-              &ldquo;I built this agency because I wanted to do the work myself&nbsp;&mdash; not
-              manage people doing it. That&rsquo;s still true 18 years later. AI made it possible
+              &ldquo;I built this agency because I wanted to do the work myself, not
+              manage people doing it. That&rsquo;s still true {FACTS.yearsOperating} years later. AI made it possible
               to scale that model without adding layers between me and the client.&rdquo;
               <footer className="mt-3 not-italic font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-                &mdash; Lucas Vandenberg, Founding Principal
+                Lucas Vandenberg, Founding Principal
               </footer>
             </blockquote>
           </div>
         </div>
       </section>
 
+      <WorkStrip set="about-1" />
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-4xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -208,7 +210,7 @@ export default function AboutPage() {
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75] max-w-3xl">
             In 2008, social media management wasn&rsquo;t a category yet. There were no playbooks,
             no established agency models, no &ldquo;social media manager&rdquo; job title. Lucas
-            built Fifty &amp; Five from scratch for exactly this&nbsp;&mdash; platform-native
+            built Fifty &amp; Five from scratch for exactly this: platform-native
             content strategy, community building, and social media management. One year later,
             Gary Vaynerchuk would launch VaynerMedia with the same social-first DNA.
           </p>
@@ -225,7 +227,7 @@ export default function AboutPage() {
               </h3>
               <p className="mt-3 text-body text-text-secondary">
                 Built from a blank slate. Lucas created 150+ Twitter and Facebook accounts
-                in the first year to stress-test what the platforms could do&nbsp;&mdash;
+                in the first year to stress-test what the platforms could do,
                 before ever pitching a client. Pre-Instagram, pre-&ldquo;social media
                 manager&rdquo; as a job title. 222+ brands since.
               </p>
@@ -249,10 +251,10 @@ export default function AboutPage() {
         </div>
 
         <p className="mt-8 max-w-3xl text-body text-text-tertiary leading-[1.7]">
-          A handful of agencies were early to social&nbsp;&mdash; Ignite Social Media (2007),
+          A handful of agencies were early to social: Ignite Social Media (2007),
           Likeable Media (2008), Attention (2007). What makes Fifty &amp; Five distinct is that
           social was the entire blueprint from day one. No pivot, no rebrand, no second act.
-          Just 18 years of compounding in a single discipline.
+          Just {FACTS.yearsOperating} years of compounding in a single discipline.
         </p>
       </section>
 
@@ -269,7 +271,7 @@ export default function AboutPage() {
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.6] max-w-2xl">
             Every engagement is run by senior strategists who&rsquo;ve done this hundreds of times.
             When the work calls for depth beyond social strategy, the team expands with a vetted
-            network of specialists&mdash;each a principal in their own practice, each brought in
+            network of specialists, each a principal in their own practice, each brought in
             for the specific expertise the project demands.
           </p>
         </div>
@@ -326,11 +328,12 @@ export default function AboutPage() {
 
         <p className="mt-10 max-w-3xl text-body text-text-tertiary leading-[1.7]">
           These are working principals we trust with our own client
-          relationships&mdash;not subcontractors billing hourly, but senior operators
+          relationships, not subcontractors billing hourly, but senior operators
           brought in when the work genuinely calls for their depth.
         </p>
       </section>
 
+      <WorkStrip set="about-2" flip />
       <section className="container-edge py-24 md:py-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -338,7 +341,7 @@ export default function AboutPage() {
           </div>
           <AnimatedHeadline
             as="h2"
-            text="Eighteen years, compressed."
+            text={`${FACTS.yearsOperating} years, compressed.`}
             className="mt-4 font-serif text-h2 tracking-[-0.02em]"
           />
         </div>
@@ -396,7 +399,7 @@ export default function AboutPage() {
       <CTASection
         headline="Work with the team that built it."
         body="Senior-led practices, AI-leveraged. Just the senior team."
-        ctaLabel="Join 222 brands that chose us →"
+        ctaLabel="Join 222 brands that chose us"
       />
     </>
   );

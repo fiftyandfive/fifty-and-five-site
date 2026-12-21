@@ -17,8 +17,8 @@ type Tile = {
 
 const TILES: Tile[] = [
   {
-    headline: 'LA Times Top 101 — 2 years running',
-    subhead: 'Plus BuzzFeed, Thrillist, NBC LA — all organic.',
+    headline: 'LA Times Top 101: 2 years running',
+    subhead: 'Plus BuzzFeed, Thrillist, NBC LA, all organic.',
     client: 'Lenora Marouani',
     title: 'Co-Owner, Barsha',
     vertical: 'Hospitality / Wine',

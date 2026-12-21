@@ -5,7 +5,9 @@ import { FACTS } from '@/lib/site-facts';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { CASE_STUDIES, VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
+import Image from 'next/image';
 import { GlassCard } from '@/components/ui/GlassCard';
+import { CAPTURED, THUMBS } from '@/lib/data/workImages';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { DurationBadge, VerticalPill } from '@/components/ui/DurationBadge';
 import { FilterBar } from '@/components/ui/FilterBar';
@@ -64,16 +66,39 @@ export function WorkPageContent() {
             const hex = VERTICAL_COLOR_HEX[cs.verticalColor] ?? '#C41E3A';
             return (
               <SimpleReveal key={cs.slug} delay={Math.min(i * 0.05, 0.3)} className="h-full">
-                <Link href={`/work/${cs.slug}`} className="block h-full group">
-                  <TiltCard tiltStrength={4} className="h-full">
-                    <GlassCard padded={false} className="h-full flex overflow-hidden">
+                <Link href={`/work/${cs.slug}`} className="flex flex-col h-full group">
+                  {THUMBS[cs.slug] ? (
+                    <div className="work-thumb">
+                      {THUMBS[cs.slug].domain && (
+                        <div className="ev-site__bar">
+                          <span>{THUMBS[cs.slug].domain}</span>
+                          <span>{THUMBS[cs.slug].built ? 'Built by Fifty & Five' : 'Client site'}, captured {CAPTURED}</span>
+                        </div>
+                      )}
+                      <div className="work-thumb__img">
+                        <Image
+                          src={THUMBS[cs.slug].src}
+                          alt={THUMBS[cs.slug].alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 620px"
+                          style={{ objectFit: 'cover', objectPosition: THUMBS[cs.slug].pos ?? 'center' }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="work-thumb work-thumb--type" aria-hidden>
+                      {cs.durationBadge}
+                    </div>
+                  )}
+                  <TiltCard tiltStrength={4} className="flex-1 flex flex-col">
+                    <GlassCard padded={false} className="flex-1 flex overflow-hidden">
                       <div
                         className="w-1.5 shrink-0 self-stretch transition-all duration-300 group-hover:w-2"
                         style={{ background: hex }}
                         aria-hidden
                       />
-                      <div className="flex-1 flex flex-col p-6">
-                        <div className="flex items-start justify-between gap-4">
+                      <div className="flex-1 min-w-0 flex flex-col p-6">
+                        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                           <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
                           <DurationBadge>{cs.durationBadge}</DurationBadge>
                         </div>
@@ -87,7 +112,7 @@ export function WorkPageContent() {
                             aria-hidden
                             className="transition-transform duration-300 group-hover:translate-x-0.5"
                           >
-                            →
+                           
                           </span>
                         </div>
                       </div>
@@ -107,11 +132,11 @@ export function WorkPageContent() {
             Want results like these?
           </h2>
           <p className="mt-4 text-body-lg text-text-secondary">
-            Book a 30-min working session — no pitch deck, no proposal until we know it's a fit.
+            Book a 30-min working session. No pitch deck, no proposal until we know it's a fit.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3">
             <MagneticButton href="/contact" variant="primary" size="large">
-              Talk to our founder about your brand →
+              Talk to our founder about your brand
             </MagneticButton>
             <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">
               Typical response: same day

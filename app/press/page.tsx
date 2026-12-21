@@ -5,6 +5,7 @@ import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Fifty & Five in the Press | Media and Commentary' },
@@ -26,7 +27,7 @@ const PRESS_MENTIONS = [
     source: 'Moneywise',
     title: "Hollywood's $300K-to-$3K Problem Is Already Here for Branded Content",
     description:
-      'Expert analysis of the Moneywise investigation into AI production cost collapse — and what it means for every brand still budgeting for traditional content shoots.',
+      'Expert analysis of the Moneywise investigation into AI production cost collapse, and what it means for every brand still budgeting for traditional content shoots.',
     url: '/blog/hollywood-ai-production-costs-branded-content',
     type: 'Expert Commentary' as const,
     date: '2026',
@@ -53,7 +54,7 @@ const PRESS_MENTIONS = [
     source: 'Crunchbase',
     title: 'Fifty & Five Company Profile',
     description:
-      'Company profile tracking 18 years of operation, Orlando HQ, and social media management focus.',
+      `Company profile tracking ${FACTS.yearsOperating} years of operation, Orlando HQ, and social media management focus.`,
     url: 'https://www.crunchbase.com/organization/fifty-five-6144',
     type: 'Directory' as const,
     date: 'Ongoing',
@@ -84,7 +85,7 @@ const THOUGHT_LEADERSHIP = [
   },
   {
     title: 'Best Social Media Agency for Hospitality & Resorts',
-    description: 'What to look for in a hospitality social media partner — from an agency that has managed Resorts World, Polynesian Cultural Center, and 5 tourism boards.',
+    description: 'What to look for in a hospitality social media partner, from an agency that has managed Resorts World, Polynesian Cultural Center, and 5 tourism boards.',
     href: '/blog/best-social-media-agency-hospitality-resorts',
     source: 'Original Research',
   },
@@ -119,8 +120,8 @@ export default function PressPage() {
         />
         <SimpleReveal delay={0.2}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
-            Media mentions, verified reviews, and expert commentary from
-            18 years of managing social for 222+ brands.
+            Media mentions, verified reviews, and expert commentary from{' '}
+            {FACTS.yearsOperating} years of managing social for 222+ brands.
           </p>
         </SimpleReveal>
       </section>
@@ -171,6 +172,7 @@ export default function PressPage() {
         </div>
       </section>
 
+      <WorkStrip set="press" />
       {/* Thought Leadership */}
       <section className="container-edge pb-20 md:pb-28">
         <div className="max-w-3xl">
@@ -244,7 +246,7 @@ export default function PressPage() {
       <CTASection
         headline="Want to work with us?"
         body="Senior-led social media management for brands that take it seriously."
-        ctaLabel="Talk to our founder →"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

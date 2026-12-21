@@ -84,7 +84,7 @@ export function TypewriterHero() {
               size="large"
               trackName="Hero CTA — Run the numbers"
             >
-              Run the numbers →
+              Run the numbers
             </MagneticButton>
             <MagneticButton
               href="/work"
@@ -92,14 +92,14 @@ export function TypewriterHero() {
               size="large"
               trackName="Hero CTA — See the work"
             >
-              See the work →
+              See the work
             </MagneticButton>
           </div>
           <a
             href="/audit"
             className="mt-5 inline-block text-meta text-text-secondary underline underline-offset-4 decoration-ash hover:text-ink-black transition-colors"
           >
-            Get your free brand audit →
+            Get your free brand audit
           </a>
           <ClutchProof className="mt-4" />
         </SimpleReveal>

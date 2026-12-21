@@ -12,7 +12,7 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company, we have a real relationship, and we always have access to them.',
+      'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company. We have a real relationship, and we always have access to them.',
     author: 'Jerry Shen',
     title: 'Director of Digital Growth, Blaze Pizza',
     company: 'Blaze Pizza',
@@ -23,7 +23,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'They’ve grown our Instagram and Facebook presence — professional, creative, and a real pleasure to work with. The photos and videos they capture are beautiful and captivating.',
+      'They’ve grown our Instagram and Facebook presence. Professional, creative, and a real pleasure to work with. The photos and videos they capture are beautiful and captivating.',
     author: 'Lenora Marouani',
     title: 'Co-Owner, Barsha · LA Restaurant & Wine Bar',
     company: 'Barsha',

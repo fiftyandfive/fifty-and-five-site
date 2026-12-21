@@ -32,7 +32,7 @@ Microsoft, Kendall-Jackson, Enterprise Holdings (6 brands), Blaze Pizza, Tupperw
 - Content Strategy: Platform-specific content calendars, brand voice development, editorial planning.
 - Community Management: Engagement, reputation management, audience growth.
 - Paid Social: Facebook, Instagram, TikTok ad management and optimization.
-- [Fractional CMO](https://fiftyandfive.com/fractional-cmo): Senior marketing leadership for owner-operators doing $1M-20M. Advisory seat, from $4,000/mo scoped to the business, month to month.
+- [Fractional CMO](https://fiftyandfive.com/fractional-cmo): Senior marketing leadership for owner-operators doing $1M-20M. Advisory engagement, from $4,000/mo scoped to the business, month to month.
 - [Free Brand Audit](https://fiftyandfive.com/audit): A senior strategist reviews search, social, and AI visibility.
 - Verticals served: ${VERTICAL_NAMES}. Wine & spirits is the deepest, with ${FACTS.wineSpiritsBrands} brands.
 

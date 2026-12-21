@@ -14,28 +14,28 @@ export default function DemoPage() {
 
       <div className="space-y-12 flex flex-col items-center">
         <div className="space-y-3 text-center">
-          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary — Large</p>
+          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary: Large</p>
           <MagneticButton href="/contact" variant="primary" size="large">
             Book a Call
           </MagneticButton>
         </div>
 
         <div className="space-y-3 text-center">
-          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary — Default</p>
+          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary: Default</p>
           <MagneticButton href="/contact" variant="primary">
             Start a Conversation
           </MagneticButton>
         </div>
 
         <div className="space-y-3 text-center">
-          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary — Small</p>
+          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary: Small</p>
           <MagneticButton href="/contact" variant="primary" size="small">
             Let&rsquo;s Talk
           </MagneticButton>
         </div>
 
         <div className="space-y-3 text-center">
-          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary — Button (no link)</p>
+          <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">Primary: Button (no link)</p>
           <MagneticButton
             variant="primary"
             size="large"
@@ -61,7 +61,7 @@ export default function DemoPage() {
       </div>
 
       <div className="mt-8 max-w-md text-center space-y-4 text-meta text-text-tertiary">
-        <p><strong className="text-text-secondary">Magnetic hover:</strong> Move cursor near any button — it tracks within ~80px radius (pointer:fine only).</p>
+        <p><strong className="text-text-secondary">Magnetic hover:</strong> Move cursor near any button. It tracks within ~80px radius (pointer:fine only).</p>
         <p><strong className="text-text-secondary">Diamond rotation:</strong> Primary buttons have two crimson diamonds that rotate 45&deg; on hover.</p>
         <p><strong className="text-text-secondary">Press state:</strong> Mouse down scales to 0.96 + deepens to #A01830. Release overshoots to 1.02 then settles.</p>
         <p><strong className="text-text-secondary">Reduced motion:</strong> All motion disabled, only color state changes remain.</p>

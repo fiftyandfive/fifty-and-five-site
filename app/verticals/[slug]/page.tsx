@@ -9,6 +9,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { DurationBadge, VerticalPill } from '@/components/ui/DurationBadge';
 import { CTASection } from '@/components/layout/CTASection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export function generateStaticParams() {
   return VERTICALS.map((v) => ({ slug: v.slug }));
@@ -180,6 +181,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
+      <WorkStrip set={`v-${v.slug}`} />
       {/* Expertise / Value Props */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -239,7 +241,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
                           aria-hidden
                           className="transition-transform duration-300 group-hover:translate-x-0.5"
                         >
-                          →
+                         
                         </span>
                       </div>
                     </div>
@@ -322,7 +324,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
                       aria-hidden
                       className="transition-transform duration-300 group-hover:translate-x-0.5"
                     >
-                      →
+                     
                     </span>
                   </div>
                 </GlassCard>
@@ -378,8 +380,8 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
 
       <CTASection
         headline={`Run social for ${v.shortLabel.toLowerCase()}?`}
-        body="Book a 30-min working session — no pitch deck, no proposal until we know it's a fit."
-        ctaLabel={`Get a ${v.shortLabel.toLowerCase()} social strategy →`}
+        body="Book a 30-min working session. No pitch deck, no proposal until we know it's a fit."
+        ctaLabel={`Get a ${v.shortLabel.toLowerCase()} social strategy`}
       />
     </>
   );

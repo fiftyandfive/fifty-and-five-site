@@ -39,6 +39,8 @@ public/logos/*.png
 
 # Dependencies
 node_modules/
+# a symlink in the working copies, which the pattern above does not cover
+/node_modules
 
 # Next.js build output
 .next/

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FACTS } from '@/lib/site-facts';
 import Link from 'next/link';
 import { SITE } from '@/lib/constants';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: 'Autopilot Social | 20 Posts/Mo from $500',
@@ -76,7 +77,7 @@ const TIERS = [
 
 const QUOTES = [
   {
-    text: 'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company — we have a real relationship.',
+    text: 'They grew our engagement 400%. It doesn’t feel like I’m partnered with a large company. We have a real relationship.',
     role: 'Director of Digital Growth',
     company: 'Blaze Pizza',
   },
@@ -229,7 +230,7 @@ export default function AutopilotPage() {
                     : 'border-[#C41E3A] text-[#C41E3A] bg-transparent hover:bg-[#C41E3A] hover:text-[#fffef7]'
                 }`}
               >
-                Subscribe →
+                Subscribe
               </a>
             </div>
           ))}
@@ -273,22 +274,22 @@ export default function AutopilotPage() {
             <li className="flex gap-2.5 items-start">
               <span className="text-[#C41E3A] font-semibold shrink-0 mt-px">✓</span>
               <span>
-                <strong className="font-semibold">Blue-ocean niche analysis</strong>{' '}
-                <span className="text-graphite">— the angle your category isn't claiming yet</span>
+                <strong className="font-semibold">Blue-ocean niche analysis:</strong>{' '}
+                <span className="text-graphite">the angle your category isn't claiming yet</span>
               </span>
             </li>
             <li className="flex gap-2.5 items-start">
               <span className="text-[#C41E3A] font-semibold shrink-0 mt-px">✓</span>
               <span>
-                <strong className="font-semibold">Competitor gap report</strong>{' '}
-                <span className="text-graphite">— three rivals dissected, openings flagged</span>
+                <strong className="font-semibold">Competitor gap report:</strong>{' '}
+                <span className="text-graphite">three rivals dissected, openings flagged</span>
               </span>
             </li>
             <li className="flex gap-2.5 items-start">
               <span className="text-[#C41E3A] font-semibold shrink-0 mt-px">✓</span>
               <span>
-                <strong className="font-semibold">90-day posting roadmap</strong>{' '}
-                <span className="text-graphite">— week-by-week cadence, pillars, and KPIs</span>
+                <strong className="font-semibold">90-day posting roadmap:</strong>{' '}
+                <span className="text-graphite">week-by-week cadence, pillars, and KPIs</span>
               </span>
             </li>
           </ul>
@@ -311,7 +312,7 @@ export default function AutopilotPage() {
             rel="noopener noreferrer"
             className="mt-5 block text-center ap-mono text-[10px] tracking-[0.14em] uppercase font-semibold py-2.5 rounded border border-[#C41E3A] text-[#C41E3A] bg-transparent hover:bg-[#C41E3A] hover:text-[#fffef7] transition-colors"
           >
-            Buy the Audit →
+            Buy the Audit
           </a>
         </div>
 
@@ -323,6 +324,7 @@ export default function AutopilotPage() {
         </p>
       </section>
 
+      <WorkStrip set="autopilot" />
       {/* Social Proof */}
       <section className="container-edge py-10 md:py-14">
         <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-5">
@@ -420,7 +422,7 @@ export default function AutopilotPage() {
             Senior-led since 2008 · Orlando, FL
           </div>
           <div className="ap-serif-italic text-[12px] text-text-tertiary max-w-[280px] md:text-right leading-[1.35]">
-            &ldquo;Built on too many glasses of wine and 18 years of strong
+            &ldquo;Built on too many glasses of wine and {FACTS.yearsOperating} years of strong
             opinions.&rdquo;
           </div>
         </div>

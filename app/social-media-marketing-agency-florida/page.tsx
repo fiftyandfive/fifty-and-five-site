@@ -4,6 +4,7 @@ import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
+import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
   title: { absolute: 'Florida Social Media Marketing Agency | Fifty & Five' },
@@ -47,7 +48,7 @@ const FAQS = [
   },
   {
     q: 'Does Fifty & Five offer fractional CMO services in Florida?',
-    a: 'Yes. Alongside social media retainers, Fifty & Five offers a founder-led fractional CMO seat for Florida owner-operators doing $1M-20M in revenue, priced from $4,000 per month.',
+    a: 'Yes. Alongside social media retainers, Fifty & Five offers a founder-led fractional CMO engagement for Florida owner-operators doing $1M-20M in revenue, priced from $4,000 per month.',
   },
 ];
 
@@ -212,6 +213,7 @@ export default function FloridaLandingPage() {
         </div>
       </section>
 
+      <WorkStrip set="florida" />
       {/* Local roots, global roster */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">

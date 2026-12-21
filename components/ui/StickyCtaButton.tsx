@@ -43,7 +43,7 @@ export function StickyCtaButton() {
               className="transition-transform duration-300 group-hover:translate-x-0.5 text-accent-light"
               aria-hidden
             >
-              →
+             
             </span>
           </Link>
         </motion.div>
