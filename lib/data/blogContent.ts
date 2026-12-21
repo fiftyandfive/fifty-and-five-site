@@ -4,6 +4,99 @@
 import { FACTS } from '@/lib/site-facts';
 
 export const BLOG_CONTENT: Record<string, string> = {
+  'wine-trade-association-dtc-social-workshop': `<p>A DTC and social workshop for a wine trade association should leave every member winery with a working plan it can run the following Monday: the rules it has to post inside, a regional story told in a buyer's language, a weekly content rhythm a small team can keep, a path from a follower to a direct sale, and three or four numbers to track. If members walk out with inspiration and a slide deck but no plan, the session did not work.</p>
+
+<p>We run these sessions for associations, regional alliances and importer groups because their members share a problem no single winery can afford to solve alone. Fifty &amp; Five has worked with ${FACTS.wineSpiritsBrands}+ wine and spirits brands since ${FACTS.founded}, including ten years building the US social presence for the Gruppo Mezzacorona portfolio from nothing. Here is what a good session should cover.</p>
+
+<h2>Why a workshop, and not a retainer for every member</h2>
+
+<p>Most member wineries are small. Many run social with one person who also pours in the tasting room, answers the phones and packs club shipments. They do not need an agency. They need a clear system they can run themselves, built by someone who has seen what works across a lot of wine accounts.</p>
+
+<p>An association is the right buyer for that. Members share a region, a set of rules and often the same US distribution questions, so one session can carry a lot of collective value. The goal is not to make every winery sound the same. It is to give each one the same foundations, then let the differences between them carry the content.</p>
+
+<h2>1. Start with the rules, because they shape everything else</h2>
+
+<p>Every wine marketing plan in the US sits inside the three-tier system, and most first-year problems come from ignoring it. A session that skips the rules hands members a plan they cannot legally run. It should cover, plainly:</p>
+
+<ul>
+<li>What a winery account can say: the wine, the vineyard, the winemaker, pairings and occasions.</li>
+<li>What it cannot say: prices on behalf of a retailer, a retailer's promotion, or a call to action for inventory the winery does not legally control.</li>
+<li>Why DTC is different. What is legal for direct shipping in one state is not legal next door, so paid media and shipping offers get split by state.</li>
+<li>Age-gating on every account, every paid audience and every creator post, including pages the winery does not own.</li>
+<li>Claims. A caption calling a wine light, clean or good for you can create a problem the person posting never saw coming.</li>
+</ul>
+
+<p>Our founder learned these rules from inside the distributor tier. He helped build the first marketing department at Southern Wine &amp; Spirits in 2007, where trade marketing ran at a 15% average lift in case sales, before founding the agency in ${FACTS.founded}. Starting with the rules is not caution for its own sake. It is what makes the rest of the plan usable.</p>
+
+<h2>2. Tell the regional story in a buyer's language</h2>
+
+<p>Region is usually why an association exists, and it is the strongest asset its members share. It is also the easiest one to waste. Leading with appellation rules, soil types and geography turns a winery feed into homework. A shopper standing in front of forty bottles does not need a wine school lesson. They need a reason to pick this one up.</p>
+
+<p>That was the brief on <a href="/work/mezzacorona">Mezzacorona</a>: a Trentino-Alto Adige story for people who buy Italian wine for a Tuesday dinner. The region stayed at the center, told through the growers, the place and the food the wine belongs next to. The workshop should give members that same move: one sentence on the region in plain English, then the specific detail only their winery can add. We wrote about why so many wineries end up sounding alike in <a href="/blog/wine-brand-social-media-wineries-sound-same-fix">why wineries sound the same on social</a>.</p>
+
+<h2>3. Build a weekly rhythm a small team can keep</h2>
+
+<p>The most common failure in small winery social is not bad content. It is no content for three weeks, then a burst around harvest. Wine buying happens every week, so the feed has to be useful in an ordinary week, not only during a launch or an event.</p>
+
+<p>On <a href="/work/kendall-jackson">Kendall-Jackson</a>, where we have run social since 2020, the account works on a weekly base of education, food pairing, vineyard storytelling and community replies, with the seasonal tentpoles layered on top rather than replacing it. A small winery can run a lighter version of the same shape. The session should leave each member with:</p>
+
+<ul>
+<li>A simple weekly mix they can fill without a production team.</li>
+<li>A seasonal calendar built around harvest, holiday and their own release dates, planned months ahead.</li>
+<li>A short list of shots to bank during harvest, when the best footage of the year happens and nobody has time to plan it.</li>
+<li>A rule for replies. A question about a varietal is usually a purchase question in disguise, so it gets answered the same day.</li>
+</ul>
+
+<h2>4. Connect social to the direct sale</h2>
+
+<p>For most member wineries, DTC is where the margin is, and social is one of the cheapest ways to feed it. A workshop should map the path from a follower to a sale the winery actually controls: a tasting room visit, a club signup, an email list, an order where direct shipping is legal. Each post does not need a hard sell. Each week should give an interested follower an obvious next step.</p>
+
+<p>This is also where the rules from section 1 come back. The DTC path has to stay inside state shipping rules and stay separate from anything that reads like a retailer promotion. Members who build that split in from the start do not have to rebuild their funnel after a compliance review.</p>
+
+<h2>5. Use the collective, not just the individual accounts</h2>
+
+<p>An association can do things a single small winery cannot. Members can share regional footage, cross-feature each other around events, and run a creator program at the regional level, where one creator visit can cover several wineries. The matching principle is the same one we use for individual brands: pick creators by the community they reach, not their follower count. We cover how to build that in <a href="/blog/wine-creator-programs-match-community-not-followers">creator programs for wine brands</a> and the compliance side in <a href="/blog/wine-spirits-influencer-marketing">alcohol influencer marketing</a>.</p>
+
+<p>Earned coverage works the same way. On <a href="/work/barsha">Barsha</a>, an LA restaurant and wine bar, the rule was to match each writer to the part of the wine list they actually cared about, with no pay for play. The restaurant made the LA Times Top 101 list two years running, all organic. A region can apply the same discipline to the writers and creators who already cover it.</p>
+
+<h2>6. Agree on what to measure</h2>
+
+<p>Follower counts are the wrong scoreboard for a small winery. The session should close with three or four numbers each member can track in a spreadsheet every month:</p>
+
+<ul>
+<li>Saves, shares and comment questions, which show intent rather than passing interest.</li>
+<li>Direct actions: tasting room bookings, club signups and email signups that came from social.</li>
+<li>Reply speed on questions and direct messages.</li>
+<li>How much of what they made this year can be reused next year.</li>
+</ul>
+
+<p>If the association wants to see progress across the group, it can collect the same few numbers from each member after a quarter. That turns a single session into something the board can point to.</p>
+
+<h2>What members should walk out with</h2>
+
+<p>A good test before booking any workshop, ours included: ask what each winery will have in hand at the end of the day. The answer should be concrete. A one-page summary of the rules that apply to them. A one-sentence regional story and their own detail on top of it. A weekly content mix and a seasonal calendar. A mapped DTC path. A short measurement sheet. If the answer is "a better understanding of social media," keep looking.</p>
+
+<p>It is also worth asking who runs the session. A workshop led by people who run wine accounts every week tends to be specific about what works now, because they are dealing with it on Monday.</p>
+
+<h2>Format and cost</h2>
+
+<p>We run these as working sessions for member wineries of associations, alliances and importer groups, in person or virtual. The fee is flat: $5,000 per session in person and $3,000 virtual, agreed before anything is booked. Details are on our <a href="/wine-us-market-entry">US market entry page</a>.</p>
+
+<p><em>Planning a session for your members? <a href="/wine-us-market-entry">See how we work with wine associations &rarr;</a></em></p>
+
+<p><em>Fifty &amp; Five is a <a href="/wine-social-media-marketing-agency">wine and spirits marketing agency</a>, senior-led since ${FACTS.founded} with three-tier compliance built in.</em></p>
+
+<h3>What should a DTC and social workshop for wine associations cover?</h3>
+<p>It should cover the three-tier and state shipping rules members have to post inside, a regional story told in a shopper's language, a weekly content rhythm a small team can keep, the path from a follower to a direct sale, and a short list of numbers to track. The aim is a plan each winery can run on its own.</p>
+
+<h3>How much does a wine association workshop cost?</h3>
+<p>Fifty &amp; Five runs DTC and social working sessions for member wineries at a flat $5,000 per session in person or $3,000 virtual. The fee is agreed before anything is booked.</p>
+
+<h3>Is a workshop enough, or do member wineries need an agency?</h3>
+<p>For many small wineries, a workshop is enough. They need a clear system they can run in house, not a retainer. Wineries with larger DTC programs, several brands or multi-state distribution may need ongoing support, and the workshop often makes that need obvious.</p>
+
+<h3>Has Fifty &amp; Five worked with imported and regional wine brands?</h3>
+<p>Yes. Fifty &amp; Five built the English-language US social presence for the Gruppo Mezzacorona portfolio from nothing and ran it for ten years across 5+ brands, and has run social for Kendall-Jackson since 2020. The agency has worked with ${FACTS.wineSpiritsBrands}+ wine and spirits brands since ${FACTS.founded}.</p>`,
   'fractional-cmo-for-b2b-and-tech-companies': `<p>A fractional CMO for a B2B or tech company owns the marketing number the way a full-time CMO would, but builds every decision around how your buyer actually decides: over weeks or months, with several people involved, and in a sales conversation rather than in a feed. In practice the seat defines the buyer, ties marketing to the pipeline, picks the few channels that feed it, and directs whoever does the execution.</p>
 
 <p>That is a different job from running marketing for a consumer brand, and it is the reason a lot of B2B companies get poor results from marketing leadership that was built for likes and reach. Fifty &amp; Five has led marketing for ${FACTS.brandsManaged}+ brands since ${FACTS.founded}, including tech work for Microsoft, SAP and NETGEAR. Here is what the <a href="/fractional-cmo">fractional CMO seat</a> does when the company sells to other businesses or sells technology.</p>

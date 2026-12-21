@@ -53,7 +53,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/audit': '2026-12-09',
   '/about': '2026-12-09',
   '/contact': '2026-12-09',
-  '/blog': '2026-12-09',
+  '/blog': '2026-12-14',
   '/orlando-social-media-agency': '2026-12-09',
   '/franchise-social-media-agency': '2026-12-09',
   '/fractional-cmo-orlando': '2026-12-09',
