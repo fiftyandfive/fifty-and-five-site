@@ -41,7 +41,7 @@ const CONTACT_FAQS = [
   },
   {
     q: 'What does working with Fifty & Five cost?',
-    a: 'Retainers start at $4,000 per month for ad management and scale to $50,000 or more per month for full-service, always-on programs with content production. A fractional CMO engagement starts at $4,000 per month, month to month with 30 days notice. Every engagement is senior-led with no junior account management and no holding-company markup.',
+    a: 'Retainers start at $4,000 per month for ad management and scale to $50,000 or more per month for full-service, always-on programs with content production. A fractional CMO engagement starts at $5,000 per month, month to month with 30 days notice. Every engagement is senior-led with no junior account management and no holding-company markup.',
   },
   {
     q: 'Do you work with clients outside Orlando?',

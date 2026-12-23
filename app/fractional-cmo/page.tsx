@@ -13,7 +13,7 @@ import { WorkStrip } from '@/components/ui/Evidence';
 export const metadata: Metadata = {
   title: { absolute: 'Fractional CMO for $1M to $20M Companies | Fifty & Five' },
   description:
-    'Senior marketing leadership for owner-operators doing $1M-20M. From $4,000/mo, month to month. We run the function and own the number, backed by 222+ brands.',
+    'Senior marketing leadership for owner-operators doing $1M-20M. From $5,000/mo, month to month. We run the function and own the number, backed by 222+ brands.',
   alternates: {
     canonical: 'https://fiftyandfive.com/fractional-cmo',
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     images: ['/opengraph-image'],
     title: 'Fractional CMO for $1M to $20M Companies | Fifty & Five',
     description:
-      'Senior marketing leadership for owner-operators doing $1M-20M. From $4,000/mo, month to month. We run the function and own the number, backed by 222+ brands.',
+      'Senior marketing leadership for owner-operators doing $1M-20M. From $5,000/mo, month to month. We run the function and own the number, backed by 222+ brands.',
     url: 'https://fiftyandfive.com/fractional-cmo',
     type: 'website',
   },
@@ -29,15 +29,36 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Fractional CMO for $1M to $20M Companies | Fifty & Five',
     description:
-      'Senior marketing leadership for owner-operators doing $1M-20M. From $4,000/mo, month to month. We run the function and own the number, backed by 222+ brands.',
+      'Senior marketing leadership for owner-operators doing $1M-20M. From $5,000/mo, month to month. We run the function and own the number, backed by 222+ brands.',
   },
 };
 
-const SEAT_MENU = [
-  { when: 'Every month', what: 'a 60-90 minute strategy session. Not a status meeting.' },
-  { when: 'Every month', what: "a written Marketing Command Brief: what moved, what I'm flagging, what's next." },
-  { when: 'Every month', what: 'one prioritized strategic recommendation, scoped and ready to execute.' },
-  { when: 'On call', what: 'direct text access to me. Not a support queue.' },
+const DEPTHS = [
+  {
+    name: 'Core',
+    price: PRICING.fractionalCmo.display,
+    fit: 'You have people who can execute. You need someone senior to set the direction and own the number.',
+    includes: [
+      'A monthly scorecard across search, social, ads, and AI visibility',
+      'A monthly strategy session on what to do next and what to stop',
+      'One strategic move a month, scoped and shipped through the people you already have',
+      "A written Marketing Command Brief: what moved, what I'm flagging, what's next",
+      'Direct text access to me between sessions',
+    ],
+    execution: 'Hands-on execution is scoped and priced separately.',
+  },
+  {
+    name: 'Embedded',
+    price: PRICING.fractionalCmo.embedded.display,
+    fit: 'Nobody is running marketing day to day. You need the leadership and the team that does the work.',
+    includes: [
+      'Everything in Core',
+      'A weekly seat at your leadership table',
+      'I run your marketing team and hold your vendors to the plan',
+      'Execution by the Fifty & Five team on the priorities we set, scoped in writing',
+    ],
+    execution: 'Site rebuilds and ad management at scale are still priced as projects.',
+  },
 ];
 
 const FAQS = [
@@ -59,11 +80,15 @@ const FAQS = [
   },
   {
     q: 'What does a fractional CMO actually do?',
-    a: 'A fractional CMO sets marketing strategy, budget, and channel priorities on a part-time basis and stays accountable for the result, without becoming a full-time hire. In practice that is a monthly strategy session, a written brief covering what moved and what is next, one prioritized recommendation scoped and ready to execute, and direct access in between. Hands-on execution is priced separately so the engagement stays strategic.',
+    a: 'A fractional CMO sets marketing strategy, budget, and channel priorities on a part-time basis and stays accountable for the result, without becoming a full-time hire. In practice that is a monthly strategy session, a written brief covering what moved and what is next, one strategic move scoped and shipped, and direct access in between. In our Embedded engagement it also means a weekly seat at the leadership table, running the marketing team, and execution by the Fifty & Five team.',
   },
   {
     q: 'How much does a fractional CMO cost compared to a full-time CMO?',
-    a: 'A full-time CMO runs $250,000 or more per year before benefits, bonus, and equity. A fractional CMO engagement starts at $4,000 per month on a month-to-month basis with 30 days notice. The engagement is not just cheaper, it is a different shape: you are buying senior judgment and accountability rather than headcount you have to manage, onboard, and eventually replace.',
+    a: 'A full-time CMO runs $250,000 or more per year before benefits, bonus, and equity. A Fifty & Five fractional CMO engagement starts at $5,000 per month for Core and $10,000 per month for Embedded, which adds team leadership and execution. Both run month to month with 30 days notice. The engagement is not just cheaper, it is a different shape: you are buying senior judgment and accountability rather than headcount you have to manage, onboard, and eventually replace.',
+  },
+  {
+    q: 'What is the difference between Core and Embedded?',
+    a: 'Core, from $5,000 per month, is senior direction: a scorecard, a strategy session, one strategic move, a written brief, and direct text access. Your people do the work. Embedded, from $10,000 per month, adds a weekly seat at your leadership table, day-to-day leadership of your marketing team, and execution by the Fifty & Five team. If you have capable people and no plan, start with Core. If you have neither, start with Embedded.',
   },
   {
     q: 'What size company needs a fractional CMO?',
@@ -71,7 +96,7 @@ const FAQS = [
   },
   {
     q: 'Is a fractional CMO better than an agency?',
-    a: 'They solve different problems. An agency gives you a team and production capacity: content, campaigns, paid media. A fractional CMO gives you senior strategy and ownership of the number, without embedded execution. Many companies use both, with the engagement setting strategy and an agency or in-house coordinator executing it. If you already have a plan and just need more of it shipped, you want the retainer, not the engagement.',
+    a: 'They solve different problems. An agency gives you a team and production capacity: content, campaigns, paid media. A fractional CMO gives you senior strategy and ownership of the number, usually without execution. Our Embedded engagement includes both. Many companies pair the two, with the engagement setting strategy and an agency or in-house coordinator executing it. If you already have a plan and just need more of it shipped, you want the retainer, not the engagement.',
   },
   {
     q: 'Why hire Fifty & Five instead of a fractional CMO?',
@@ -93,7 +118,8 @@ const COST_COMPARISON = [
   { option: 'Full-time CMO', cost: '$250,000+ per year', get: 'Full ownership and senior strategy, plus a fixed cost and a hire to manage', fits: 'Companies past roughly $20M' },
   { option: 'Marketing coordinator', cost: 'About $65,000 per year', get: 'Execution capacity. A coordinator runs a plan, they do not set one', fits: 'Any of the above, once someone senior sets direction' },
   { option: 'Agency retainer', cost: 'From $4,000 per month', get: 'A team and production capacity: content, campaigns, paid media', fits: 'When you need volume shipped' },
-  { option: 'Fractional CMO engagement', cost: 'From $4,000 per month', get: 'Senior strategy and accountability on call, with no headcount to manage', fits: '$1M to $20M owner-operators' },
+  { option: 'Fractional CMO, Core', cost: 'From $5,000 per month', get: 'Senior strategy and accountability on call, with no headcount to manage', fits: '$1M to $20M owner-operators with people who can execute' },
+  { option: 'Fractional CMO, Embedded', cost: 'From $10,000 per month', get: 'Core, plus a weekly seat at the leadership table, team leadership, and execution', fits: '$1M to $20M owner-operators with nobody running marketing' },
 ];
 
 const REVENUE_BANDS = [
@@ -143,7 +169,7 @@ export default function FractionalCmoPage() {
                 '@type': 'WebPage',
                 name: 'Fractional CMO for $1M to $20M Companies | Fifty & Five',
                 description:
-                  'Senior marketing leadership for owner-operators doing $1M-20M. From $4,000/mo, month to month. Run by the operator behind 222 brands.',
+                  'Senior marketing leadership for owner-operators doing $1M-20M. From $5,000/mo, month to month. Run by the operator behind 222 brands.',
                 url: 'https://fiftyandfive.com/fractional-cmo',
                 isPartOf: { '@id': 'https://fiftyandfive.com/#website' },
                 about: { '@id': 'https://fiftyandfive.com/fractional-cmo#service' },
@@ -165,7 +191,7 @@ export default function FractionalCmoPage() {
                     priceCurrency: 'USD',
                   },
                   description:
-                    `${PRICING.fractionalCmo.from.replace('/mo', ' per month')}, scoped to your business, month to month. Projects priced separately.`,
+                    `${PRICING.fractionalCmo.from.replace('/mo', ' per month')}, scoped to your business, month to month. Embedded engagements with execution from ${PRICING.fractionalCmo.embedded.display} per month.`,
                 },
                 areaServed: [
                   { '@type': 'Country', name: 'United States' },
@@ -341,24 +367,39 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
-      {/* What a seat includes */}
+      {/* Two depths */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            The menu
+            Two depths
           </div>
           <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
             What an engagement includes.
           </h2>
         </div>
-        <div className="mt-12 max-w-3xl space-y-4">
-          {SEAT_MENU.map((item, i) => (
-            <SimpleReveal key={item.when} delay={i * 0.06}>
-              <div className="glass rounded-glass p-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
-                <div className="font-mono text-caption uppercase text-accent tracking-[0.12em] sm:w-24 shrink-0">
-                  {item.when}
+        <p className="mt-6 max-w-3xl text-body-lg text-text-secondary leading-[1.75]">
+          The same senior operator either way. What changes is how far into the business we go.
+        </p>
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5 max-w-5xl">
+          {DEPTHS.map((d, i) => (
+            <SimpleReveal key={d.name} delay={i * 0.08} className="h-full">
+              <div className="glass rounded-glass p-7 md:p-9 h-full flex flex-col">
+                <h3 className="font-serif text-h3 tracking-[-0.015em] text-text-primary">{d.name}</h3>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="text-body text-text-secondary">From</span>
+                  <span className="font-serif text-h2 tracking-[-0.03em] text-text-primary">{d.price}</span>
+                  <span className="text-body text-text-secondary">/mo</span>
                 </div>
-                <p className="text-body-lg text-text-primary">{item.what}</p>
+                <p className="mt-4 text-body text-text-secondary leading-[1.6]">{d.fit}</p>
+                <ul className="mt-6 pt-6 border-t border-glass-border space-y-3 flex-1">
+                  {d.includes.map((line) => (
+                    <li key={line} className="flex gap-3 text-body text-text-primary leading-[1.55]">
+                      <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-meta text-text-secondary">{d.execution}</p>
               </div>
             </SimpleReveal>
           ))}
@@ -380,7 +421,8 @@ export default function FractionalCmoPage() {
             <p className="text-body-lg text-text-secondary leading-[1.75] max-w-2xl">
               Most fractional CMOs hand you a plan and leave you to execute it. Most agencies
               execute without a plan. We own the number and run the function, and the team runs
-              the work, so nothing falls in the gap between strategy and delivery.
+              the work, so nothing falls in the gap between strategy and delivery. In Core that is
+              your team. In Embedded it is ours.
             </p>
           </div>
         </div>
@@ -479,7 +521,7 @@ export default function FractionalCmoPage() {
           </h2>
           <p className="mt-6 text-body-lg text-text-secondary leading-[1.75]">
             A full-time CMO runs $250,000 or more per year before benefits, bonus, and equity. A
-            fractional CMO engagement starts at $4,000 per month. The point is not that the engagement is
+            fractional CMO engagement starts at $5,000 per month. The point is not that the engagement is
             cheaper, it is that it is the right shape for a company that needs senior direction
             without needing a full-time executive.
           </p>
@@ -537,23 +579,19 @@ export default function FractionalCmoPage() {
           <div className="mt-5 flex flex-wrap items-baseline gap-3">
             <span className="font-serif text-h1 tracking-[-0.03em] text-text-primary">From {PRICING.fractionalCmo.display}</span>
             <span className="text-body-lg text-text-secondary">
-              /mo, scoped to your business and how much oversight you need. Month to month.
+              /mo for Core. From {PRICING.fractionalCmo.embedded.display}/mo for Embedded. Month to month.
             </span>
           </div>
           <div className="mt-6 pt-6 border-t border-glass-border">
             <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-              Not included in the engagement
+              Where execution sits
             </div>
             <p className="mt-2 text-body text-text-secondary leading-[1.6]">
-              Hands-on execution: content production, ad management, website builds. That is real
-              work, priced and scoped separately so the engagement stays strategic advice, not another
-              vendor bill in disguise.
+              Core is direction, so content production and ad management are scoped and priced
+              separately. Embedded includes execution on the priorities we agree in writing. At
+              either depth, site rebuilds and ad management at scale are priced as projects.
             </p>
           </div>
-          <p className="mt-5 text-body-lg text-text-secondary leading-[1.7]">
-            Projects (site rebuilds, ad management at scale) priced separately so the engagement stays
-            strategic.
-          </p>
           <div className="mt-6 pt-6 border-t border-glass-border">
             <div className="font-mono text-caption uppercase text-accent tracking-[0.12em]">
               The de-risker

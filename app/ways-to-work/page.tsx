@@ -11,7 +11,7 @@ import { WorkStrip } from '@/components/ui/Evidence';
 export const metadata: Metadata = {
   title: 'Ways to Work With Us',
   description:
-    'Same senior team at every depth. Run the work, lead the function, or both. Retainers and fractional CMO engagements from $4,000/mo.',
+    'Same senior team at every depth. Run the work, lead the function, or both. Retainers from $4,000/mo, fractional CMO engagements from $5,000/mo.',
   alternates: { canonical: 'https://fiftyandfive.com/ways-to-work' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -42,7 +42,7 @@ const SECTIONS: ProseSectionData[] = [
           ['We own', 'Named workstreams', 'Strategy, budget, channel mix', 'The plan and the execution'],
           ['Who reports the number', 'Your leader', 'We do', 'We do'],
           ['Typical start', 'Paid pilot on one workstream', 'Command brief in the first 30 days', 'Brief first, then build'],
-          ['Starts at', '$4,000 per month', '$4,000 per month', 'Scoped after the brief'],
+          ['Starts at', '$4,000 per month', '$5,000 per month', '$10,000 per month'],
         ],
       },
     ],
@@ -103,12 +103,13 @@ const SECTIONS: ProseSectionData[] = [
           ['Premium', '$7,500 to $12,000', 'More platforms and content volume, paid media oversight layered in'],
           ['Scale', '$15,000 to $25,000', 'Multi location or multi market, a central brand system with local room'],
           ['Enterprise', '$30,000 to $50,000+', 'Portfolios, sub brands, hundreds of locations, scoped and not templated'],
-          ['Fractional CMO', 'From $4,000', 'The engagement itself, month to month with 30 days notice'],
+          ['Fractional CMO, Core', 'From $5,000', 'Scorecard, strategy session, one strategic move, written brief, direct access'],
+          ['Fractional CMO, Embedded', 'From $10,000', 'Core, plus a weekly leadership seat, team leadership, and execution'],
         ],
       },
       {
         type: 'p',
-        text: 'The floor is $4,000 because below it the only way to deliver is to staff the account with juniors, and that is the model we exist to avoid. If your budget is under that, we will say so on the first call and point you somewhere honest rather than sell you a thinner version of this.',
+        text: 'The retainer floor is $4,000 because below it the only way to deliver is to staff the account with juniors, and that is the model we exist to avoid. If your budget is under that, we will say so on the first call and point you somewhere honest rather than sell you a thinner version of this.',
       },
     ],
   },

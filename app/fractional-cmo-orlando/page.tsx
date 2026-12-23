@@ -11,7 +11,7 @@ import { WorkStrip } from '@/components/ui/Evidence';
 export const metadata: Metadata = {
   title: { absolute: 'Fractional CMO Orlando | Lucas Vandenberg, Fifty & Five' },
   description:
-    `Lucas Vandenberg takes on a small number of Orlando-area companies as fractional CMO. Founder of Fifty & Five, ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. From $4,000/mo.`,
+    `Lucas Vandenberg takes on a small number of Orlando-area companies as fractional CMO. Founder of Fifty & Five, ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. From $5,000/mo.`,
   alternates: { canonical: 'https://fiftyandfive.com/fractional-cmo-orlando' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -68,7 +68,7 @@ const LOCAL_WORK = [
 const FAQS = [
   {
     q: 'What does a fractional CMO in Orlando cost?',
-    a: 'My engagements start at $4,000 per month, scoped to the business and how much oversight it needs, on a month-to-month basis with no long-term contract. That is a fraction of what a full-time CMO costs before benefits and equity.',
+    a: 'My engagements start at $5,000 per month for strategy and direction, and $10,000 per month when I also run the team and Fifty & Five handles execution. Both are month to month with no long-term contract. That is a fraction of what a full-time CMO costs before benefits and equity.',
   },
   {
     q: "What is Lucas Vandenberg's background?",
@@ -76,7 +76,7 @@ const FAQS = [
   },
   {
     q: 'Does a fractional CMO replace my in-house marketing person?',
-    a: 'No. I set strategy and direction; your existing marketing person or agency still executes. Most clients keep their in-house hire and use the engagement to give them a plan and a senior sounding board instead of guessing alone.',
+    a: 'No. I set strategy and direction, and your existing marketing person stays. Most clients keep their in-house hire and use the engagement to give them a plan and a senior sounding board instead of guessing alone.',
   },
   {
     q: 'What size company is a good fit?',
