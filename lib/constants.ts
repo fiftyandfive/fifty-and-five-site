@@ -20,15 +20,16 @@ export const SITE = {
 };
 
 /**
- * Published Fractional CMO seat price. Single source for the two CMO landing
+ * Published Fractional CMO price: two depths, Core and Embedded. Single source for the two CMO landing
  * pages (visible price block + Service schema). Prose mentions in blog posts
  * and llms*.txt are plain text and must be grepped when this changes.
  */
 export const PRICING = {
   fractionalCmo: {
-    min: 4000,
-    display: '$4,000',
-    from: 'From $4,000/mo',
+    min: 5000,
+    display: '$5,000',
+    from: 'From $5,000/mo',
+    embedded: { min: 10000, display: '$10,000' },
   },
 };
 

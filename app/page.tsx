@@ -34,7 +34,7 @@ const HOME_FAQS = [
   },
   {
     q: 'How much does Fifty & Five charge?',
-    a: 'New retainers start at $4,000/mo. Fractional CMO engagements start at $4,000/mo, month to month, and are scoped to the function, not the deliverable.',
+    a: 'New retainers start at $4,000/mo. Fractional CMO engagements start at $5,000/mo, month to month, and are scoped to the function, not the deliverable.',
   },
   {
     q: 'What makes Fifty & Five different from other social media agencies?',
@@ -85,7 +85,7 @@ const VOICES = [
 const CMO_MENU = [
   { when: 'Every month', what: 'A 60 to 90 minute strategy session. Not a status meeting.' },
   { when: 'Every month', what: 'A written Marketing Command Brief: what moved, what I’m flagging, what’s next.' },
-  { when: 'Every month', what: 'One prioritized strategic recommendation, scoped and ready to execute.' },
+  { when: 'Every month', what: 'One strategic move, scoped and shipped.' },
   { when: 'On call', what: 'Direct text access to me. Not a support queue.' },
 ];
 
@@ -320,8 +320,8 @@ export default function HomePage() {
               </ul>
               <div className={s.price}>
                 <div>
-                  <b>From $4,000/mo</b>
-                  <small>Month to month, 30 days notice. Projects priced separately.</small>
+                  <b>From $5,000/mo</b>
+                  <small>From $10,000/mo with your team led and execution included. Month to month.</small>
                 </div>
                 <Link className={s.btn} href="/fractional-cmo">See how it works</Link>
               </div>
