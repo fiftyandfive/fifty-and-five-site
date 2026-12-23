@@ -80,7 +80,7 @@ const FAQS = [
   },
   {
     q: 'What does a fractional CMO actually do?',
-    a: 'A fractional CMO sets marketing strategy, budget, and channel priorities on a part-time basis and stays accountable for the result, without becoming a full-time hire. In practice that is a monthly strategy session, a written brief covering what moved and what is next, one strategic move scoped and shipped, and direct access in between. In our Embedded engagement it also means a weekly seat at the leadership table, running the marketing team, and execution by ours.',
+    a: 'A fractional CMO sets marketing strategy, budget, and channel priorities on a part-time basis and stays accountable for the result, without becoming a full-time hire. In practice that is a monthly strategy session, a written brief covering what moved and what is next, one strategic move scoped and shipped, and direct access in between. In our Embedded engagement it also means a weekly seat at the leadership table, running the marketing team, and execution by the Fifty & Five team.',
   },
   {
     q: 'How much does a fractional CMO cost compared to a full-time CMO?',
@@ -421,7 +421,8 @@ export default function FractionalCmoPage() {
             <p className="text-body-lg text-text-secondary leading-[1.75] max-w-2xl">
               Most fractional CMOs hand you a plan and leave you to execute it. Most agencies
               execute without a plan. We own the number and run the function, and the team runs
-              the work, so nothing falls in the gap between strategy and delivery.
+              the work, so nothing falls in the gap between strategy and delivery. In Core that is
+              your team. In Embedded it is ours.
             </p>
           </div>
         </div>

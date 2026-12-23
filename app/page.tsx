@@ -85,7 +85,7 @@ const VOICES = [
 const CMO_MENU = [
   { when: 'Every month', what: 'A 60 to 90 minute strategy session. Not a status meeting.' },
   { when: 'Every month', what: 'A written Marketing Command Brief: what moved, what I’m flagging, what’s next.' },
-  { when: 'Every month', what: 'One strategic move, scoped and shipped.' },
+  { when: 'Every month', what: 'One strategic move, scoped and shipped through your team.' },
   { when: 'On call', what: 'Direct text access to me. Not a support queue.' },
 ];
 
@@ -321,7 +321,7 @@ export default function HomePage() {
               <div className={s.price}>
                 <div>
                   <b>From $5,000/mo</b>
-                  <small>From $10,000/mo with your team led and execution included. Month to month.</small>
+                  <small>From $10,000/mo with your team led and execution scoped in writing. Month to month, 30 days notice.</small>
                 </div>
                 <Link className={s.btn} href="/fractional-cmo">See how it works</Link>
               </div>

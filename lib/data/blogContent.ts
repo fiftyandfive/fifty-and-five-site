@@ -267,7 +267,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 
 <h2>6. Directs whoever does the work</h2>
 
-<p>A fractional CMO does not write every post, run the ad account or build the website with its own hands. That is execution. In our Core seat it is scoped and priced separately, and in our Embedded seat our team handles it. What the seat does is set the plan, own the budget and channel mix, and hold whoever executes to it, whether that is an in-house marketer, an outside agency, or our own team.</p>
+<p>A fractional CMO does not write every post, run the ad account or build the website with its own hands. That is execution. In our Core seat it is scoped and priced separately, and in our Embedded seat our team handles the work we scope in writing. Site rebuilds and ad management at scale are separate projects at either depth. What the seat does is set the plan, own the budget and channel mix, and hold whoever executes to it, whether that is an in-house marketer, an outside agency, or our own team.</p>
 
 <p>If the company already has a marketing person, keep them. The seat should make them sharper, not sidelined. In tech companies that person is often talented and stretched thin, working without anyone senior to say which three things matter this quarter and which ten can wait.</p>
 
@@ -612,7 +612,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 
 <p>Be suspicious of any fractional CMO who promises a transformed business in 90 days. Foundation fixes show up fast. Compounding results take longer, and anyone who tells you otherwise is selling the seat, not running it.</p>
 
-<p>You also should not expect the seat to produce content, run the ad account, or build the site with its own hands. That is execution. It is real work, priced separately in our Core seat and handled by our team in the Embedded one. If what you actually want is volume shipped, a <a href="/services">retainer</a> is the better fit.</p>
+<p>You also should not expect the seat to produce content, run the ad account, or build the site with its own hands. That is execution. It is real work, priced separately in our Core seat and handled by our team, scoped in writing, in the Embedded one. Site rebuilds and ad management at scale are separate projects at either depth. If what you actually want is volume shipped, a <a href="/services">retainer</a> is the better fit.</p>
 
 <h2>How to tell if it is working</h2>
 
@@ -627,7 +627,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 <p>Foundation fixes are visible within the first 30 to 60 days, because they target one specific bottleneck rather than everything at once. Compounding results, such as a working scoreboard and a marketing function that runs without the owner, take about 90 days. Anyone promising a transformed business in the first quarter is selling the seat rather than running it.</p>
 
 <h3>Does a fractional CMO execute the marketing or only advise?</h3>
-<p>A fractional CMO seat owns strategy, budget, channel mix, and oversight of whoever executes, but the seat itself does not produce content, run ad accounts, or build websites. That execution is real work, priced separately in our Core seat and handled by our team in the Embedded one. Companies that mainly need volume shipped are better served by an agency retainer than a fractional seat.</p>`,
+<p>A fractional CMO seat owns strategy, budget, channel mix, and oversight of whoever executes, but the seat itself does not produce content, run ad accounts, or build websites. That execution is real work, priced separately in our Core seat and handled by our team, scoped in writing, in the Embedded one. Site rebuilds and ad management at scale are separate projects at either depth. Companies that mainly need volume shipped are better served by an agency retainer than a fractional seat.</p>`,
   'how-to-choose-a-fractional-cmo-questions-to-ask': `<p>The title "fractional CMO" has no licensing body. Anyone with a LinkedIn profile can use it, and in the last few years a lot of people have. Some are genuinely senior operators. Some are consultants who rebranded. Some are agencies that added the phrase to a landing page.</p>
 
 <p>Which means the burden of sorting them out is on you, and the sales conversation is not going to do it for you. These nine questions will. Ask every one of them before you sign anything. If you want the shape of the engagement first, start with how a <a href="/fractional-cmo">fractional CMO seat</a> works.</p>
@@ -712,7 +712,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 
 <h2>What the seat is not</h2>
 
-<p>The seat does not produce the content for 300 locations. That is a production job, priced and scoped separately, whether our team runs it or someone else does. A seat that claims to include it is either overpriced or about to underdeliver. The point of the seat is to make sure whoever produces the content is producing the right content, inside a system, against a number.</p>
+<p>The seat does not produce the content for 300 locations. That is a production job, and at that volume it needs its own scope, whether our team runs it or someone else does. In our Core seat it is priced separately. In our Embedded seat, any production we take on is scoped in writing. The point of the seat is to make sure whoever produces the content is producing the right content, inside a system, against a number.</p>
 
 <p>It is also not a franchise-development role. If the goal is selling more units, that is a different function with different metrics. The seat is about making the existing units perform.</p>
 
@@ -725,7 +725,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 <p><em>Fifty &amp; Five runs this as a <a href="/fractional-cmo">fractional CMO seat</a>: senior marketing leadership that owns the number, month to month.</em></p>
 
 <h3>What does a fractional CMO do for a franchise?</h3>
-<p>A fractional CMO for a franchise sets decision rights between corporate and locations, owns the national-versus-local budget split, builds the content framework every location works inside, oversees the accumulated vendors against a single plan, and runs a scoreboard by location rather than by system average. The seat does not produce the local content itself. That is execution, scoped and priced separately, so the seat stays focused on strategy and accountability.</p>
+<p>A fractional CMO for a franchise sets decision rights between corporate and locations, owns the national-versus-local budget split, builds the content framework every location works inside, oversees the accumulated vendors against a single plan, and runs a scoreboard by location rather than by system average. The seat does not produce the local content itself. That is execution, priced separately in our Core seat and scoped in writing in our Embedded one.</p>
 
 <h3>How do franchise brands keep social media consistent across locations?</h3>
 <p>Consistency comes from a written framework, not a rulebook. The framework defines which messages are brand-owned and locked, which are local and flexible, what formats each location should use, and what the brand sounds like in a local voice. Fifty &amp; Five built this kind of framework for a fast-casual pizza brand across more than 300 locations, and engagement grew 400 percent because locations had a system to work inside rather than rules to work around.</p>
@@ -768,7 +768,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 
 <p>You can tell a brief has gone wrong when it gets longer every month, when the "what moved" section changes metrics to find good news, when the flagged section is empty for two months running, or when the recommendation is a list instead of a choice. Each of those is a sign the seat has slipped from judgment back into reporting. The fix is usually to cut the brief in half.</p>
 
-<p><em>The Marketing Command Brief is one of four things every fractional CMO seat at Fifty &amp; Five includes. <a href="/fractional-cmo">See the full menu &rarr;</a> or read <a href="/blog/what-a-fractional-cmo-does-in-the-first-90-days">what the first 90 days look like</a>.</em></p>
+<p><em>The Marketing Command Brief is part of every fractional CMO seat at Fifty &amp; Five. <a href="/fractional-cmo">See the full menu &rarr;</a> or read <a href="/blog/what-a-fractional-cmo-does-in-the-first-90-days">what the first 90 days look like</a>.</em></p>
 
 <p><em>Fifty &amp; Five runs this as a <a href="/fractional-cmo">fractional CMO seat</a>: senior marketing leadership that owns the number, month to month.</em></p>
 
@@ -1031,7 +1031,7 @@ export const BLOG_CONTENT: Record<string, string> = {
 <p>From $5,000 per month on a month-to-month basis with no long-term contract, with hands-on execution priced and scoped separately. From $10,000 per month, the seat includes team leadership and execution scoped in writing.</p>
 
 <h3>Does a fractional CMO replace our marketing team or agency?</h3>
-<p>No. The seat sets strategy and direction; your existing marketing person or agency still executes. Most clients keep their team in place and use the seat to give them a plan and a senior sounding board instead of guessing alone.</p>
+<p>No. The seat sets strategy and direction; your existing marketing person or agency stays in place. Most clients keep their team in place and use the seat to give them a plan and a senior sounding board instead of guessing alone.</p>
 
 <p><em>Building a wine, spirits, or hospitality brand that needs senior marketing leadership, not another vendor? <a href="/fractional-cmo">See how the seat works &rarr;</a> or <a href="/verticals/wine-spirits">see the wine &amp; spirits portfolio &rarr;</a> and <a href="/verticals/hospitality">the hospitality portfolio &rarr;</a>.</em></p>`,
   'healthcare-social-media-hipaa-compliance': `
