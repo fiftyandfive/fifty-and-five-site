@@ -33,9 +33,9 @@ export function CalendlyEmbed() {
           url={url}
           styles={{ height: 680 }}
           pageSettings={{
-            backgroundColor: '111114',
+            backgroundColor: 'FFFEF7',
             primaryColor: 'C41E3A',
-            textColor: 'F0F0EC',
+            textColor: '000000',
             hideEventTypeDetails: false,
             hideLandingPageDetails: false,
           }}
