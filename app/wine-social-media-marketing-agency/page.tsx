@@ -418,7 +418,7 @@ export default function WineSocialMediaLandingPage() {
       <CTASection
         headline="Let's talk wine and spirits."
         body="A conversation about what you're building, no proposal until we know it's a fit."
-        ctaLabel="Talk to our founder &rarr;"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

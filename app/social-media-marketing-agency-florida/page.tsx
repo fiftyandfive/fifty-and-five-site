@@ -182,7 +182,6 @@ export default function FloridaLandingPage() {
               </p>
               <div className="mt-6 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                 See the hospitality practice
-                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
               </div>
             </GlassCard>
           </Link>
@@ -200,7 +199,6 @@ export default function FloridaLandingPage() {
               </p>
               <div className="mt-6 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                 See the wine &amp; spirits practice
-                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
               </div>
             </GlassCard>
           </Link>
@@ -254,7 +252,7 @@ export default function FloridaLandingPage() {
       <CTASection
         headline="Let's talk Florida."
         body="A conversation about what you're building, no proposal until we know it's a fit."
-        ctaLabel="Talk to our founder &rarr;"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

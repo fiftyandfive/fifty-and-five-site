@@ -324,7 +324,7 @@ export default function HospitalityLandingPage() {
       <CTASection
         headline="Let's talk hospitality."
         body="A conversation about what you're building, no proposal until we know it's a fit."
-        ctaLabel="Talk to our founder &rarr;"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

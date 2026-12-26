@@ -250,7 +250,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         />
       )}
 
-      <main className="min-h-screen" style={{ background: 'var(--color-bg-primary)' }}>
+      <div className="min-h-screen" style={{ background: 'var(--color-bg-primary)' }}>
 
         {/* ── Hero Image ──────────────────────────────────────────────────── */}
         <div
@@ -312,7 +312,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             className="font-serif"
             style={{
               fontSize: 'clamp(34px, 5.5vw, 72px)',
-              fontWeight: 300,
+              fontWeight: 620,
               letterSpacing: '-0.04em',
               lineHeight: 1.02,
               color: 'var(--color-text-primary)',
@@ -393,7 +393,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 className="font-serif"
                 style={{
                   fontSize: 'clamp(28px, 4vw, 54px)',
-                  fontWeight: 300,
+                  fontWeight: 620,
                   letterSpacing: '-0.03em',
                   lineHeight: 1.05,
                   color: 'var(--color-text-primary)',
@@ -476,7 +476,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                       className="font-serif leading-snug transition-colors group-hover:text-accent"
                       style={{
                         fontSize: 18,
-                        fontWeight: 300,
+                        fontWeight: 620,
                         letterSpacing: '-0.02em',
                         color: 'var(--color-text-primary)',
                       }}
@@ -495,7 +495,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </div>
           </section>
         )}
-      </main>
+      </div>
     </>
   );
 }

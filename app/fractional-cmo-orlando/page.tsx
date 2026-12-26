@@ -398,7 +398,7 @@ export default function FractionalCmoOrlandoPage() {
       <CTASection
         headline="Let's talk."
         body="A 30-minute call. Your numbers, your bottleneck, and whether it makes sense. No deck, no pressure."
-        ctaLabel="Book a working session &rarr;"
+        ctaLabel="Book a working session"
       />
     </>
   );

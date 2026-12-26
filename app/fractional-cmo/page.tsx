@@ -680,7 +680,7 @@ export default function FractionalCmoPage() {
                 Polynesian Cultural Center.
               </p>
               <Link href="/blog/fractional-cmo-wine-hospitality-brands" className="mt-5 text-meta text-accent hover:text-accent-light">
-                A fractional CMO for hospitality &rarr;
+                A fractional CMO for hospitality
               </Link>
             </GlassCard>
           </SimpleReveal>
@@ -693,7 +693,7 @@ export default function FractionalCmoPage() {
                 starting the agency.
               </p>
               <Link href="/blog/fractional-cmo-wine-hospitality-brands" className="mt-5 text-meta text-accent hover:text-accent-light">
-                A fractional CMO for wine brands &rarr;
+                A fractional CMO for wine brands
               </Link>
             </GlassCard>
           </SimpleReveal>
@@ -705,7 +705,7 @@ export default function FractionalCmoPage() {
                 decide what. Blaze Pizza ran ten years to 300+ locations on that framework.
               </p>
               <Link href="/blog/fractional-cmo-for-franchise-and-multi-location-brands" className="mt-5 text-meta text-accent hover:text-accent-light">
-                A fractional CMO at franchise scale &rarr;
+                A fractional CMO at franchise scale
               </Link>
             </GlassCard>
           </SimpleReveal>
@@ -718,7 +718,7 @@ export default function FractionalCmoPage() {
                 work. Past brands include Microsoft, SAP, and NETGEAR.
               </p>
               <Link href="/verticals/tech-saas" className="mt-5 text-meta text-accent hover:text-accent-light">
-                Tech and SaaS work &rarr;
+                Tech and SaaS work
               </Link>
             </GlassCard>
           </SimpleReveal>

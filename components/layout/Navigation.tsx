@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { NAV_LINKS, SITE } from '@/lib/constants';
 import { MagneticButton } from '@/components/ui/MagneticButton';
@@ -12,6 +12,7 @@ export function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -27,6 +28,10 @@ export function Navigation() {
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     if (!open) return;
+    // Keep Tab inside the open menu, and hand focus back to the button when it closes.
+    const behind = document.querySelectorAll<HTMLElement>('#main, footer');
+    behind.forEach((el) => el.setAttribute('inert', ''));
+    const button = menuButton.current;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
@@ -34,6 +39,8 @@ export function Navigation() {
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      behind.forEach((el) => el.removeAttribute('inert'));
+      button?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -77,6 +84,7 @@ export function Navigation() {
           </nav>
 
           <button
+            ref={menuButton}
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}

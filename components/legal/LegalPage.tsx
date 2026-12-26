@@ -11,7 +11,7 @@ export function LegalPage({ doc, path }: { doc: LegalDoc; path: string }) {
   return (
     <>
       <BreadcrumbSchema trail={[{ name: doc.heading, path }]} />
-      <article className="container-edge pt-36 md:pt-44 pb-24 md:pb-32">
+      <article className="container-edge pt-14 md:pt-20 pb-24 md:pb-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">Legal</div>
           <h1 className="mt-4 font-serif text-h1 tracking-[-0.02em]">{doc.heading}</h1>

@@ -107,13 +107,15 @@ export default function AboutPage() {
               address
               groups={[
                 [
+                  { item: <b>Before Fifty &amp; Five</b> },
+                  { item: 'B-2 parts rebuy', amount: '$6.28M', note: 'Saved per purchase, at age 23' },
+                  { item: 'Southern Wine & Spirits', amount: '15%', note: 'Average lift in case sales' },
+                ],
+                [
+                  { item: <b>Fifty &amp; Five</b> },
                   { item: `Brands served since ${FACTS.founded}`, amount: `${FACTS.brandsManaged}+` },
                   { item: 'Years of compounding pattern recognition', amount: FACTS.yearsOperating },
                   { item: 'Average years per retained client', amount: `${FACTS.avgRetainerYears}+` },
-                ],
-                [
-                  { item: 'B-2 parts rebuy', amount: '$6.28M', note: 'Saved per purchase, at age 23' },
-                  { item: 'Southern Wine & Spirits', amount: '15%', note: 'Average lift in case sales' },
                   { item: 'Gruppo Mezzacorona', amount: '10 yrs', note: 'Roughly one million followers added' },
                   { item: 'Blaze Pizza', amount: '300+', note: 'Locations' },
                 ],

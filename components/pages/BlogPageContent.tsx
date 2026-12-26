@@ -140,7 +140,7 @@ export function BlogPageContent() {
               </div>
               <h2
                 className="font-serif transition-colors group-hover:text-accent"
-                style={{ fontSize: 'clamp(22px, 2.8vw, 34px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--color-text-primary)' }}
+                style={{ fontSize: 'clamp(22px, 2.8vw, 34px)', fontWeight: 620, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--color-text-primary)' }}
               >
                 {featured.title}
               </h2>
@@ -208,7 +208,7 @@ export function BlogPageContent() {
                     className="font-serif leading-snug flex-1 transition-colors"
                     style={{
                       fontSize: 18,
-                      fontWeight: 300,
+                      fontWeight: 620,
                       letterSpacing: '-0.02em',
                       lineHeight: 1.25,
                       color: 'var(--color-text-primary)',
@@ -249,7 +249,7 @@ export function BlogPageContent() {
           <div className="relative z-10">
             <h2
               className="font-serif"
-              style={{ fontSize: 'clamp(28px, 4vw, 54px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05 }}
+              style={{ fontSize: 'clamp(28px, 4vw, 54px)', fontWeight: 620, letterSpacing: '-0.03em', lineHeight: 1.05 }}
             >
               Want strategy like this for your brand?
             </h2>

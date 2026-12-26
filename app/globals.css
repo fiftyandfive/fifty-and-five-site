@@ -232,7 +232,7 @@ body {
 .blog-prose h2 {
   font-family: var(--font-serif);
   font-size: clamp(28px, 3.5vw, 40px);
-  font-weight: 300;
+  font-weight: 640;
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--color-text-primary);
@@ -245,7 +245,7 @@ body {
 .blog-prose h3 {
   font-family: var(--font-serif);
   font-size: clamp(20px, 2.4vw, 26px);
-  font-weight: 300;
+  font-weight: 640;
   letter-spacing: -0.02em;
   color: var(--color-ink-black);
   margin-top: 2.25rem;
@@ -507,8 +507,6 @@ mark.hl { background-color: transparent; color: #000; font-weight: 650; padding:
 .ev-site__frame img { width: 100%; height: auto; display: block; }
 .ev-site--aside { margin: 28px 0 0; }
 aside .ev-site { margin: 28px 0 0; }
-/* Inside a case study the pictures run wider than the text measure. */
-@media (min-width: 1180px) { article > .ev-gallery, article > .ev-site { margin-right: -200px; } }
 .ev-gallery--1 { max-width: 100%; }
 .ev-gallery--2.ev-gallery--tall > .ev-shot > img, .ev-gallery--3.ev-gallery--tall > .ev-shot > img { aspect-ratio: 4 / 5; object-fit: cover; }
 .ev-gallery--2.ev-gallery--wide { grid-template-columns: 1fr; }

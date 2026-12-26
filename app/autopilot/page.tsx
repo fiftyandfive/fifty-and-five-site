@@ -108,7 +108,7 @@ export default function AutopilotPage() {
   return (
     <div className="autopilot-page">
       {/* Hero */}
-      <section className="container-edge pt-28 md:pt-40 pb-12 md:pb-16">
+      <section className="container-edge pt-14 md:pt-20 pb-12 md:pb-16">
         <div className="flex items-center gap-2.5 mb-5">
           <span className="block w-6 h-px bg-[#C41E3A]" />
           <span className="ap-mono text-[#C41E3A]">

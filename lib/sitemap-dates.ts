@@ -62,7 +62,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/wine-social-media-marketing-agency': '2026-12-26',
   '/wine-us-market-entry': '2026-12-26',
   '/press': '2026-12-26',
-  '/audit-checklist': '2026-12-09',
+  '/audit-checklist': '2026-12-26',
   '/privacy': '2026-09-24',
   '/terms': '2026-09-24',
 };

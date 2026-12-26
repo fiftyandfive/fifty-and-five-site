@@ -324,8 +324,7 @@ export default function OrlandoLandingPage() {
 
       {/* LOCAL WORK */}
       <section className="band tone tone--paper">
-        <div className="band__in band__grid band__grid--top">
-        <div>
+        <div className="band__in local-clients">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Orlando and Central Florida
@@ -335,7 +334,13 @@ export default function OrlandoLandingPage() {
             Orlando and Central Florida clients have included:
           </p>
         </div>
-        <div className="mt-10 max-w-3xl space-y-6">
+          <Receipt
+            address
+            title="Orlando and Central Florida"
+            groups={[LOCAL_CLIENTS.map((c) => ({ item: c }))]}
+            footer="Thank you, Central Florida."
+          />
+        <div className="max-w-3xl space-y-6">
           <p className="text-body-lg text-text-secondary leading-[1.75]">
             The two local engagements with documented outcomes were website and search work, not
             social retainers. Landmark Contracting, a Central Florida general contractor, had a
@@ -349,13 +354,6 @@ export default function OrlandoLandingPage() {
             would rather you know which experience is local before you hire us.
           </p>
         </div>
-        </div>
-          <Receipt
-            address
-            title="Orlando and Central Florida"
-            groups={[LOCAL_CLIENTS.map((c) => ({ item: c }))]}
-            footer="Thank you, Central Florida."
-          />
         </div>
       </section>
 
@@ -437,7 +435,7 @@ export default function OrlandoLandingPage() {
                   <h3 className="mt-5 font-serif text-[26px] leading-[1.1] tracking-[-0.02em]">{cs.client}</h3>
                   <p className="mt-3 text-body text-text-secondary flex-1">{cs.tagline}</p>
                   <div className="mt-5 text-meta text-accent group-hover:text-accent-light transition-colors">
-                    Read the case study &rarr;
+                    Read the case study
                   </div>
                 </div>
               </GlassCard>

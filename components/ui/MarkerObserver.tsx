@@ -77,11 +77,20 @@ export function MarkerObserver() {
         { threshold: 0.9, rootMargin: '0px 0px -6% 0px' },
       );
       marks.forEach((el) => io?.observe(el));
+      // Hide only what is still below the screen, so nothing on view ever blinks out.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        receipts.forEach((r) => {
+          if (!r.classList.contains('is-in') && r.getBoundingClientRect().top > window.innerHeight) r.classList.add('is-waiting');
+        });
+      }
       // A receipt is taller than most screens and starts clipped, so watch the space it sits in.
       ro = new IntersectionObserver(
         (entries) => entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          receipts.filter((r) => r.parentElement === e.target).forEach((r) => r.classList.add('is-in'));
+          receipts.filter((r) => r.parentElement === e.target).forEach((r) => {
+            r.classList.remove('is-waiting');
+            r.classList.add('is-in');
+          });
           ro?.unobserve(e.target);
         }),
         { threshold: 0.08 },

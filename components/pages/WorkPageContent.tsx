@@ -56,7 +56,8 @@ export function WorkPageContent() {
       </PageHero>
 
       <section className="container-edge pb-28">
-        <div className="work-mosaic">
+        {items.length === 0 && <p className="text-body-lg text-text-secondary">No case study in this category yet.</p>}
+        <div className={`work-mosaic${filter === 'all' ? '' : ' work-mosaic--even'}`}>
           {items.map((cs, i) => {
             const hex = VERTICAL_COLOR_HEX[cs.verticalColor] ?? '#C41E3A';
             return (

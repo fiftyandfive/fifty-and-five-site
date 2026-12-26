@@ -274,12 +274,12 @@ export default function WaysToWorkPage() {
             </p>
           </div>
           <Receipt
-            title="Sold by duration"
+            title="Long engagements"
             groups={[
               [
                 { item: 'Blaze Pizza', amount: '10 yrs', note: 'National program' },
                 { item: 'Gruppo Mezzacorona', amount: '10 yrs', note: 'Five portfolio brands' },
-                { item: 'Enterprise Holdings', amount: '6 brands', note: 'US and LATAM' },
+                { item: 'Enterprise Holdings', amount: 'Multi-year', note: 'Six brands, US and LATAM' },
               ],
             ]}
             footer="Same senior team at every depth."

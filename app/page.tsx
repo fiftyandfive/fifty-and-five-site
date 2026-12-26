@@ -129,7 +129,7 @@ export default function HomePage() {
         <div className={`${s.wrap} ${s.heroGrid}`}>
           <div className={s.copy} data-hero-copy>
             <p className={s.kicker}>
-              Fractional CMO and senior-led social media marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
+              Fractional CMO. Senior-led social media marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
             </p>
             <h1 className={s.h1}><span className="block">Someone should own your marketing.</span>{' '}<span className="block">Someone should run your social.</span></h1>
             <p className={s.tagline} aria-hidden="true">
@@ -216,7 +216,7 @@ export default function HomePage() {
               </p>
               <p>
                 Lucas works inside your team: who is good at what, who owns what, and the one goal everyone is working toward.
-                Need the social media run too? That is the agency, hired separately or alongside.
+                Need social media run too? Hire the agency for that, on its own or alongside.
               </p>
             </div>
           </div>

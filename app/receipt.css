@@ -8,9 +8,9 @@
 .container-edge { max-width: 1280px; padding-inline: var(--rc-pad); }
 /* The logo's ampersand is cardinal, so the bar is always bone, never a tone. */
 body > header { background: var(--color-bone-white); }
-main { padding-top: 64px; }
-@media (min-width: 768px) { main { padding-top: 80px; } }
-main:has([data-hero]) { padding-top: 0; }
+#main { padding-top: 64px; }
+@media (min-width: 768px) { #main { padding-top: 80px; } }
+#main:has([data-hero]) { padding-top: 0; }
 
 /* ── Tones ── */
 .tone--cardinal { background: #C41E3A; color: #fff; --t-soft: #fff; --t-link: #fff; }
@@ -81,10 +81,11 @@ main .receipt p.receipt__meta, main .receipt p.receipt__total { font-family: inh
 main .receipt p.receipt__total { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1.5px dashed #8d8d8d; font-size: 21px; font-weight: 700; color: #111; }
 .receipt__foot { margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed #8d8d8d; }
 .receipt h3 { font: 700 21px/1.2 var(--font-sans); letter-spacing: -.02em; text-align: center; margin: 0; }
-/* Printed once as it comes into view. With no script, or reduced motion, it is simply there. */
+/* Printed once as it comes into view. Only a running script can hide it first, so a slow or
+   failed script, no script, or reduced motion all leave it simply there. */
 @media (prefers-reduced-motion: no-preference) {
-  .hl-js .receipt { clip-path: inset(0 -60px 100% -60px); transform: translateY(-14px); }
-  .hl-js .receipt.is-in { clip-path: inset(0 -60px -80px -60px); transform: none; transition: clip-path 1.25s steps(22, end), transform 1.25s steps(22, end); }
+  .receipt.is-waiting { clip-path: inset(0 -60px 100% -60px); transform: translateY(-14px); }
+  .receipt.is-in { clip-path: inset(0 -60px -80px -60px); transform: none; transition: clip-path 1.25s steps(22, end), transform 1.25s steps(22, end); }
 }
 
 /* ── Bands and splits ── */
@@ -93,7 +94,7 @@ main .receipt p.receipt__total { display: flex; justify-content: space-between; 
 .band__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--rc-gap); align-items: center; }
 .band__grid--top { align-items: start; }
 .band__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: clamp(24px, 4vw, 56px); align-items: start; }
-.band h2 { font-family: var(--font-sans); font-weight: 640; font-size: clamp(38px, 5.4vw, 80px); line-height: .98; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
+.band h2 { font-family: var(--font-sans); font-weight: 640; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
 .band p.lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; margin: 26px 0 0; max-width: 33em; color: var(--t-soft); }
 @media (max-width: 900px) { .band__grid, .band__pair { grid-template-columns: minmax(0, 1fr); } .band__grid > .receipt, .band__pair > * { justify-self: center; } }
 /* A plain band already ends in white space; don't stack a second helping on it. */
@@ -106,7 +107,8 @@ main .receipt p.receipt__total { display: flex; justify-content: space-between; 
   .split > :nth-child(2) { margin-top: 0; }
   .split > .max-w-3xl, .split > .max-w-5xl, .split > .max-w-4xl { max-width: none; }
 }
-.split h2 { font-size: clamp(30px, 3.5vw, 48px); line-height: 1.04; }
+/* Every section heading on an inner page is one size. */
+#main .band h2, #main .split h2, #main section:not(.cta-close) h2.text-h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.04; }
 
 /* ── The quote ── */
 .said { margin: 0; }
@@ -148,6 +150,9 @@ main .receipt p.receipt__total { display: flex; justify-content: space-between; 
 .work-mosaic > :nth-child(6n + 1) { grid-column: span 6; }
 .work-mosaic > :nth-child(6n + 1) .work-thumb { aspect-ratio: 21 / 9; }
 .work-mosaic > :nth-child(6n + 2), .work-mosaic > :nth-child(6n + 3) { grid-column: span 3; }
+.work-mosaic--even > :nth-child(n) { grid-column: span 3; }
+.work-mosaic--even > :nth-child(n) .work-thumb { aspect-ratio: 16 / 10; }
+.work-mosaic--even > :only-child { grid-column: span 6; }
 .work-mosaic .glass { border-top: 0; }
 .work-mosaic .glass > div { padding: 0; }
 @media (max-width: 900px) { .work-mosaic > *, .work-mosaic > :nth-child(n) { grid-column: 1 / -1; } .work-mosaic > :nth-child(6n + 1) .work-thumb { aspect-ratio: 16 / 10; } }
@@ -188,10 +193,16 @@ main .receipt p.receipt__total { display: flex; justify-content: space-between; 
 
 /* A receipt that opens the page prints on its own, without waiting for scripts. */
 @media (prefers-reduced-motion: no-preference) {
-  .hl-js .receipt.receipt--first { transition: none; animation: print-receipt 1s steps(22, end) .1s both; }
+  .receipt.receipt--first { transition: none; animation: print-receipt 1s steps(22, end) .1s both; }
   @keyframes print-receipt { from { clip-path: inset(0 -60px 72% -60px); } to { clip-path: inset(0 -60px -80px -60px); } }
 }
 main :is(h1, h2, h3) { text-wrap: balance; }
 main p { text-wrap: pretty; }
 /* header solid: a see-through bar turns pink over cardinal */
 body > header, header.fixed { background: #FFFEF7 !important; backdrop-filter: none !important; }
+
+/* ── Orlando clients: the list follows its sentence on a phone and sits beside it on a wide screen ── */
+.local-clients { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: var(--rc-gap); row-gap: 28px; }
+.local-clients > .receipt { grid-column: 2; grid-row: 1 / span 2; }
+.local-clients > :last-child { grid-column: 1; }
+@media (max-width: 900px) { .local-clients { grid-template-columns: minmax(0, 1fr); } .local-clients > .receipt { grid-column: 1; grid-row: auto; justify-self: center; } }

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { PageHero } from '@/components/ui/PageHero';
 import { Receipt } from '@/components/ui/Receipt';
-import { WORK, type WorkKey } from '@/lib/data/workImages';
+import { WORK, type WorkImage } from '@/lib/data/workImages';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CTASection } from '@/components/layout/CTASection';
@@ -89,7 +89,7 @@ const CORE_SERVICES = [
 ];
 
 // One per service, in order. Each photo is used on this page only.
-const SERVICE_PHOTOS: WorkKey[] = ['t8', 'm10', 'rw2'];
+const SERVICE_PHOTOS: WorkImage[] = [WORK.t8, WORK.m10, WORK.rw2];
 
 const RETAINER_TIERS = [
   {
@@ -137,16 +137,16 @@ export default function ServicesPage() {
         <div className="band__in rows">
           {CORE_SERVICES.map((s, i) => (
             <div key={s.title}>
-              <div className="rows__img">
+              <Link href={`/work/${SERVICE_PHOTOS[i].slug}`} aria-label={`${SERVICE_PHOTOS[i].client} case study`} className="rows__img block">
                 <Image
-                  src={WORK[SERVICE_PHOTOS[i]].src}
-                  alt={WORK[SERVICE_PHOTOS[i]].alt}
+                  src={SERVICE_PHOTOS[i].src}
+                  alt={SERVICE_PHOTOS[i].alt}
                   fill
                   sizes="(max-width: 900px) 100vw, 560px"
                   priority={i === 0}
-                  style={{ objectFit: 'cover', objectPosition: WORK[SERVICE_PHOTOS[i]].pos ?? 'center' }}
+                  style={{ objectFit: 'cover', objectPosition: SERVICE_PHOTOS[i].pos ?? 'center' }}
                 />
-              </div>
+              </Link>
               <div>
                 <div className="font-mono text-caption uppercase text-accent tracking-[0.12em]">{s.tag}</div>
                 <h3>{s.title}</h3>

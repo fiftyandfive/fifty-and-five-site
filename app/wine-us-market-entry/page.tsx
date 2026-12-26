@@ -287,7 +287,7 @@ export default function WineUsMarketEntryPage() {
       <CTASection
         headline="Bringing a label to the US?"
         body="A conversation about your region, your importer and your first year. No proposal until we know it's a fit."
-        ctaLabel="Talk to our founder &rarr;"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

@@ -139,7 +139,7 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
         size="md"
         label={v.shortLabel}
         title={v.headline}
-        aside={<Receipt first title="Selected clients" groups={[v.clients.map((c) => ({ item: c }))]} footer="Since 2008." />}
+        aside={<Receipt first title="Selected clients" groups={[v.clients.map((c) => ({ item: c }))]} />}
       >
         <p className="text-body-lg">{v.subhead}</p>
       </PageHero>
