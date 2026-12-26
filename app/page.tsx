@@ -131,13 +131,13 @@ export default function HomePage() {
             <p className={s.kicker}>
               Fractional CMO and senior-led social media marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
             </p>
-            <h1 className={s.h1}><span className="block">I&rsquo;ll lead your marketing.</span>{' '}<span className="block">My team runs the work.</span></h1>
+            <h1 className={s.h1}><span className="block">Someone should own your marketing.</span>{' '}<span className="block">Someone should run your social.</span></h1>
             <p className={s.tagline} aria-hidden="true">
               <span>CMO strategy.</span>
               <span>Agency execution.</span>
               <span>ROI you can defend.</span>
             </p>
-            <p className={s.sub}>Lucas Vandenberg, fractional CMO, with the agency behind him. Lead the function, run the work, or both.</p>
+            <p className={s.sub}>Hire Lucas Vandenberg as your fractional CMO, hire the agency for social media, or do both.</p>
             <div className={s.ctas}>
               <MagneticButton href={SITE.calendly} variant="primary" size="large" trackName="Hero CTA — Run the numbers">
                 Run the numbers
@@ -215,9 +215,8 @@ export default function HomePage() {
                 {FACTS.brandsManaged}+ brands.
               </p>
               <p>
-                Lucas works inside your team. He finds what each person is good at, gets everyone clear on their lane, and
-                keeps it all moving toward one north star. When the plan needs more hands, the agency behind him runs the
-                execution.
+                Lucas works inside your team: who is good at what, who owns what, and the one goal everyone is working toward.
+                Need the social media run too? That is the agency, hired separately or alongside.
               </p>
             </div>
           </div>

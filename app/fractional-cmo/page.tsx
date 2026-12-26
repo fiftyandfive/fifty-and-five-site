@@ -288,9 +288,8 @@ export default function FractionalCmoPage() {
 
       <FounderQuote
         tone="paper"
-        portrait="close"
         lines={[
-          'The best part of being a CMO is coaching the team. I find what each person is good at, get everyone clear on their lane, and keep us all moving toward the same north star.',
+          'Most marketing teams already have the talent. They need clear roles, one goal, and someone senior who will coach them to it.',
         ]}
       />
 

@@ -1,3 +1,4 @@
+import { Receipt } from '@/components/ui/Receipt';
 import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -210,8 +211,18 @@ export default function FractionalCmoOrlandoPage() {
       />
 
       {/* Hero */}
-      <PageHero tone="paper" layout="half-left" size="md"
-        photo={{ src: '/images/people/lucas-vandenberg.jpg', alt: 'Lucas Vandenberg, fractional CMO in Orlando', pos: '50% 20%' }} label={<>Orlando, FL &middot; Fractional CMO</>}
+      <PageHero tone="paper" layout="split" size="md" label={<>Orlando, FL &middot; Fractional CMO</>}
+        aside={
+          <Receipt
+            first
+            address
+            title="Fractional CMO, local"
+            groups={[
+              [{ item: 'Orlando' }, { item: 'Winter Park' }, { item: 'Lake Nona' }, { item: 'The rest of Central Florida' }],
+              [{ item: 'Led by', amount: 'The founder' }, { item: 'Built for', amount: '$1M to $20M' }],
+            ]}
+          />
+        }
         title="Lucas Vandenberg. Fractional CMO in Orlando."
       >
         <SimpleReveal delay={0.3}>

@@ -127,8 +127,7 @@ export default function AboutPage() {
 
       <FounderQuote
         lines={[
-          'Owners trust me with the face of their business and the story of what they built. Do that together for years and you become part of the team.',
-          'I was early to social media, when almost nobody in marketing knew what to do with it, and early to AI for the same reason. The part I love most is the people: their teams, what they care about, and telling their story honestly enough that customers feel it too.',
+          'I was early to social media and early to AI. The job is the same either way: learn the business, get close to the team, and tell their story straight.',
         ]}
       />
 

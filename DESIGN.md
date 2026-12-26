@@ -10,7 +10,8 @@
 ## Parts
 - `PageHero`: tones cardinal, navy, paper, bone. Layouts split, half, half-left, bleed, center, stack. Neighbouring pages in the menu never share both.
 - `Receipt`: the signature. One per page (an extra only when a page also has prices). Every line must already be a published fact.
-- `FounderQuote`: Lucas in his own voice. About, Fractional CMO and the homepage only. Wording changes need his approval.
+- `FounderQuote`: Lucas in his own voice. One short line on About and one on Fractional CMO. Plain and dry, never sentimental. Wording changes need his approval.
+- His portrait appears twice only: homepage and About.
 - `.band`, `.split`, `.rows`, `.doors`, `WorkStrip layout`: lead, trio, duo, wide.
 
 ## Motion
