@@ -208,7 +208,7 @@ body > header, header.fixed { background: #FFFEF7 !important; backdrop-filter: n
 @media (max-width: 900px) { .local-clients { grid-template-columns: minmax(0, 1fr); } .local-clients > .receipt { grid-column: 1; grid-row: auto; justify-self: center; } }
 
 /* ── Reading width: about 70 characters, wherever running text sits ── */
-:where(#main :is(p, li, dd):not(.receipt *)) { max-width: 68ch; }
+:where(#main :is(p, li:not(.grid), dd):not(.receipt *)) { max-width: 68ch; }
 #main :is(p, li, dd):is(.max-w-3xl, .max-w-4xl, .max-w-5xl) { max-width: 68ch; }
 #main .text-center :is(p, li), #main .page-hero--center p { margin-inline: auto; }
 :where(footer p) { max-width: 90ch; }

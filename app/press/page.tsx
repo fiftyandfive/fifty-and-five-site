@@ -152,12 +152,6 @@ export default function PressPage() {
                     </p>
                     <div className="mt-5 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                       {isExternal ? 'Visit' : 'Read'}
-                      <span
-                        aria-hidden
-                        className="transition-transform duration-300 group-hover:translate-x-0.5"
-                      >
-                        {isExternal ? '↗' : '→'}
-                      </span>
                     </div>
                   </GlassCard>
                 </Link>
