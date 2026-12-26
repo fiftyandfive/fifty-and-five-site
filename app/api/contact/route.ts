@@ -7,6 +7,8 @@ import { type ScreenResult, lookupDomainAgeDays, screenLead } from '@/lib/lead-s
 export const runtime = 'nodejs';
 
 type Payload = {
+  /** 'speaking' marks an event request, so it stands out in the inbox. */
+  kind?: string;
   name?: string;
   email?: string;
   company?: string;
@@ -291,7 +293,7 @@ export async function POST(req: Request) {
       from,
       to,
       replyTo: email,
-      subject: `${screen?.flagged ? '[Screened] ' : ''}New inquiry, ${name}${company ? ` (${company})` : ''}${budget ? ` · ${budget}` : ''}`,
+      subject: `${screen?.flagged ? '[Screened] ' : ''}${body.kind === 'speaking' ? 'Speaking request' : 'New inquiry'}, ${name}${company ? ` (${company})` : ''}${budget ? ` · ${budget}` : ''}`,
       html: buildInternalEmail(name, email, company, budget, message, phone, consent, source, referredBy, screen),
     });
 

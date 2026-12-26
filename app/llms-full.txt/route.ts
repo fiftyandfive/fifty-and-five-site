@@ -219,6 +219,7 @@ All tiers use the same Senior + AI operating model. No junior account managers.
 - [Services](https://fiftyandfive.com/services)
 - [Fractional CMO](https://fiftyandfive.com/fractional-cmo)
 - [Free Brand Audit](https://fiftyandfive.com/audit)
+- [Speaking](https://fiftyandfive.com/speaking)
 - [About](https://fiftyandfive.com/about)
 - [Contact](https://fiftyandfive.com/contact)
 - [Blog](https://fiftyandfive.com/blog)

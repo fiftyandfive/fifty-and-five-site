@@ -237,3 +237,28 @@ input, textarea, select, button, a { touch-action: manipulation; }
     .doors:has(a:nth-child(3):is(:hover, :focus-visible)) { grid-template-columns: 1fr 1fr 1.22fr; }
   }
 }
+
+/* ── Speaking ── 22 marks become one: the signature talk, drawn. Settles once on load. */
+.lanes { margin: 0; }
+.lanes svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lanes path { fill: #fff; opacity: .16; }
+.lanes .lanes__one { fill: #C41E3A; opacity: 1; transform-box: fill-box; transform-origin: center; }
+.lanes figcaption { margin-top: 30px; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.55; color: var(--t-soft); }
+.lanes figcaption b { display: block; font-family: var(--font-sans); font-weight: 650; font-size: 28px; letter-spacing: -.035em; line-height: 1.1; color: #fff; margin-bottom: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lanes path { animation: step-back .7s ease both; }
+  .lanes .lanes__one { animation: step-up .7s cubic-bezier(.2, .7, .1, 1) 1.2s both; }
+  @keyframes step-back { from { opacity: .9; } to { opacity: .16; } }
+  @keyframes step-up { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 900px) { .speak-split > :first-child { margin-bottom: 30px; } }
+.talks { display: grid; gap: 40px; }
+.book-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--rc-gap); align-items: start; margin-top: 48px; }
+.book-two h3 { font-family: var(--font-sans); font-weight: 640; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -.035em; margin: 0; color: inherit; }
+.book-two__cft { background: #101731; color: #C8CBDA; padding: clamp(28px, 3vw, 44px); }
+.book-two__cft h3, .book-two__cft a:not([data-variant]) { color: #fff; }
+.book-two__cft a:not([data-variant]) { text-decoration: underline; text-underline-offset: 4px; }
+.book-two__cft a[data-variant='secondary'] { color: #fff; border-color: rgba(255, 255, 255, .75); }
+.book-two__cft a[data-variant='secondary']:hover { background: #fff; color: #101731; }
+.book-two__cft a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 900px) { .book-two { grid-template-columns: minmax(0, 1fr); } }
