@@ -136,7 +136,7 @@ export default function AboutPage() {
                 <PlaceholderImage
                   aspect="3/4"
                   colorKey="tech"
-                  src="/images/people/lucas.jpg"
+                  src="/images/people/lucas-vandenberg.jpg"
                   label="Portrait, Lucas Vandenberg"
                   className="rounded-[12px]"
                   alt="Lucas Vandenberg, Founding Principal of Fifty & Five"

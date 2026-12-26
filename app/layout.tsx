@@ -107,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     description:
                       `Founder of Fifty & Five (${FACTS.founded}). Built the first marketing department at Southern Wine & Spirits in 2007. Has led marketing and social strategy for ${FACTS.brandsManaged}+ brands across five continents, including Microsoft, Kendall-Jackson, Enterprise Holdings, and Blaze Pizza.`,
                     url: 'https://fiftyandfive.com/about',
-                    image: 'https://fiftyandfive.com/images/people/lucas.jpg',
+                    image: 'https://fiftyandfive.com/images/people/lucas-vandenberg.jpg',
                     worksFor: { '@id': 'https://fiftyandfive.com/#organization' },
                     // The board seat is his, per the page copy, not the company's.
                     memberOf: {
