@@ -81,6 +81,7 @@ function buildInternalEmail(
   source: LeadSource | null = null,
   referredBy = '',
   screen: ScreenResult | null = null,
+  speaking = false,
 ) {
   const screenBlock =
     screen && screen.flagged
@@ -92,15 +93,15 @@ function buildInternalEmail(
   return `
     <div style="font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;line-height:1.6;color:#111">
       ${screenBlock}
-      <h2 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:400">New inquiry via fiftyandfive.com</h2>
-      <p><strong>Heard about us:</strong> ${esc(leadSourceLabel(source))}${referredBy ? ` (referred by ${esc(referredBy)})` : ''}</p>
+      <h2 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:400">${speaking ? 'Speaking request' : 'New inquiry'} via fiftyandfive.com</h2>
+      ${speaking ? '' : `<p><strong>Heard about us:</strong> ${esc(leadSourceLabel(source))}${referredBy ? ` (referred by ${esc(referredBy)})` : ''}</p>`}
       <p><strong>Name:</strong> ${esc(name)}</p>
       <p><strong>Email:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a></p>
       ${company ? `<p><strong>Company:</strong> ${esc(company)}</p>` : ''}
       ${budget ? `<p><strong>Monthly Budget:</strong> ${esc(budget)}</p>` : ''}
       ${
         message
-          ? `<p><strong>Looking for:</strong></p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid ${BRAND};background:#f7f7f5">${esc(message).replace(/\n/g, '<br/>')}</blockquote>`
+          ? `<p><strong>${speaking ? 'The event' : 'Looking for'}:</strong></p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid ${BRAND};background:#f7f7f5">${esc(message).replace(/\n/g, '<br/>')}</blockquote>`
           : ''
       }
       ${buildConsentBlock(phone, consent)}
@@ -129,6 +130,30 @@ function buildContactAutoReply(name: string) {
           Book a 30-min call →
         </a>
       </div>
+      <p style="margin:24px 0 0;font-size:14px;color:#888;line-height:1.5">
+        Talk soon,<br/>
+        <strong style="color:#444">Lucas Vandenberg</strong><br/>
+        Founding Principal, Fifty &amp; Five
+      </p>
+    </div>
+  `);
+}
+
+function buildSpeakingAutoReply(name: string) {
+  return wrapEmail(`
+    <div style="padding:24px 0 0">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:${BRAND};font-weight:600">
+        Fifty &amp; Five
+      </div>
+      <h1 style="margin:12px 0 0;font-family:Georgia,serif;font-size:28px;font-weight:400;color:#111;line-height:1.2">
+        Thanks for thinking of me, ${esc(name.split(' ')[0])}.
+      </h1>
+      <p style="margin:16px 0 0;font-size:16px;color:#444;line-height:1.65">
+        Your event details came through. I'll get back to you about the date, the fit and the fee.
+      </p>
+      <p style="margin:16px 0 0;font-size:16px;color:#444;line-height:1.65">
+        If it's easier to talk it through first, <a href="https://calendly.com/lucasv/30-minute-intro-call" style="color:${BRAND}">pick a time for a 30 minute call</a>.
+      </p>
       <p style="margin:24px 0 0;font-size:14px;color:#888;line-height:1.5">
         Talk soon,<br/>
         <strong style="color:#444">Lucas Vandenberg</strong><br/>
@@ -270,6 +295,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, delivered: false });
   }
 
+  const speaking = body.kind === 'speaking';
   const resend = new Resend(apiKey);
   const isAuditRequest = message.includes('5-minute social media audit checklist');
 
@@ -293,8 +319,8 @@ export async function POST(req: Request) {
       from,
       to,
       replyTo: email,
-      subject: `${screen?.flagged ? '[Screened] ' : ''}${body.kind === 'speaking' ? 'Speaking request' : 'New inquiry'}, ${name}${company ? ` (${company})` : ''}${budget ? ` · ${budget}` : ''}`,
-      html: buildInternalEmail(name, email, company, budget, message, phone, consent, source, referredBy, screen),
+      subject: `${screen?.flagged ? '[Screened] ' : ''}${speaking ? 'Speaking request' : 'New inquiry'}, ${name}${company ? ` (${company})` : ''}${budget ? ` · ${budget}` : ''}`,
+      html: buildInternalEmail(name, email, company, budget, message, phone, consent, source, referredBy, screen, speaking),
     });
 
     if (isAuditRequest) {
@@ -310,8 +336,8 @@ export async function POST(req: Request) {
         from,
         to: email,
         replyTo: to,
-        subject: `Thanks for reaching out | Fifty & Five`,
-        html: buildContactAutoReply(name),
+        subject: speaking ? 'Your speaking request | Fifty & Five' : 'Thanks for reaching out | Fifty & Five',
+        html: speaking ? buildSpeakingAutoReply(name) : buildContactAutoReply(name),
       });
     }
 

@@ -9,7 +9,7 @@ import { FACTS } from '@/lib/site-facts';
 const URL = 'https://fiftyandfive.com/speaking';
 const CFT = 'https://cftalent.com/speakers/lucas-vandenberg';
 const TITLE = 'Keynote Speaker: AI, Marketing & Teams';
-const DESCRIPTION = `Hire Lucas Vandenberg as a keynote speaker on AI, social media and marketing teams. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged} brands. Book directly or through Central Florida Talent.`;
+const DESCRIPTION = `Hire Lucas Vandenberg as a keynote speaker on AI, social media and marketing teams. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. Book directly or through Central Florida Talent.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -60,7 +60,7 @@ const TAKEAWAYS = [
 ];
 
 const FITS = [
-  ['Annual conferences', `Marketing and brand conferences that want ${FACTS.yearsOperating} years of what has worked across ${FACTS.brandsManaged} brands.`],
+  ['Annual conferences', `Marketing and brand conferences that want ${FACTS.yearsOperating} years of what has worked across ${FACTS.brandsManaged}+ brands.`],
   ['Association meetings', 'Chambers, main street groups, wine and spirits groups, and business associations.'],
   ['Sales kickoffs', 'Brand and franchise kickoffs where field teams need one clear plan for social.'],
   ['Leadership retreats', 'How to restructure marketing so it touches every part of the business.'],
@@ -139,14 +139,14 @@ export default function SpeakingPage() {
             </svg>
             <figcaption>
               <b>From 22 to 1</b>
-              22 people at the peak. Then one senior lead, AI, and a curated bench of specialists.
+              22 people at the peak. Then senior judgment, AI, and a curated bench of specialists.
             </figcaption>
           </figure>
         }
       >
         <p className="text-body-lg">
           Keynotes and working sessions on AI, marketing, and building a team where every person knows their lane.{' '}
-          {FACTS.yearsOperating} years and {FACTS.brandsManaged} brands of real programs behind them.
+          {FACTS.yearsOperating} years and {FACTS.brandsManaged}+ brands of real programs behind them.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <MagneticButton href="#book" variant="primary" size="large" trackName="Speaking Hero CTA">
@@ -170,7 +170,7 @@ export default function SpeakingPage() {
               difference.
             </p>
             <h3 className="mt-10 font-serif text-[22px] leading-[1.2] text-text-primary">What your audience leaves with</h3>
-            <ul className="mt-4 space-y-3 text-body-lg text-text-secondary">
+            <ul className="mt-4 space-y-3 text-body-lg text-text-secondary font-[Georgia,serif]">
               {TAKEAWAYS.map((t) => (
                 <li key={t} className="flex gap-3 items-start">
                   <span className="mt-[0.6em] w-1.5 h-1.5 bg-accent shrink-0 rotate-45" aria-hidden />
@@ -260,7 +260,7 @@ export default function SpeakingPage() {
         </div>
       </section>
 
-      <section className="container-edge split speak-split pt-16 md:pt-24 pb-10">
+      <section className="container-edge split speak-split pt-16 md:pt-24 pb-16 md:pb-24">
         <div>
           <h2 className="font-serif text-h2 tracking-[-0.02em]">Before you book</h2>
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MagneticButton } from './MagneticButton';
 import { trackEvent, gtagEvent } from '@/components/layout/Analytics';
 
@@ -25,10 +25,19 @@ const label = 'font-mono text-caption uppercase text-text-secondary tracking-[0.
 /** Event requests that come straight to Fifty & Five. Sent through /api/contact. */
 export function SpeakingForm({ talks }: { talks: string[] }) {
   const [state, setState] = useState<State>('idle');
+  const done = useRef<HTMLDivElement>(null);
+  const sending = useRef(false);
+
+  // The short message replaces a tall form, so bring it into view and read it out.
+  useEffect(() => {
+    if (state !== 'success') return;
+    done.current?.focus({ preventScroll: true });
+    done.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [state]);
 
   if (state === 'success') {
     return (
-      <div role="status">
+      <div ref={done} role="status" tabIndex={-1} className="outline-none">
         <h3 className="font-serif text-[32px] leading-[1.1] tracking-[-0.02em]">Request received.</h3>
         <p className="mt-3 text-body-lg text-text-secondary">You will hear back about the date, the fit and the fee.</p>
       </div>
@@ -37,11 +46,28 @@ export function SpeakingForm({ talks }: { talks: string[] }) {
 
   return (
     <form
+      method="post"
+      // Safari puts the first missed field under the fixed header. Center it instead.
+      onInvalidCapture={(e) => {
+        const input = e.target as HTMLElement;
+        if (e.currentTarget.querySelector(':invalid') !== input) return;
+        requestAnimationFrame(() => input.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      }}
       className="grid grid-cols-1 sm:grid-cols-2 gap-5"
       onSubmit={async (e) => {
         e.preventDefault();
-        const fd = new FormData(e.currentTarget);
+        if (sending.current) return;
+        const form = e.currentTarget;
+        const fd = new FormData(form);
         const v = (k: string) => String(fd.get(k) || '').trim();
+        const blank = ['name', 'date', 'city'].find((k) => !v(k));
+        if (blank) {
+          const input = form.elements.namedItem(blank) as HTMLInputElement;
+          input.value = '';
+          form.reportValidity();
+          return;
+        }
+        sending.current = true;
         setState('submitting');
         const details = [
           ['Event type', v('eventType')],
@@ -76,6 +102,8 @@ export function SpeakingForm({ talks }: { talks: string[] }) {
           setState('success');
         } catch {
           setState('error');
+        } finally {
+          sending.current = false;
         }
       }}
     >
@@ -128,6 +156,9 @@ export function SpeakingForm({ talks }: { talks: string[] }) {
       <div aria-hidden className="hidden">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
+      <noscript>
+        <p className="sm:col-span-2 text-body">This form needs JavaScript. Email hello@fiftyandfive.com instead.</p>
+      </noscript>
       <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
         <MagneticButton type="submit" variant="primary" size="large">
           {state === 'submitting' ? 'Sending' : 'Check availability'}
