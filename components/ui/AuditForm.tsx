@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { trackEvent, gtagEvent } from '@/components/layout/Analytics';
 
 const inputClass =
-  'w-full bg-transparent border border-glass-border rounded-full px-5 py-3 text-[15px] text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors';
+  'w-full bg-transparent border border-glass-border rounded-full px-5 py-3 text-[16px] text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors';
 
 export function AuditForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -76,7 +76,7 @@ export function AuditForm() {
         aria-label="Your biggest marketing frustration"
         rows={4}
         placeholder="What's your biggest marketing frustration?"
-        className="w-full bg-transparent border border-glass-border px-5 py-4 text-[15px] text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors resize-y"
+        className="w-full bg-transparent border border-glass-border px-5 py-4 text-[16px] text-text-primary placeholder:text-text-tertiary focus:border-accent transition-colors resize-y"
         style={{ borderRadius: 24 }}
       />
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">

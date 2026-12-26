@@ -205,17 +205,17 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
             {GALLERY[cs.slug] && <WorkGallery keys={GALLERY[cs.slug]} />}
 
-            <Section label="01, The Challenge" title="What the brand needed.">
+            <Section label="The challenge" title="What the brand needed.">
               {cs.challenge}
             </Section>
 
-            <Section label="02, The Approach" title="What Fifty & Five did.">
+            <Section label="The approach" title="What Fifty & Five did.">
               {cs.approach}
             </Section>
 
             <PullQuote>{cs.tagline}</PullQuote>
 
-            <Section label="03, The Outcome" title="What actually happened.">
+            <Section label="The outcome" title="What actually happened.">
               {cs.outcome}
             </Section>
 

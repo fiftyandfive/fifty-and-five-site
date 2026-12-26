@@ -162,9 +162,6 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
             {v.expertise.map((p, i) => (
               <SimpleReveal key={i} delay={i * 0.08}>
                 <div className="glass rounded-glass p-6">
-                  <div className="font-mono text-caption uppercase text-accent tracking-[0.12em] mb-3">
-                    {String(i + 1).padStart(2, '0')}
-                  </div>
                   <p className="text-body-lg text-text-secondary leading-[1.75]" dangerouslySetInnerHTML={{ __html: p }} />
                 </div>
               </SimpleReveal>
@@ -189,8 +186,8 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
                       style={{ background: VERTICAL_COLOR_HEX[cs.verticalColor] ?? '#C41E3A' }}
                       aria-hidden
                     />
-                    <div className="flex-1 flex flex-col p-6">
-                      <div className="flex items-center justify-between gap-4">
+                    <div className="flex-1 min-w-0 flex flex-col p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
                         <DurationBadge>{cs.durationBadge}</DurationBadge>
                       </div>

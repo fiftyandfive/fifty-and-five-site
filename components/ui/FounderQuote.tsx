@@ -13,9 +13,11 @@ export function FounderQuote({ lines, tone = 'navy' }: Props) {
           <blockquote>
             {lines.map((l, i) => (
               <p key={i}>
-                {i === 0 && <>&ldquo;</>}
+                <span className={i === 0 ? 'ink' : undefined}>
+                  {i === 0 && <>&ldquo;</>}
                 {l}
                 {i === lines.length - 1 && <>&rdquo;</>}
+                </span>
               </p>
             ))}
           </blockquote>

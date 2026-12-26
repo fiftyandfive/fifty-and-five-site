@@ -21,9 +21,9 @@ export function CalendlyEmbed() {
 
   return (
     <div className="glass rounded-glass p-8 md:p-10">
-      <h3 className="font-serif text-[32px] leading-[1.1] tracking-[-0.02em]">
+      <h2 className="font-serif text-[32px] leading-[1.1] tracking-[-0.02em]">
         Book a 30-minute intro call.
-      </h3>
+      </h2>
       <p className="mt-3 text-body text-text-secondary">
         Same-day response. Paid pilot within 14 days of contract.
       </p>

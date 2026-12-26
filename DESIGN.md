@@ -15,7 +15,7 @@
 - `.band`, `.split`, `.rows`, `.doors`, `WorkStrip layout`: lead, trio, duo, wide.
 
 ## Motion
-The receipt prints once when it comes into view. Nothing else on inner pages moves. With reduced motion or no script it is simply there.
+The signature: the receipt prints once when it comes into view. Under it, three quiet moves: client photos settle as they arrive, Lucas's line inks in as you scroll, and the door you point at on Ways to Work opens a little. No library, no autoplay, nothing pinned on inner pages. Reduced motion, no script or an older browser gets the finished page.
 
 ## Never
 - The logo on a cardinal ground (its ampersand is cardinal). The bar stays bone.

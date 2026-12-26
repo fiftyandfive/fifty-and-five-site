@@ -149,7 +149,7 @@ export default function ServicesPage() {
               </Link>
               <div>
                 <div className="font-mono text-caption uppercase text-accent tracking-[0.12em]">{s.tag}</div>
-                <h3>{s.title}</h3>
+                <h2>{s.title}</h2>
                 <p className="mt-6 text-body-lg text-text-secondary leading-[1.65]">{s.body}</p>
                 <p className="mt-5 text-body text-text-tertiary leading-[1.6]">{s.meta}</p>
               </div>

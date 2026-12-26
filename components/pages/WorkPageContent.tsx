@@ -99,9 +99,9 @@ export function WorkPageContent() {
                           <VerticalPill label={cs.verticalLabel} colorKey={cs.verticalColor} />
                           <DurationBadge>{cs.durationBadge}</DurationBadge>
                         </div>
-                        <h3 className="mt-7 font-serif text-[28px] leading-[1.1] tracking-[-0.02em]">
+                        <h2 className="mt-7 font-serif text-[28px] leading-[1.1] tracking-[-0.02em]">
                           {cs.client}
-                        </h3>
+                        </h2>
                         <p className="mt-3 text-body text-text-secondary flex-1">{cs.tagline}</p>
                         <div className="mt-6 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                           View Case Study

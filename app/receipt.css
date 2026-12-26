@@ -122,7 +122,7 @@ main .receipt p.receipt__total { display: flex; justify-content: space-between; 
 .rows > * { display: grid; grid-template-columns: 1fr 1fr; gap: var(--rc-gap); align-items: center; }
 .rows > :nth-child(even) .rows__img { order: 2; }
 .rows__img { position: relative; aspect-ratio: 7 / 5; overflow: hidden; background: #F1EFE4; }
-.rows h3 { font-family: var(--font-sans); font-weight: 640; font-size: clamp(32px, 3.9vw, 56px); line-height: 1; letter-spacing: -.048em; margin: 10px 0 0; text-wrap: balance; }
+.rows h2 { font-family: var(--font-sans); font-weight: 640; font-size: clamp(32px, 3.9vw, 56px); line-height: 1; letter-spacing: -.048em; margin: 10px 0 0; text-wrap: balance; }
 .doors { display: grid; grid-template-columns: repeat(3, 1fr); }
 .doors a { display: flex; flex-direction: column; min-height: clamp(380px, 40vw, 560px); padding: clamp(28px, 3.2vw, 48px); transition: background-color .25s ease; }
 .doors a.tone--paper:hover { background: #E7E4D5; } .doors a.tone--navy:hover { background: #1B2548; } .doors a.tone--cardinal:hover { background: #A81830; }
@@ -206,3 +206,34 @@ body > header, header.fixed { background: #FFFEF7 !important; backdrop-filter: n
 .local-clients > .receipt { grid-column: 2; grid-row: 1 / span 2; }
 .local-clients > :last-child { grid-column: 1; }
 @media (max-width: 900px) { .local-clients { grid-template-columns: minmax(0, 1fr); } .local-clients > .receipt { grid-column: 1; grid-row: auto; justify-self: center; } }
+
+/* ── Reading width: about 70 characters, wherever running text sits ── */
+:where(#main :is(p, li, dd):not(.receipt *)) { max-width: 68ch; }
+#main :is(p, li, dd):is(.max-w-3xl, .max-w-4xl, .max-w-5xl) { max-width: 68ch; }
+#main .text-center :is(p, li), #main .page-hero--center p { margin-inline: auto; }
+:where(footer p) { max-width: 90ch; }
+input, textarea, select, button, a { touch-action: manipulation; }
+
+/* ── Motion ──
+   Three quiet moves, all tied to the visitor's own scroll or pointer, transform and colour only.
+   Browsers without scroll timelines, and anyone who asks for less motion, get the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Client photos settle as they arrive, the same move as the homepage tiles. */
+    .rows__img img, .ph-photo img, .ev-strip--trio .ev-shot__img img, .ev-strip--duo .ev-shot__img img { animation: photo-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    .page-hero .ph-photo img { animation-timeline: scroll(root); animation-name: photo-drift; animation-range: 0 90vh; }
+    /* Lucas's line inks in at reading pace. */
+    .said blockquote p:first-child { view-timeline: --ink block; }
+    .said .ink { background: linear-gradient(90deg, currentColor 50%, color-mix(in srgb, currentColor 58%, transparent) 50%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ink-in linear both; animation-timeline: --ink; animation-range: entry 60% cover 42%; }
+  }
+  @keyframes photo-settle { from { transform: scale(1.12); } to { transform: none; } }
+  @keyframes photo-drift { from { transform: none; } to { transform: scale(1.08); } }
+  @keyframes ink-in { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  /* The door you point at opens a little. */
+  @media (hover: hover) and (min-width: 901px) {
+    .doors { grid-template-columns: 1fr 1fr 1fr; transition: grid-template-columns .5s cubic-bezier(.2, .7, .1, 1); }
+    .doors:has(a:nth-child(1):is(:hover, :focus-visible)) { grid-template-columns: 1.22fr 1fr 1fr; }
+    .doors:has(a:nth-child(2):is(:hover, :focus-visible)) { grid-template-columns: 1fr 1.22fr 1fr; }
+    .doors:has(a:nth-child(3):is(:hover, :focus-visible)) { grid-template-columns: 1fr 1fr 1.22fr; }
+  }
+}

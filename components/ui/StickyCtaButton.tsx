@@ -9,11 +9,19 @@ export function StickyCtaButton() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let last = window.scrollY;
+    let up = false;
     const onScroll = () => {
       const y = window.scrollY;
+      if (Math.abs(y - last) > 6) {
+        up = y < last;
+        last = y;
+      }
+      // On a phone it would sit on the text being read, so it waits for a scroll back up.
+      const phone = window.innerWidth < 768;
       const atBottom =
         window.innerHeight + y >= document.documentElement.scrollHeight - 600;
-      setVisible(y > 600 && !atBottom);
+      setVisible(y > 600 && !atBottom && (!phone || up));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

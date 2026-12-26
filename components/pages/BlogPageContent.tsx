@@ -123,13 +123,13 @@ export function BlogPageContent() {
                 <span
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full"
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: 600,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
                     background: `${CATEGORY_COLORS[featured.category] ?? '#C41E3A'}22`,
                     border: `1px solid ${CATEGORY_COLORS[featured.category] ?? '#C41E3A'}44`,
-                    color: CATEGORY_COLORS[featured.category] ?? 'var(--color-accent-light)',
+                    color: 'var(--color-text-primary)',
                   }}
                 >
                   {featured.category}
@@ -188,18 +188,18 @@ export function BlogPageContent() {
                     <span
                       className="inline-block rounded-full px-2.5 py-0.5"
                       style={{
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: 600,
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
                         background: `${color}18`,
-                        color: color === '#C41E3A' ? 'var(--color-accent-light)' : color,
+                        color: 'var(--color-text-primary)',
                         border: `1px solid ${color}33`,
                       }}
                     >
                       {post.category}
                     </span>
-                    <span style={{ fontSize: 11, color: 'var(--color-text-tertiary)' }}>
+                    <span style={{ fontSize: 13, color: 'var(--color-text-tertiary)' }}>
                       {post.minutesToRead} min
                     </span>
                   </div>
@@ -217,17 +217,17 @@ export function BlogPageContent() {
                     {post.title}
                   </h2>
 
-                  <p className="mt-2 line-clamp-2" style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--color-text-tertiary)' }}>
+                  <p className="mt-2 line-clamp-2" style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--color-text-tertiary)' }}>
                     {post.excerpt}
                   </p>
 
                   <div
                     className="mt-4 pt-4 flex items-center justify-between"
-                    style={{ borderTop: '1px solid var(--glass-border)', fontSize: 11, color: 'var(--color-text-tertiary)' }}
+                    style={{ borderTop: '1px solid var(--glass-border)', fontSize: 13, color: 'var(--color-text-tertiary)' }}
                   >
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <span
-                      className="transition-colors group-hover:text-accent-light"
+                      className="transition-colors group-hover:text-accent"
                       style={{ color: 'var(--color-accent)' }}
                     >
                       Read
