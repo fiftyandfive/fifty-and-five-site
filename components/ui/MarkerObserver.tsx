@@ -43,6 +43,7 @@ export function MarkerObserver() {
 
   useEffect(() => {
     let io: IntersectionObserver | null = null;
+    let ro: IntersectionObserver | null = null;
     const timer = window.setTimeout(() => {
       const main = document.querySelector('main');
       if (!main) return;
@@ -56,8 +57,9 @@ export function MarkerObserver() {
         main.querySelectorAll(BLOCKS).forEach((el) => markBlock(el, seen));
       }
       const marks = Array.from(main.querySelectorAll<HTMLElement>('mark.hl, .stat-fig'));
+      const receipts = Array.from(main.querySelectorAll<HTMLElement>('[data-receipt]'));
       if (!('IntersectionObserver' in window)) {
-        marks.forEach((el) => el.classList.add('is-in'));
+        [...marks, ...receipts].forEach((el) => el.classList.add('is-in'));
         return;
       }
       io = new IntersectionObserver(
@@ -75,10 +77,21 @@ export function MarkerObserver() {
         { threshold: 0.9, rootMargin: '0px 0px -6% 0px' },
       );
       marks.forEach((el) => io?.observe(el));
+      // A receipt is taller than most screens and starts clipped, so watch the space it sits in.
+      ro = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          receipts.filter((r) => r.parentElement === e.target).forEach((r) => r.classList.add('is-in'));
+          ro?.unobserve(e.target);
+        }),
+        { threshold: 0.08 },
+      );
+      new Set(receipts.map((r) => r.parentElement).filter(Boolean)).forEach((el) => ro?.observe(el as Element));
     }, 350);
     return () => {
       window.clearTimeout(timer);
       io?.disconnect();
+      ro?.disconnect();
     };
   }, [pathname]);
 

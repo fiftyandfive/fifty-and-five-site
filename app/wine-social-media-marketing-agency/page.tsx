@@ -1,3 +1,6 @@
+import { WORK } from '@/lib/data/workImages';
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import Link from 'next/link';
 import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSection';
 import type { Metadata } from 'next';
@@ -303,16 +306,9 @@ export default function WineSocialMediaLandingPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Wine &amp; Spirits &middot; senior-led since 2008
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text={'Wine & Spirits Marketing Agency'}
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-5xl"
-          stagger={0.03}
-        />
+      <PageHero tone="navy" layout="half" size="md" photo={WORK.m3} label={<>Wine &amp; Spirits &middot; senior-led since 2008</>}
+        title={'Wine & Spirits Marketing Agency'}
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             A wine marketing agency plans and runs the marketing a wine or spirits brand cannot
@@ -331,17 +327,19 @@ export default function WineSocialMediaLandingPage() {
         <SimpleReveal delay={0.4}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <MagneticButton href="/contact" variant="primary" size="large" trackName="Wine Hero CTA">
-              Start a conversation &rarr;
+              Start a conversation
             </MagneticButton>
             <MagneticButton href="/verticals/wine-spirits" variant="secondary" size="large" trackName="Wine CTA See Portfolio">
               See the portfolio
             </MagneticButton>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Roster */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="band tone tone--paper">
+        <div className="band__in band__grid">
+        <div>
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Client roster
@@ -350,13 +348,6 @@ export default function WineSocialMediaLandingPage() {
             Wine, spirits, and the distributors behind them.
           </h2>
         </div>
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CLIENTS.map((c) => (
-            <GlassCard key={c} className="p-6">
-              <div className="font-serif text-[20px] leading-[1.15] text-text-primary">{c}</div>
-            </GlassCard>
-          ))}
-        </div>
         <p className="mt-8 max-w-2xl text-body text-text-secondary leading-[1.6]">
           Full write-ups on <Link href="/work/kendall-jackson" className="text-accent hover:text-accent-light underline underline-offset-2">Kendall-Jackson</Link> and{' '}
           <Link href="/work/mezzacorona" className="text-accent hover:text-accent-light underline underline-offset-2">Mezzacorona</Link>, or the full portfolio on our{' '}
@@ -364,9 +355,17 @@ export default function WineSocialMediaLandingPage() {
           Bringing an imported label to the US? See{' '}
           <Link href="/wine-us-market-entry" className="text-accent hover:text-accent-light underline underline-offset-2">US market entry for imported wine and spirits</Link>.
         </p>
+        </div>
+          <Receipt
+            title="The wine list"
+            groups={[CLIENTS.map((c) => ({ item: c }))]}
+            total={{ item: 'SERVED', amount: '34+ brands' }}
+            footer="Since 2008."
+          />
+        </div>
       </section>
 
-      <WorkStrip set="wine-1" />
+      <WorkStrip set="wine-1" layout="duo" />
       {/* Why it works */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -397,7 +396,7 @@ export default function WineSocialMediaLandingPage() {
 
       <WorkStrip set="wine-2" flip />
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

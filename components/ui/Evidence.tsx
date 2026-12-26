@@ -30,7 +30,7 @@ function Shot({ item, sizes, link = true }: { item: WorkImage; sizes: string; li
 }
 
 /** Three pieces of real client work, one leading, set between sections of a text page. */
-export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set: string; flip?: boolean; label?: string }) {
+export function WorkStrip({ set, flip = false, label = 'Selected work', layout = 'lead' }: { set: string; flip?: boolean; label?: string; layout?: 'lead' | 'trio' | 'duo' | 'wide' }) {
   const keys = STRIPS[set];
   if (!keys) return null; // no images set aside for this page: show nothing rather than repeat
   const [lead, a, b] = keys.map((k) => WORK[k] as WorkImage);
@@ -39,6 +39,19 @@ export function WorkStrip({ set, flip = false, label = 'Selected work' }: { set:
       <section className="ev-strip-wrap container-edge" aria-label={label} data-nohl>
         <div className="ev-strip ev-strip--single">
           <Shot item={lead} sizes="(max-width: 760px) 100vw, 860px" />
+        </div>
+      </section>
+    );
+  }
+  if (layout !== 'lead') {
+    // wide: one picture across the page. duo: two equal squares. trio: three equal uprights.
+    const items = (layout === 'wide' ? [lead] : layout === 'duo' ? [a, b ?? lead] : [lead, a, b]).filter(Boolean);
+    return (
+      <section className="ev-strip-wrap container-edge" aria-label={label} data-nohl>
+        <div className={`ev-strip ev-strip--${layout}`}>
+          {items.map((item) => (
+            <Shot key={item.src} item={item} sizes={layout === 'wide' ? '(max-width: 1280px) 100vw, 1152px' : '(max-width: 760px) 100vw, 560px'} />
+          ))}
         </div>
       </section>
     );

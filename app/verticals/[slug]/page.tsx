@@ -1,3 +1,5 @@
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -131,55 +133,16 @@ export default function VerticalPage({ params }: { params: { slug: string } }) {
       />
 
       {/* Hero */}
-      <section
-        className="relative overflow-hidden pt-36 md:pt-44 pb-16 md:pb-20"
-        style={{
-          background: `linear-gradient(180deg, ${hex}22 0%, ${hex}08 40%, var(--color-bg-primary) 100%)`,
-        }}
+      <PageHero
+        tone={(['navy', 'paper', 'cardinal'] as const)[VERTICALS.findIndex((x) => x.slug === v.slug) % 3]}
+        layout="split"
+        size="md"
+        label={v.shortLabel}
+        title={v.headline}
+        aside={<Receipt first title="Selected clients" groups={[v.clients.map((c) => ({ item: c }))]} footer="Since 2008." />}
       >
-        <div
-          aria-hidden
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(ellipse at 80% -20%, ${hex}55 0%, transparent 50%)`,
-            filter: 'blur(60px)',
-          }}
-        />
-        <div className="relative container-edge">
-          <div
-            className="font-mono text-caption uppercase tracking-[0.15em]"
-            style={{ color: hex }}
-          >
-            {v.shortLabel}
-          </div>
-          <AnimatedHeadline
-            as="h1"
-            text={v.headline}
-            className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-            stagger={0.04}
-          />
-          <SimpleReveal delay={0.3}>
-            <p className="mt-6 text-body-lg text-text-secondary max-w-3xl">{v.subhead}</p>
-          </SimpleReveal>
-        </div>
-      </section>
-
-      {/* Selected Clients */}
-      <section className="container-edge py-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Selected clients
-        </div>
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          {v.clients.map((c) => (
-            <div
-              key={c}
-              className="glass rounded-glass px-4 py-5 font-serif text-[20px] leading-[1.1] tracking-[-0.015em] text-text-primary"
-            >
-              {c}
-            </div>
-          ))}
-        </div>
-      </section>
+        <p className="text-body-lg">{v.subhead}</p>
+      </PageHero>
 
       <WorkStrip set={`v-${v.slug}`} />
       {/* Expertise / Value Props */}

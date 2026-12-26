@@ -1,3 +1,4 @@
+import { heroSrcSet } from '@/lib/heroSrcSet';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -259,6 +260,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.heroImage}
+            srcSet={heroSrcSet(post.heroImage)}
+            sizes="100vw"
             alt={post.title}
             className="w-full h-full"
             style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -382,7 +385,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div className="relative z-10">
               <div
                 className="font-mono uppercase mb-4"
-                style={{ fontSize: 11, letterSpacing: '0.15em', color: 'var(--color-accent-light)' }}
+                style={{ fontSize: 11, letterSpacing: '0.15em', color: 'var(--color-accent)' }}
               >
                 Fifty &amp; Five
               </div>

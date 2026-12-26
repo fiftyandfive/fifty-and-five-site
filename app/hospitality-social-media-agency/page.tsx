@@ -1,3 +1,6 @@
+import { WORK } from '@/lib/data/workImages';
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -216,16 +219,9 @@ export default function HospitalityLandingPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Hospitality &amp; Tourism &middot; senior-led since 2008
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text={'Hotel & Resort Social Media Marketing'}
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-5xl"
-          stagger={0.03}
-        />
+      <PageHero tone="bone" layout="bleed" size="lg" photo={WORK.rw1} label={<>Hospitality &amp; Tourism &middot; senior-led since 2008</>}
+        title={'Hotel & Resort Social Media Marketing'}
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             Fifty &amp; Five is a hotel and resort social media agency based in Orlando. We have
@@ -238,17 +234,19 @@ export default function HospitalityLandingPage() {
         <SimpleReveal delay={0.4}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <MagneticButton href="/contact" variant="primary" size="large" trackName="Hospitality Hero CTA">
-              Start a conversation &rarr;
+              Start a conversation
             </MagneticButton>
             <MagneticButton href="/verticals/hospitality" variant="secondary" size="large" trackName="Hospitality CTA See Portfolio">
               See the portfolio
             </MagneticButton>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Roster */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="band tone tone--navy">
+        <div className="band__in band__grid">
+        <div>
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Client roster
@@ -256,13 +254,6 @@ export default function HospitalityLandingPage() {
           <h2 className="mt-4 font-serif text-h2 tracking-[-0.02em]">
             Resorts, attractions, and tourism boards.
           </h2>
-        </div>
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CLIENTS.map((c) => (
-            <GlassCard key={c} className="p-6">
-              <div className="font-serif text-[20px] leading-[1.15] text-text-primary">{c}</div>
-            </GlassCard>
-          ))}
         </div>
         <p className="mt-8 max-w-2xl text-body text-text-secondary leading-[1.6]">
           See the full write-ups on <Link href="/work/resorts-world" className="text-accent hover:text-accent-light underline underline-offset-2">Resorts World</Link> and the{' '}
@@ -275,9 +266,12 @@ export default function HospitalityLandingPage() {
           including with Solar Bears Orlando and Andretti Indoor Karting, on our page for{' '}
           <Link href="/orlando-social-media-agency" className="text-accent hover:text-accent-light underline underline-offset-2">Orlando hospitality and attraction clients</Link>.
         </p>
+        </div>
+          <Receipt title="Hospitality and tourism" groups={[CLIENTS.map((c) => ({ item: c }))]} footer="Senior-led since 2008." />
+        </div>
       </section>
 
-      <WorkStrip set="hospitality-1" />
+      <WorkStrip set="hospitality-1" layout="duo" />
       {/* Why it works */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -308,7 +302,7 @@ export default function HospitalityLandingPage() {
 
       <WorkStrip set="hospitality-2" flip />
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

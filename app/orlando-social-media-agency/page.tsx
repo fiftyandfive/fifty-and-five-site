@@ -1,3 +1,5 @@
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -241,13 +243,9 @@ export default function OrlandoLandingPage() {
 
       {/* HERO. A plain server-rendered H1: the animated headline component
           ships each word at opacity 0 until JavaScript runs. */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Based in Orlando, FL &middot; Serving Central Florida
-        </div>
-        <h1 className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl">
-          Social Media Marketing Agency in Orlando
-        </h1>
+      <PageHero tone="cardinal" layout="center" size="lg" label={<>Based in Orlando, FL &middot; Serving Central Florida</>}
+        title="Social Media Marketing Agency in Orlando"
+      >
         <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
           Fifty &amp; Five is a boutique, senior-led agency at 1001 N Orange Ave. Businesses in
           Orlando and across Central Florida hire us for social media strategy, day to day
@@ -257,7 +255,7 @@ export default function OrlandoLandingPage() {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <MagneticButton href="/contact" variant="primary" size="large" trackName="Orlando CTA, Let's Talk">
-            Book a working session &rarr;
+            Book a working session
           </MagneticButton>
           <MagneticButton href="#case-studies" variant="secondary" size="large" trackName="Orlando CTA, See the Work">
             See case studies
@@ -268,7 +266,7 @@ export default function OrlandoLandingPage() {
           ten year program for Blaze Pizza. Here, clients have included BODYBar SoDo, Solar Bears
           Orlando, and Andretti Indoor Karting.
         </p>
-      </section>
+      </PageHero>
 
       {/* SERVICES */}
       <section className="container-edge py-16 md:py-24">
@@ -296,7 +294,7 @@ export default function OrlandoLandingPage() {
         </p>
       </section>
 
-      <WorkStrip set="orlando-1" />
+      <WorkStrip set="orlando-1" layout="trio" />
       {/* SENIOR LEADERSHIP */}
       <section className="container-edge py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -325,7 +323,9 @@ export default function OrlandoLandingPage() {
       </section>
 
       {/* LOCAL WORK */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="band tone tone--paper">
+        <div className="band__in band__grid band__grid--top">
+        <div>
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Orlando and Central Florida
@@ -335,13 +335,6 @@ export default function OrlandoLandingPage() {
             Orlando and Central Florida clients have included:
           </p>
         </div>
-        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-4xl">
-          {LOCAL_CLIENTS.map((c) => (
-            <li key={c} className="glass rounded-glass px-5 py-4 font-serif text-[19px] leading-[1.2] text-text-primary">
-              {c}
-            </li>
-          ))}
-        </ul>
         <div className="mt-10 max-w-3xl space-y-6">
           <p className="text-body-lg text-text-secondary leading-[1.75]">
             The two local engagements with documented outcomes were website and search work, not
@@ -355,6 +348,14 @@ export default function OrlandoLandingPage() {
             Everything else on this page labelled national or international is exactly that. We
             would rather you know which experience is local before you hire us.
           </p>
+        </div>
+        </div>
+          <Receipt
+            address
+            title="Orlando and Central Florida"
+            groups={[LOCAL_CLIENTS.map((c) => ({ item: c }))]}
+            footer="Thank you, Central Florida."
+          />
         </div>
       </section>
 
@@ -387,7 +388,6 @@ export default function OrlandoLandingPage() {
         </p>
       </section>
 
-      <WorkStrip set="orlando-2" flip />
       {/* PROCESS + REPORTING */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -485,7 +485,7 @@ export default function OrlandoLandingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

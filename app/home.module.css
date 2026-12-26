@@ -34,7 +34,7 @@
 .tagline span { display: inline-block; }
 .tagline span:not(:last-child) { margin-right: 0.3em; }
 .tagline span:last-child { color: var(--cardinal); }
-.sub { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 21px); color: var(--charcoal); margin: 24px 0 0; }
+.sub { max-width: 23em; font-family: var(--serif); font-size: clamp(18px, 1.6vw, 21px); color: var(--charcoal); margin: 24px 0 0; }
 .ctas { display: flex; gap: 14px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
 .audit { font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
 .clutch { margin-top: 40px; }
@@ -133,9 +133,9 @@
 .stats div + div { padding-left: 32px; border-left: 1px solid var(--rule); }
 .stats b { display: block; font-size: clamp(44px, 5vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
 .stats span { display: block; margin-top: 10px; font-size: 15px; color: var(--dim); }
-.pattern { margin-top: 88px; max-width: 30em; }
-.pattern p { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
-.pattern p.after { font-size: 21px; color: var(--charcoal); margin-top: 18px; }
+.pattern { margin-top: 88px; }
+.pattern p { max-width: 24em; font-family: var(--sans); font-weight: 620; font-size: clamp(30px, 4.1vw, 56px); line-height: 1.08; letter-spacing: -0.04em; margin: 0; }
+.pattern p.after { font-family: var(--serif); font-weight: 400; letter-spacing: 0; line-height: 1.5; font-size: 21px; color: var(--charcoal); margin-top: 18px; }
 
 /* sections */
 .sec { padding: clamp(64px, 8vw, 104px) 0; }
@@ -293,3 +293,13 @@
 .close [data-variant='secondary'] { color: var(--paper); border-color: rgba(255, 254, 247, 0.7); }
 .close [data-variant='secondary']:hover { background: var(--paper); color: var(--navy); border-color: var(--paper); }
 .page .close a:focus-visible, .close :focus-visible { outline-color: #F2808F; }
+
+/* retention receipt */
+.moat > div > p { font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--charcoal); margin: 28px 0 0; max-width: 32em; }
+
+/* Lucas leads: portrait beside the CMO offer, straight after the hero */
+.cmoBand { background: var(--warm); margin-bottom: clamp(56px, 7vw, 96px); }
+.lead { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; margin-bottom: clamp(48px, 6vw, 80px); }
+.leadPhoto { position: relative; aspect-ratio: 1; overflow: hidden; background: #ddd; }
+.lead p { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--charcoal); margin: 24px 0 0; max-width: 32em; }
+@media (max-width: 900px) { .lead { grid-template-columns: 1fr; } }

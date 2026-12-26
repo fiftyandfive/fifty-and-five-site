@@ -1,5 +1,6 @@
 'use client';
 
+import { heroSrcSet } from '@/lib/heroSrcSet';
 import { useState } from 'react';
 import Link from 'next/link';
 import { BLOG_POSTS, BLOG_CATEGORIES } from '@/lib/data/blogPosts';
@@ -40,16 +41,15 @@ export function BlogPageContent() {
   return (
     <>
       {/* ── Page Header ─────────────────────────────────────────────────── */}
-      <section className="container-edge pt-36 md:pt-44 pb-14">
+      <section className="container-edge pt-14 md:pt-20 pb-14">
         <div
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 11, letterSpacing: '0.15em', color: 'var(--color-accent-light)' }}
+          style={{ fontSize: 14, letterSpacing: '0.12em', color: 'var(--color-accent)' }}
         >
           Insights &amp; Strategy
         </div>
         <h1
-          className="font-serif"
-          style={{ fontSize: 'clamp(40px, 6vw, 84px)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.0, maxWidth: 760 }}
+          className="page-hero__h1 page-hero__h1--lg"
         >
           The Fifty &amp; Five Blog
         </h1>
@@ -110,6 +110,8 @@ export function BlogPageContent() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={featured.heroImage}
+                srcSet={heroSrcSet(featured.heroImage)}
+                sizes="(max-width: 768px) 100vw, 580px"
                 alt={featured.title}
                 className="w-full h-full"
                 style={{ objectFit: 'cover', objectPosition: 'center' }}

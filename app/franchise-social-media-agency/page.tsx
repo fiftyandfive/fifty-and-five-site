@@ -1,3 +1,5 @@
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSection';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -293,19 +295,9 @@ export default function FranchisePage() {
       />
 
       {/* HERO */}
-      <section className="container-edge pt-32 pb-16 md:pt-40 md:pb-24">
-        <SimpleReveal>
-          <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.18em]">
-            Franchise &amp; multi-location brands · senior-led since 2008
-          </div>
-        </SimpleReveal>
-
-        <AnimatedHeadline
-          as="h1"
-          text={'Social media agency for\nfranchise brands.'}
-          className="mt-8 font-serif text-display text-text-primary max-w-5xl"
-          stagger={0.06}
-        />
+      <PageHero tone="navy" layout="center" size="xl" label={<>Franchise &amp; multi-location brands · senior-led since 2008</>}
+        title={'Social media agency for\nfranchise brands.'}
+      >
 
         <SimpleReveal delay={0.6}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl leading-[1.55]">
@@ -323,7 +315,7 @@ export default function FranchisePage() {
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-white glow-accent transition-colors hover:bg-accent-light"
             >
-              Talk to our founder about your franchise &rarr;
+              Talk to our founder about your franchise
             </a>
             <a
               href="/work"
@@ -333,10 +325,12 @@ export default function FranchisePage() {
             </a>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* FRANCHISE ROSTER */}
-      <section className="container-edge py-20 md:py-28">
+      <section className="band tone tone--paper">
+        <div className="band__in band__grid">
+        <div>
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Franchise roster
@@ -352,24 +346,16 @@ export default function FranchisePage() {
             point of accountability on every account.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {FRANCHISE_CLIENTS.map((c) => (
-            <GlassCard key={c.name} className="p-6">
-              <div className="font-serif text-[20px] leading-[1.15] text-text-primary">
-                {c.name}
-              </div>
-              <div className="mt-2 text-body text-text-secondary">
-                {c.detail}
-              </div>
-              <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.14em]">
-                {c.vertical}
-              </div>
-            </GlassCard>
-          ))}
+        </div>
+          <Receipt
+            title="Franchise and multi-location"
+            groups={[FRANCHISE_CLIENTS.map((c) => ({ item: c.name, note: `${c.detail} (${c.vertical})` }))]}
+            footer="One operating model."
+          />
         </div>
       </section>
 
-      <WorkStrip set="franchise-1" />
+      <WorkStrip set="franchise-1" layout="trio" />
       {/* WHY FRANCHISES CHOOSE US */}
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-3xl">
@@ -483,9 +469,9 @@ export default function FranchisePage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
-      <WorkStrip set="franchise-2" flip />
+      <WorkStrip set="franchise-2" layout="duo" />
       {/* FAQ */}
-      <section className="container-edge py-20 md:py-28">
+      <section className="container-edge split py-20 md:py-28">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

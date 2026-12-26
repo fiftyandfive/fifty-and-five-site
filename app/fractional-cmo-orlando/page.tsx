@@ -1,3 +1,4 @@
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -209,16 +210,10 @@ export default function FractionalCmoOrlandoPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Orlando, FL &middot; Fractional CMO
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="Lucas Vandenberg. Fractional CMO in Orlando."
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-          stagger={0.03}
-        />
+      <PageHero tone="paper" layout="half-left" size="md"
+        photo={{ src: '/images/people/lucas-vandenberg.jpg', alt: 'Lucas Vandenberg, fractional CMO in Orlando', pos: '50% 20%' }} label={<>Orlando, FL &middot; Fractional CMO</>}
+        title="Lucas Vandenberg. Fractional CMO in Orlando."
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             The fractional CMO in Orlando at Fifty &amp; Five is Lucas Vandenberg, the founder,
@@ -246,11 +241,11 @@ export default function FractionalCmoOrlandoPage() {
               size="large"
               trackName="Fractional CMO Orlando Hero CTA"
             >
-              Book a working session &rarr;
+              Book a working session
             </MagneticButton>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Track record */}
       <section className="container-edge py-16 md:py-24">
@@ -276,7 +271,7 @@ export default function FractionalCmoOrlandoPage() {
         </div>
       </section>
 
-      <WorkStrip set="cmo-orlando" />
+      <WorkStrip set="cmo-orlando" layout="duo" />
       {/* Local work */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -370,7 +365,7 @@ export default function FractionalCmoOrlandoPage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

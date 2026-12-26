@@ -1,3 +1,4 @@
+import { Receipt } from '@/components/ui/Receipt';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FACTS } from '@/lib/site-facts';
@@ -128,15 +129,15 @@ export default function HomePage() {
         <div className={`${s.wrap} ${s.heroGrid}`}>
           <div className={s.copy} data-hero-copy>
             <p className={s.kicker}>
-              Senior-led Social Media Marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
+              Fractional CMO and senior-led social media marketing since 2008. {FACTS.brandsManaged} brands, {FACTS.continents} continents. Based in Orlando.
             </p>
-            <h1 className={s.h1}>We&rsquo;ve run marketing for 222 brands. Yours gets the senior team.</h1>
+            <h1 className={s.h1}><span className="block">I&rsquo;ll lead your marketing.</span>{' '}<span className="block">My team runs the work.</span></h1>
             <p className={s.tagline} aria-hidden="true">
               <span>CMO strategy.</span>
               <span>Agency execution.</span>
               <span>ROI you can defend.</span>
             </p>
-            <p className={s.sub}>Lead the function, run the work, or both.</p>
+            <p className={s.sub}>Lucas Vandenberg, fractional CMO, with the agency behind him. Lead the function, run the work, or both.</p>
             <div className={s.ctas}>
               <MagneticButton href={SITE.calendly} variant="primary" size="large" trackName="Hero CTA — Run the numbers">
                 Run the numbers
@@ -193,6 +194,63 @@ export default function HomePage() {
         </div>
         <div className={s.runway} data-hero-runway aria-hidden="true" />
       </header>
+
+      {/* FRACTIONAL CMO */}
+      <section className={`${s.sec} ${s.cmoBand}`} id="fractional-cmo">
+        <div className={s.wrap}>
+          <div className={s.lead}>
+            <div className={s.leadPhoto}>
+              <Image
+                src="/images/people/lucas-vandenberg.jpg"
+                alt="Lucas Vandenberg, Founding Principal of Fifty & Five"
+                fill
+                sizes="(max-width: 900px) 100vw, 560px"
+                style={{ objectFit: 'cover', objectPosition: '50% 15%' }}
+              />
+            </div>
+            <div>
+              <h2 className={s.big}>Fractional CMO</h2>
+              <p>
+                Senior marketing leadership for owner-operators doing $1M to $20M. We run the function and own the number, backed by{' '}
+                {FACTS.brandsManaged}+ brands.
+              </p>
+              <p>
+                Lucas works inside your team. He finds what each person is good at, gets everyone clear on their lane, and
+                keeps it all moving toward one north star. When the plan needs more hands, the agency behind him runs the
+                execution.
+              </p>
+            </div>
+          </div>
+          <div className={s.cmoGrid}>
+            <div>
+              <ul className={s.menu}>
+                {CMO_MENU.map((m, i) => (
+                  <li key={i}><span>{m.when}</span>{m.what}</li>
+                ))}
+              </ul>
+              <div className={s.price}>
+                <div>
+                  <b>From $5,000/mo</b>
+                  <small>From $10,000/mo with your team led and execution scoped in writing. Month to month, 30 days notice.</small>
+                </div>
+                <Link className={s.btn} href="/fractional-cmo">See how it works</Link>
+              </div>
+            </div>
+            <div>
+              <Link className={s.case} href="/blog/we-made-their-ads-worse">
+                <b>We made their ads worse. Store revenue went up 156%.</b>
+                <p>A DTC apparel brand was underwater on every ad dollar. We fixed the revenue system instead of the ad account. Six weeks, same budget.</p>
+                <u>Read the case study</u>
+              </Link>
+              <Link className={s.case} href="/blog/landmark-contracting-website-rebuild-fractional-cmo">
+                <b>One lead in ten years. Four in the first two weeks.</b>
+                <p>A general contractor&rsquo;s decade-old site was the actual bottleneck, not ad spend or content volume. We rebuilt the site as the first move, and the results showed up in two weeks.</p>
+                <u>Read the case study</u>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* PROOF STRIP, STATS, POSITIONING */}
       <div className={s.wrap}>
@@ -269,21 +327,27 @@ export default function HomePage() {
       {/* THE MOAT + RECEIPTS */}
       <section className={`${s.sec} ${s.warm}`}>
         <div className={s.wrap}>
-          <div className={s.secHead}>
-            <h2 className={s.big}>Most of our clients stay three years or longer.</h2>
-            <p>
-              When we take a brand on, we don&rsquo;t show up for a quarter. We show up for a decade. Once we hold the brand voice,
-              the calendar cadence, the asset library, and the institutional memory of which campaigns worked and why, replacing
-              us costs the client 6 to 9 months of rebuild risk.
-            </p>
+          <div className={`band__grid ${s.moat}`}>
+            <div>
+              <h2 className={s.big}>Most of our clients stay three years or longer.</h2>
+              <p>
+                When we take a brand on, we don&rsquo;t show up for a quarter. We show up for a decade. Once we hold the brand voice,
+                the calendar cadence, the asset library, and the institutional memory of which campaigns worked and why, replacing
+                us costs the client 6 to 9 months of rebuild risk.
+              </p>
+            </div>
+            <Receipt
+              address
+              groups={[
+                [
+                  { item: 'Blaze Pizza', amount: '10 yrs', note: <>National restaurant program. Built and ran the social layer during Blaze&rsquo;s rise to one of the fastest-growing chains in U.S. history.</> },
+                  { item: 'Mezzacorona', amount: '10 yrs', note: 'Italian wine portfolio. ~1M followers added across the portfolio over a decade-long partnership.' },
+                  { item: 'Wine & Spirits Brands', amount: `${FACTS.wineSpiritsBrands} brands`, note: 'Across producers, distributors, and importers. The home vertical since 2008.' },
+                ],
+              ]}
+              footer="Thank you. Come again. Most clients do."
+            />
           </div>
-          <table className={s.table}>
-            <tbody>
-              <tr><td className={s.client}>Blaze Pizza</td><td className={s.dur}>10 yrs</td><td className={s.what}>National restaurant program. Built and ran the social layer during Blaze&rsquo;s rise to one of the fastest-growing chains in U.S. history.</td></tr>
-              <tr><td className={s.client}>Mezzacorona</td><td className={s.dur}>10 yrs</td><td className={s.what}>Italian wine portfolio. ~1M followers added across the portfolio over a decade-long partnership.</td></tr>
-              <tr><td className={s.client}>Wine &amp; Spirits Brands</td><td className={s.dur}>{FACTS.wineSpiritsBrands} brands</td><td className={s.what}>Across producers, distributors, and importers. The home vertical since 2008.</td></tr>
-            </tbody>
-          </table>
 
           <div className={s.voices}>
             {VOICES.map((v) => (
@@ -298,47 +362,6 @@ export default function HomePage() {
             ))}
           </div>
           <ClutchProof className={s.clutch} />
-        </div>
-      </section>
-
-      {/* FRACTIONAL CMO */}
-      <section className={s.sec} id="fractional-cmo">
-        <div className={s.wrap}>
-          <div className={s.secHead}>
-            <h2 className={s.big}>Fractional CMO</h2>
-            <p>
-              Senior marketing leadership for owner-operators doing $1M to $20M. We run the function and own the number, backed by{' '}
-              {FACTS.brandsManaged}+ brands.
-            </p>
-          </div>
-          <div className={s.cmoGrid}>
-            <div>
-              <ul className={s.menu}>
-                {CMO_MENU.map((m, i) => (
-                  <li key={i}><span>{m.when}</span>{m.what}</li>
-                ))}
-              </ul>
-              <div className={s.price}>
-                <div>
-                  <b>From $5,000/mo</b>
-                  <small>From $10,000/mo with your team led and execution scoped in writing. Month to month, 30 days notice.</small>
-                </div>
-                <Link className={s.btn} href="/fractional-cmo">See how it works</Link>
-              </div>
-            </div>
-            <div>
-              <Link className={s.case} href="/blog/we-made-their-ads-worse">
-                <b>We made their ads worse. Store revenue went up 156%.</b>
-                <p>A DTC apparel brand was underwater on every ad dollar. We fixed the revenue system instead of the ad account. Six weeks, same budget.</p>
-                <u>Read the case study</u>
-              </Link>
-              <Link className={s.case} href="/blog/landmark-contracting-website-rebuild-fractional-cmo">
-                <b>One lead in ten years. Four in the first two weeks.</b>
-                <p>A general contractor&rsquo;s decade-old site was the actual bottleneck, not ad spend or content volume. We rebuilt the site as the first move, and the results showed up in two weeks.</p>
-                <u>Read the case study</u>
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 

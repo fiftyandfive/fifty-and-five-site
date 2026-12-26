@@ -45,23 +45,23 @@ export const ROUTE_DEPS: Record<string, string[]> = {
 
 /** Last substantive content change per static route. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-23',
-  '/work': '2026-12-09',
-  '/services': '2026-12-09',
-  '/fractional-cmo': '2026-12-23',
-  '/ways-to-work': '2026-12-23',
-  '/audit': '2026-12-09',
-  '/about': '2026-12-09',
-  '/contact': '2026-12-23',
-  '/blog': '2026-12-21',
-  '/orlando-social-media-agency': '2026-12-09',
-  '/franchise-social-media-agency': '2026-12-09',
-  '/fractional-cmo-orlando': '2026-12-23',
-  '/social-media-marketing-agency-florida': '2026-12-23',
-  '/hospitality-social-media-agency': '2026-12-09',
-  '/wine-social-media-marketing-agency': '2026-12-09',
-  '/wine-us-market-entry': '2026-12-09',
-  '/press': '2026-12-09',
+  '/': '2026-12-26',
+  '/work': '2026-12-26',
+  '/services': '2026-12-26',
+  '/fractional-cmo': '2026-12-26',
+  '/ways-to-work': '2026-12-26',
+  '/audit': '2026-12-26',
+  '/about': '2026-12-26',
+  '/contact': '2026-12-26',
+  '/blog': '2026-12-26',
+  '/orlando-social-media-agency': '2026-12-26',
+  '/franchise-social-media-agency': '2026-12-26',
+  '/fractional-cmo-orlando': '2026-12-26',
+  '/social-media-marketing-agency-florida': '2026-12-26',
+  '/hospitality-social-media-agency': '2026-12-26',
+  '/wine-social-media-marketing-agency': '2026-12-26',
+  '/wine-us-market-entry': '2026-12-26',
+  '/press': '2026-12-26',
   '/audit-checklist': '2026-12-09',
   '/privacy': '2026-09-24',
   '/terms': '2026-09-24',
@@ -73,11 +73,11 @@ export const PAGE_UPDATED: Record<string, string> = {
  * matching OVERRIDES map when a single entry is edited on its own.
  */
 export const CASE_STUDY_DEPS = ['lib/data/caseStudies.ts', 'app/work/[slug]/page.tsx', 'components/ui/ProseSection.tsx'];
-export const CASE_STUDY_UPDATED = '2026-12-09';
+export const CASE_STUDY_UPDATED = '2026-12-26';
 export const CASE_STUDY_UPDATED_OVERRIDES: Record<string, string> = {};
 
 export const VERTICAL_DEPS = ['lib/data/verticals.ts', 'app/verticals/[slug]/page.tsx'];
-export const VERTICAL_UPDATED = '2026-12-09';
+export const VERTICAL_UPDATED = '2026-12-26';
 export const VERTICAL_UPDATED_OVERRIDES: Record<string, string> = {};
 
 /** Used only if a route is added to the sitemap without a date recorded here. */

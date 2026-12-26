@@ -1,9 +1,11 @@
+import { FounderQuote } from '@/components/ui/FounderQuote';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
 import { GlassCard } from '@/components/ui/GlassCard';
-import { PlaceholderImage } from '@/components/ui/PlaceholderImage';
+import Image from 'next/image';
+import { Receipt } from '@/components/ui/Receipt';
 import { CTASection } from '@/components/layout/CTASection';
 import { FACTS } from '@/lib/site-facts';
 import { WorkStrip } from '@/components/ui/Evidence';
@@ -82,69 +84,57 @@ export default function AboutPage() {
         }}
       />
 
-      <section className="container-edge pt-36 md:pt-44 pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          About
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text={`The team behind ${FACTS.brandsManaged} brands.`}
-          className="mt-4 font-serif text-display tracking-[-0.03em] max-w-4xl"
-          stagger={0.05}
-        />
-        <SimpleReveal delay={0.4}>
+      <section className="page-hero tone tone--cardinal">
+        <div className="page-hero__in">
+          <div className="page-hero__label">About</div>
+          <h1 className="page-hero__h1 page-hero__h1--lg">{`The team behind ${FACTS.brandsManaged} brands.`}</h1>
           <p className="mt-5 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
             Lucas Vandenberg, Founding Principal
           </p>
-        </SimpleReveal>
-
-        <SimpleReveal delay={0.5}>
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
-            <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
-                {`${FACTS.brandsManaged}+`}
-              </div>
-              <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-                {`Brands served since ${FACTS.founded}`}
-              </div>
+          <div className="about-pair">
+            <div className="about-pair__photo">
+              <Image
+                src="/images/people/lucas-vandenberg.jpg"
+                alt="Lucas Vandenberg, Founding Principal of Fifty & Five"
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 700px"
+                style={{ objectFit: 'cover', objectPosition: '50% 12%' }}
+              />
             </div>
-            <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
-                {FACTS.yearsOperating}
-              </div>
-              <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-                Years of compounding pattern recognition
-              </div>
-            </div>
-            <div>
-              <div className="font-serif text-[clamp(48px,7vw,72px)] leading-none tracking-[-0.02em] text-text-primary stat-fig">
-                {`${FACTS.avgRetainerYears}+`}
-              </div>
-              <div className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-                Average years per retained client
-              </div>
-            </div>
+            <Receipt
+            first
+              address
+              groups={[
+                [
+                  { item: `Brands served since ${FACTS.founded}`, amount: `${FACTS.brandsManaged}+` },
+                  { item: 'Years of compounding pattern recognition', amount: FACTS.yearsOperating },
+                  { item: 'Average years per retained client', amount: `${FACTS.avgRetainerYears}+` },
+                ],
+                [
+                  { item: 'B-2 parts rebuy', amount: '$6.28M', note: 'Saved per purchase, at age 23' },
+                  { item: 'Southern Wine & Spirits', amount: '15%', note: 'Average lift in case sales' },
+                  { item: 'Gruppo Mezzacorona', amount: '10 yrs', note: 'Roughly one million followers added' },
+                  { item: 'Blaze Pizza', amount: '300+', note: 'Locations' },
+                ],
+              ]}
+              total={{ item: 'TOTAL', amount: `${FACTS.yearsOperating} YEARS` }}
+              footer="Thank you. Come again. Most clients do."
+            />
           </div>
-        </SimpleReveal>
+        </div>
       </section>
 
-      <section className="container-edge pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">
-          <div className="md:col-span-5">
-            <SimpleReveal>
-              <div className="glass rounded-glass p-3">
-                <PlaceholderImage
-                  aspect="3/4"
-                  colorKey="tech"
-                  src="/images/people/lucas-vandenberg.jpg"
-                  label="Portrait, Lucas Vandenberg"
-                  className="rounded-[12px]"
-                  alt="Lucas Vandenberg, Founding Principal of Fifty & Five"
-                />
-              </div>
-            </SimpleReveal>
-          </div>
-          <div className="md:col-span-7 text-body-lg text-text-secondary leading-[1.75] space-y-6">
+      <FounderQuote
+        lines={[
+          'Owners trust me with the face of their business and the story of what they built. Do that together for years and you become part of the team.',
+          'I was early to social media, when almost nobody in marketing knew what to do with it, and early to AI for the same reason. The part I love most is the people: their teams, what they care about, and telling their story honestly enough that customers feel it too.',
+        ]}
+      />
+
+      <section className="band">
+        <div className="band__in">
+          <div className="about-story text-text-secondary">
             <p>
               Lucas Vandenberg has always been the person who digs deeper than the
               brief, not because anyone asked, but because that&rsquo;s how he&rsquo;s
@@ -183,20 +173,11 @@ export default function AboutPage() {
               when you build an operating system that transfers across industries, and
               pair senior judgment with the leverage of AI.
             </p>
-
-            <blockquote className="border-l-2 border-accent/50 pl-6 italic text-text-primary">
-              &ldquo;I built this agency because I wanted to do the work myself, not
-              manage people doing it. That&rsquo;s still true {FACTS.yearsOperating} years later. AI made it possible
-              to scale that model without adding layers between me and the client.&rdquo;
-              <footer className="mt-3 not-italic font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-                Lucas Vandenberg, Founding Principal
-              </footer>
-            </blockquote>
           </div>
         </div>
       </section>
 
-      <WorkStrip set="about-1" />
+      <WorkStrip set="about-1" layout="trio" />
       <section className="container-edge py-20 md:py-28">
         <div className="max-w-4xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -333,7 +314,6 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <WorkStrip set="about-2" flip />
       <section className="container-edge py-24 md:py-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -372,7 +352,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-edge py-20 md:py-28">
+      <section className="container-edge split py-20 md:py-28">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

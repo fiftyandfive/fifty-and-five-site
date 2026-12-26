@@ -1,3 +1,6 @@
+import { FounderQuote } from '@/components/ui/FounderQuote';
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -208,16 +211,24 @@ export default function FractionalCmoPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Fractional CMO
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="Most fractional CMOs hand you a strategy and leave. Most agencies execute without one. We do both."
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-          stagger={0.03}
-        />
+      <PageHero tone="navy" layout="split" size="md" label={<>Fractional CMO</>}
+        aside={
+          <Receipt
+            first
+            title="Marketing leadership, two ways"
+            groups={[
+              [{ item: 'Full-time CMO', amount: '$250,000+/yr' }],
+              [
+                { item: DEPTHS[0].name, amount: 'From $5,000/mo', note: 'Direction. Your people execute.' },
+                { item: DEPTHS[1].name, amount: 'From $10,000/mo', note: 'Weekly leadership, your team led, execution scoped in writing' },
+              ],
+              [{ item: 'Coaching for you and your team', amount: 'Included' }],
+            ]}
+            footer="Month to month. 30 days notice."
+          />
+        }
+        title="Most fractional CMOs hand you a strategy and leave. Most agencies execute without one. We do both."
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             We run the function and own the number. The team runs the work. Strategy, budget,
@@ -251,7 +262,7 @@ export default function FractionalCmoPage() {
           </div>
           <ClutchProof className="mt-6" />
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Who this is for */}
       <section className="container-edge py-16 md:py-24">
@@ -275,7 +286,14 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
-      <WorkStrip set="cmo-1" />
+      <FounderQuote
+        tone="paper"
+        portrait="close"
+        lines={[
+          'The best part of being a CMO is coaching the team. I find what each person is good at, get everyone clear on their lane, and keep us all moving toward the same north star.',
+        ]}
+      />
+
       {/* Seven signs */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -428,7 +446,7 @@ export default function FractionalCmoPage() {
         </div>
       </section>
 
-      <WorkStrip set="cmo-2" flip />
+      <WorkStrip set="cmo-2" layout="trio" />
       {/* Case studies */}
       <section className="container-edge py-16 md:py-24">
         <SimpleReveal>
@@ -709,7 +727,7 @@ export default function FractionalCmoPage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

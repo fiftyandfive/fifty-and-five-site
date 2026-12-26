@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHero } from '@/components/ui/PageHero';
 import { FACTS } from '@/lib/site-facts';
 
 import Link from 'next/link';
@@ -39,15 +40,9 @@ export function WorkPageContent() {
 
   return (
     <>
-      <section className="container-edge pt-36 md:pt-44 pb-14">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          The Work
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text={`${FACTS.brandsManaged}+ brands across ${FACTS.verticals} verticals since ${FACTS.founded}.`}
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-        />
+      <PageHero tone="bone" layout="stack" size="lg" label={<>The Work</>}
+        title={`${FACTS.brandsManaged}+ brands across ${FACTS.verticals} verticals since ${FACTS.founded}.`}
+      >
         <SimpleReveal delay={0.2}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
             Here&rsquo;s a selection. Every outcome is real
@@ -58,10 +53,10 @@ export function WorkPageContent() {
         <div className="mt-10">
           <FilterBar options={FILTERS} value={filter} onChange={setFilter} />
         </div>
-      </section>
+      </PageHero>
 
       <section className="container-edge pb-28">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 auto-rows-fr">
+        <div className="work-mosaic">
           {items.map((cs, i) => {
             const hex = VERTICAL_COLOR_HEX[cs.verticalColor] ?? '#C41E3A';
             return (
@@ -80,7 +75,8 @@ export function WorkPageContent() {
                           src={THUMBS[cs.slug].src}
                           alt={THUMBS[cs.slug].alt}
                           fill
-                          sizes="(max-width: 768px) 100vw, 620px"
+                          priority={i === 0}
+                          sizes={i % 6 === 0 ? '(max-width: 1280px) 100vw, 1152px' : '(max-width: 900px) 100vw, 560px'}
                           style={{ objectFit: 'cover', objectPosition: THUMBS[cs.slug].pos ?? 'center' }}
                         />
                       </div>

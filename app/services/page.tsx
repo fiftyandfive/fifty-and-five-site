@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import Link from 'next/link';
+import Image from 'next/image';
+import { PageHero } from '@/components/ui/PageHero';
+import { Receipt } from '@/components/ui/Receipt';
+import { WORK, type WorkKey } from '@/lib/data/workImages';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
 import { GlassCard } from '@/components/ui/GlassCard';
-import { TiltCard } from '@/components/ui/TiltCard';
 import { CTASection } from '@/components/layout/CTASection';
 import { VERTICALS } from '@/lib/data/verticals';
-import { VERTICAL_COLOR_HEX } from '@/lib/data/caseStudies';
 import { WorkStrip } from '@/components/ui/Evidence';
 
 export const metadata: Metadata = {
@@ -86,6 +88,9 @@ const CORE_SERVICES = [
   },
 ];
 
+// One per service, in order. Each photo is used on this page only.
+const SERVICE_PHOTOS: WorkKey[] = ['t8', 'm10', 'rw2'];
+
 const RETAINER_TIERS = [
   {
     tier: 'Growth',
@@ -113,56 +118,46 @@ export default function ServicesPage() {
   return (
     <>
       <BreadcrumbSchema trail={[{ name: 'Services', path: '/services' }]} />
-      <section className="container-edge pt-36 md:pt-44 pb-16">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Services
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="What We Do."
-          className="mt-4 font-serif text-display tracking-[-0.03em]"
-          stagger={0.05}
-        />
-        <SimpleReveal delay={0.3}>
-          <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
-            Senior-led social media management, content strategy, and paid media, without the
-            holding-company markup.
-          </p>
-          <p className="mt-4 text-body text-text-secondary max-w-2xl">
-            We are based in Orlando and work with brands nationally. Local businesses can start
-            with{' '}
-            <Link href="/orlando-social-media-agency" className="text-accent hover:text-accent-light underline underline-offset-2">
-              social media management for Orlando businesses
-            </Link>
-            , which covers Central Florida clients and pricing.
-          </p>
-        </SimpleReveal>
-      </section>
+      <PageHero tone="navy" layout="bleed" size="xl" label="Services" title="What We Do.">
+        <p className="text-body-lg">
+          Senior-led social media management, content strategy, and paid media, without the
+          holding-company markup.
+        </p>
+        <p className="mt-4 text-body text-text-secondary max-w-2xl">
+          We are based in Orlando and work with brands nationally. Local businesses can start
+          with{' '}
+          <Link href="/orlando-social-media-agency" className="text-accent underline underline-offset-2">
+            social media management for Orlando businesses
+          </Link>
+          , which covers Central Florida clients and pricing.
+        </p>
+      </PageHero>
 
-      <section className="container-edge pb-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 auto-rows-fr">
+      <section className="band">
+        <div className="band__in rows">
           {CORE_SERVICES.map((s, i) => (
-            <SimpleReveal key={s.title} delay={i * 0.08} className="h-full">
-              <TiltCard tiltStrength={4} className="h-full">
-                <GlassCard className="h-full flex flex-col">
-                  <div className="font-mono text-caption uppercase text-accent tracking-[0.12em]">
-                    {s.tag}
-                  </div>
-                  <h3 className="mt-4 font-serif text-[28px] leading-[1.15] tracking-[-0.02em]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-4 text-body text-text-secondary flex-1">{s.body}</p>
-                  <p className="mt-6 pt-6 border-t border-glass-border font-mono text-caption text-text-tertiary leading-[1.6]">
-                    {s.meta}
-                  </p>
-                </GlassCard>
-              </TiltCard>
-            </SimpleReveal>
+            <div key={s.title}>
+              <div className="rows__img">
+                <Image
+                  src={WORK[SERVICE_PHOTOS[i]].src}
+                  alt={WORK[SERVICE_PHOTOS[i]].alt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 560px"
+                  priority={i === 0}
+                  style={{ objectFit: 'cover', objectPosition: WORK[SERVICE_PHOTOS[i]].pos ?? 'center' }}
+                />
+              </div>
+              <div>
+                <div className="font-mono text-caption uppercase text-accent tracking-[0.12em]">{s.tag}</div>
+                <h3>{s.title}</h3>
+                <p className="mt-6 text-body-lg text-text-secondary leading-[1.65]">{s.body}</p>
+                <p className="mt-5 text-body text-text-tertiary leading-[1.6]">{s.meta}</p>
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      <WorkStrip set="services-1" />
       <section className="container-edge py-24 md:py-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -180,7 +175,7 @@ export default function ServicesPage() {
             <SimpleReveal key={p.kicker} delay={i * 0.08} className="h-full">
               <GlassCard className="h-full flex flex-col">
                 <div className="font-mono text-caption uppercase text-accent tracking-[0.12em]">
-                  {String(i + 1).padStart(2, '0')} · {p.kicker}
+                  {p.kicker}
                 </div>
                 <h3 className="mt-4 font-serif text-[26px] leading-[1.1] tracking-[-0.02em]">
                   {p.head}
@@ -194,68 +189,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* RETAINER LADDER — Change #9 */}
-      <section className="container-edge py-24 md:py-32">
-        <div className="max-w-3xl">
-          <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            How we price
+      {/* RETAINER LADDER */}
+      <section className="band tone tone--cardinal">
+        <div className="band__in band__grid">
+          <div>
+            <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">How we price</div>
+            <h2 className="mt-4">The Retainer Ladder. Five tiers. Same model.</h2>
+            <p className="lead">
+              A growth retainer at $4,000/mo and an enterprise retainer at $50K+/mo do not run on
+              different operating principles inside Fifty &amp; Five. They run on the same Senior + AI
+              stack. The difference is volume, scope, and channel surface area.
+            </p>
+            <p className="lead">
+              Enterprise programs are scoped, not templated. Blaze Pizza ran as a ten-year national
+              program from day zero to 300+ locations. Enterprise Holdings ran six brands across the
+              US and LATAM.
+            </p>
           </div>
-          <AnimatedHeadline
-            as="h2"
-            text="The Retainer Ladder. Five tiers. Same model."
-            className="mt-4 font-serif text-h2 tracking-[-0.02em]"
+          <Receipt
+            title="Retainers, monthly"
+            groups={[
+              RETAINER_TIERS.map((t) => ({ item: t.tier, amount: t.range, note: t.proof })),
+              [{ item: 'Holding-company markup', amount: '$0.00' }],
+            ]}
+            total={{ item: 'FROM', amount: '$4,000/mo' }}
           />
         </div>
-
-        {/* Desktop table */}
-        <div className="mt-14 hidden md:block overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-glass-border">
-                <th className="text-left py-4 pr-6 font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">Tier</th>
-                <th className="text-left py-4 pr-6 font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">Monthly</th>
-                <th className="text-left py-4 font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">Anchor Proof</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RETAINER_TIERS.map((t) => (
-                <tr key={t.tier} className="border-b border-glass-border/50">
-                  <td className="py-5 pr-6 font-serif text-[22px] tracking-[-0.02em] text-text-primary">{t.tier}</td>
-                  <td className="py-5 pr-6 font-mono text-[15px] text-accent tracking-[0.02em]">{t.range}</td>
-                  <td className="py-5 text-body text-text-secondary">{t.proof}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile cards */}
-        <div className="mt-14 md:hidden space-y-4">
-          {RETAINER_TIERS.map((t, i) => (
-            <SimpleReveal key={t.tier} delay={i * 0.06}>
-              <GlassCard>
-                <div className="font-serif text-[22px] tracking-[-0.02em] text-text-primary">{t.tier}</div>
-                <div className="mt-2 font-mono text-[15px] text-accent tracking-[0.02em]">{t.range}</div>
-                <div className="mt-3 text-body text-text-secondary">{t.proof}</div>
-              </GlassCard>
-            </SimpleReveal>
-          ))}
-        </div>
-
-        <SimpleReveal delay={0.3}>
-          <p className="mt-10 text-body text-text-secondary max-w-3xl leading-[1.7]">
-            A growth retainer at $4,000/mo and an enterprise retainer at $50K+/mo do not run on
-            different operating principles inside Fifty &amp; Five. They run on the same Senior + AI
-            stack. The difference is volume, scope, and channel surface area.
-          </p>
-        </SimpleReveal>
-        <SimpleReveal delay={0.36}>
-          <p className="mt-5 text-body text-text-secondary max-w-3xl leading-[1.7]">
-            Enterprise programs are scoped, not templated. Blaze Pizza ran as a ten-year national
-            program from day zero to 300+ locations. Enterprise Holdings ran six brands across the
-            US and LATAM.
-          </p>
-        </SimpleReveal>
       </section>
 
       {/* HOW WE WORK — updated to remove banned phrases */}
@@ -339,7 +298,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <WorkStrip set="services-2" flip />
+      <WorkStrip set="services-2" layout="duo" />
       {/* Industries We Serve */}
       <section className="container-edge py-20 md:py-28">
         <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
@@ -352,12 +311,10 @@ export default function ServicesPage() {
         />
         <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {VERTICALS.map((v) => {
-            const hex = VERTICAL_COLOR_HEX[v.colorKey];
             return (
               <Link key={v.slug} href={`/verticals/${v.slug}`}>
                 <div
                   className="glass rounded-glass px-4 py-5 transition-colors hover:border-ink-black"
-                  style={{ borderLeft: `3px solid ${hex}` }}
                 >
                   <div className="font-serif text-[18px] leading-[1.15] tracking-[-0.015em] text-text-primary">
                     {v.name}

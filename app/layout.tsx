@@ -1,4 +1,5 @@
 import './globals.css';
+import './receipt.css';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { GeistMono } from 'geist/font/mono';
