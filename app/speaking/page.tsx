@@ -19,15 +19,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `${TITLE} | Fifty & Five`, description: DESCRIPTION },
 };
 
-/** 22 marks in rows of 5, 4, 5, 4, 5, with the exact center left open for the one. */
-const PEOPLE = [5, 4, 5, 4, 5].flatMap((n, row) =>
-  Array.from({ length: n }, (_, i) => [(n === 4 ? 100 : 50) + i * 100, 50 + row * 50]),
-).filter(([x, y]) => x !== 250 || y !== 150);
-const mark = (x: number, y: number, r: number) => `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
-
 const TALKS = [
   {
-    name: 'From 22 to 1: The Fifty & Five Method',
+    name: 'The Fifty & Five Method',
     format: 'Keynote',
     text: 'How a lean, senior team with AI does the work of a full agency, and where human judgment still wins.',
   },
@@ -75,7 +69,7 @@ const FAQS = [
   },
   {
     q: 'What does he speak about?',
-    a: 'AI in marketing, social media, brands that last, and building teams where every person knows their lane. His signature keynote is From 22 to 1: The Fifty & Five Method.',
+    a: 'AI in marketing, social media, brands that last, and building teams where every person knows their lane. His signature keynote is The Fifty & Five Method.',
   },
   {
     q: 'What formats are available?',
@@ -130,18 +124,23 @@ export default function SpeakingPage() {
         label="Keynote speaking"
         title="Hire Lucas Vandenberg for your next event."
         aside={
-          <figure className="lanes">
-            <svg viewBox="0 0 500 300" aria-hidden="true">
-              {PEOPLE.map(([x, y], i) => (
-                <path key={i} d={mark(x, y, 41)} style={{ animationDelay: `${0.4 + ((i * 7) % 22) * 0.04}s` }} />
-              ))}
-              <path className="lanes__one" d={mark(250, 150, 41)} />
-            </svg>
-            <figcaption>
-              <b>From 22 to 1</b>
-              22 people at the peak. Then senior judgment, AI, and a curated bench of specialists.
-            </figcaption>
-          </figure>
+          <Receipt
+            first
+            title="Behind the talks"
+            groups={[
+              [
+                { item: 'Blaze Pizza', amount: '10 years', note: 'Day zero to 300+ locations' },
+                { item: 'Gruppo Mezzacorona', amount: '10 years', note: 'About 1M followers added' },
+                { item: 'Enterprise Holdings', amount: '6 brands', note: 'U.S. and Latin America' },
+              ],
+              [{ item: 'Classrooms', note: 'UCLA, USC, Loyola Marymount' }],
+              [
+                { item: 'Brands served', amount: `${FACTS.brandsManaged}+` },
+                { item: 'Years in social', amount: FACTS.yearsOperating },
+              ],
+            ]}
+            footer="Keynote. Working session. Custom program."
+          />
         }
       >
         <p className="text-body-lg">
@@ -162,14 +161,15 @@ export default function SpeakingPage() {
         <div className="band__in band__grid band__grid--top">
           <div>
             <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">Signature keynote</div>
-            <h2>From 22 to 1: The Fifty &amp; Five Method</h2>
+            <h2>The Fifty &amp; Five Method</h2>
             <p className="lead">
-              Lucas grew Fifty &amp; Five to 22 people. When COVID took the biggest accounts, he rebuilt it around senior
-              judgment, AI agents trained on his own expertise, and a curated bench of specialists. The talk shows
-              leadership teams how to get senior level marketing without the overhead, and where people still make the
-              difference.
+              How to bring AI into your marketing and keep people at the center of it. Lucas shows leadership teams what AI
+              can take on, where human judgment still wins, and how to set up roles so every person works to their
+              strengths.
             </p>
-            <h3 className="mt-10 font-serif text-[22px] leading-[1.2] text-text-primary">What your audience leaves with</h3>
+          </div>
+          <div>
+            <h3 className="font-serif text-[22px] leading-[1.2] text-text-primary">What your audience leaves with</h3>
             <ul className="mt-4 space-y-3 text-body-lg text-text-secondary font-[Georgia,serif]">
               {TAKEAWAYS.map((t) => (
                 <li key={t} className="flex gap-3 items-start">
@@ -179,31 +179,15 @@ export default function SpeakingPage() {
               ))}
             </ul>
           </div>
-          <Receipt
-            title="Behind the talks"
-            groups={[
-              [
-                { item: 'Blaze Pizza', amount: '10 years', note: 'Day zero to 300+ locations' },
-                { item: 'Gruppo Mezzacorona', amount: '10 years', note: 'About 1M followers added' },
-                { item: 'Enterprise Holdings', amount: '6 brands', note: 'U.S. and Latin America' },
-              ],
-              [{ item: 'Classrooms', note: 'UCLA, USC, Loyola Marymount' }],
-              [
-                { item: 'Brands served', amount: `${FACTS.brandsManaged}+` },
-                { item: 'Years in social', amount: FACTS.yearsOperating },
-              ],
-            ]}
-            footer="Keynote. Working session. Custom program."
-          />
         </div>
       </section>
 
       <section className="container-edge split speak-split pt-16 md:pt-24 pb-16 md:pb-20">
         <div>
-          <h2 className="font-serif text-h2 tracking-[-0.02em]">Five talks, built on real brand programs.</h2>
+          <h2 className="font-serif text-h2 tracking-[-0.02em]">More talks, built on real brand programs.</h2>
         </div>
         <div className="talks">
-          {TALKS.map((t) => (
+          {TALKS.slice(1).map((t) => (
             <div key={t.name}>
               <h3 className="font-serif text-[24px] leading-[1.2] tracking-[-0.02em] text-text-primary">{t.name}</h3>
               <p className="mt-2 font-mono text-caption text-accent">{t.format}</p>
