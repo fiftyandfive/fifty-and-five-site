@@ -1,3 +1,4 @@
+import { PageHero } from '@/components/ui/PageHero';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -133,16 +134,9 @@ export default function FloridaLandingPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Florida &middot; senior-led since 2008
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="Florida's social media agency for hospitality, wine, and consumer brands."
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-5xl"
-          stagger={0.03}
-        />
+      <PageHero tone="paper" layout="stack" size="lg" label={<>Florida &middot; senior-led since 2008</>}
+        title="Florida's social media agency for hospitality, wine, and consumer brands."
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             Fifty &amp; Five is headquartered in Orlando, Florida. Since 2008 we have managed
@@ -154,14 +148,14 @@ export default function FloridaLandingPage() {
         <SimpleReveal delay={0.4}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <MagneticButton href="/contact" variant="primary" size="large" trackName="Florida Hero CTA">
-              Start a conversation &rarr;
+              Start a conversation
             </MagneticButton>
             <MagneticButton href="/work" variant="secondary" size="large" trackName="Florida CTA See Work">
               See the work
             </MagneticButton>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Two pillars */}
       <section className="container-edge py-16 md:py-24">
@@ -188,7 +182,6 @@ export default function FloridaLandingPage() {
               </p>
               <div className="mt-6 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                 See the hospitality practice
-                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
               </div>
             </GlassCard>
           </Link>
@@ -206,7 +199,6 @@ export default function FloridaLandingPage() {
               </p>
               <div className="mt-6 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                 See the wine &amp; spirits practice
-                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
               </div>
             </GlassCard>
           </Link>
@@ -238,7 +230,7 @@ export default function FloridaLandingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked
@@ -260,7 +252,7 @@ export default function FloridaLandingPage() {
       <CTASection
         headline="Let's talk Florida."
         body="A conversation about what you're building, no proposal until we know it's a fit."
-        ctaLabel="Talk to our founder &rarr;"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

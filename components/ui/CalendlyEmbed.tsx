@@ -21,9 +21,9 @@ export function CalendlyEmbed() {
 
   return (
     <div className="glass rounded-glass p-8 md:p-10">
-      <h3 className="font-serif text-[32px] leading-[1.1] tracking-[-0.02em]">
+      <h2 className="font-serif text-[32px] leading-[1.1] tracking-[-0.02em]">
         Book a 30-minute intro call.
-      </h3>
+      </h2>
       <p className="mt-3 text-body text-text-secondary">
         Same-day response. Paid pilot within 14 days of contract.
       </p>
@@ -33,9 +33,9 @@ export function CalendlyEmbed() {
           url={url}
           styles={{ height: 680 }}
           pageSettings={{
-            backgroundColor: '111114',
+            backgroundColor: 'FFFEF7',
             primaryColor: 'C41E3A',
-            textColor: 'F0F0EC',
+            textColor: '000000',
             hideEventTypeDetails: false,
             hideLandingPageDetails: false,
           }}

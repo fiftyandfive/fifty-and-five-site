@@ -9,6 +9,8 @@ const nextConfig = {
     },
     async redirects() {
       return [
+      // Page removed 2026-12-26. Its prices sat under the published $4,000 floor.
+      { source: '/autopilot', destination: '/services', permanent: true },
       // Absorbed into the /fractional-cmo hub, 2026-09-10.
       { source: '/blog/do-you-need-a-fractional-cmo', destination: '/fractional-cmo', permanent: true },
       { source: '/blog/fractional-cmo-vs-full-time-vs-agency-cost', destination: '/fractional-cmo', permanent: true },

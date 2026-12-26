@@ -9,11 +9,19 @@ export function StickyCtaButton() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let last = window.scrollY;
+    let up = false;
     const onScroll = () => {
       const y = window.scrollY;
+      if (Math.abs(y - last) > 6) {
+        up = y < last;
+        last = y;
+      }
+      // On a phone it would sit on the text being read, so it waits for a scroll back up.
+      const phone = window.innerWidth < 768;
       const atBottom =
         window.innerHeight + y >= document.documentElement.scrollHeight - 600;
-      setVisible(y > 600 && !atBottom);
+      setVisible(y > 600 && !atBottom && (!phone || up));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -33,7 +41,7 @@ export function StickyCtaButton() {
           <Link
             href="/contact"
             onClick={() => trackEvent('Sticky CTA Click')}
-            className="group glass bg-bone-white inline-flex items-center gap-3 rounded-full pl-3 pr-5 py-2.5 text-[13px] font-medium text-text-primary"
+            className="group border border-ink-black bg-bone-white inline-flex items-center gap-3 rounded-full pl-3 pr-5 py-2.5 text-[13px] font-medium text-text-primary"
           >
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-white font-serif text-[15px]">
               55

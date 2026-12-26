@@ -1,3 +1,5 @@
+import { WORK } from '@/lib/data/workImages';
+import { PageHero } from '@/components/ui/PageHero';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ProseSections, type ProseSectionData } from '@/components/ui/ProseSection';
@@ -206,16 +208,9 @@ export default function WineUsMarketEntryPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Wine &amp; Spirits &middot; US market entry
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="Bringing an imported wine or spirits brand to the US"
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-5xl"
-          stagger={0.03}
-        />
+      <PageHero tone="bone" layout="half-left" size="md" photo={WORK.m13} label={<>Wine &amp; Spirits &middot; US market entry</>}
+        title="Bringing an imported wine or spirits brand to the US"
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             Fifty &amp; Five plans and runs US marketing for imported wine and spirits brands:
@@ -228,14 +223,14 @@ export default function WineUsMarketEntryPage() {
         <SimpleReveal delay={0.4}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <MagneticButton href="/contact" variant="primary" size="large" trackName="Wine Entry Hero CTA">
-              Start a conversation &rarr;
+              Start a conversation
             </MagneticButton>
             <MagneticButton href="/work/mezzacorona" variant="secondary" size="large" trackName="Wine Entry Mezzacorona CTA">
               See the Mezzacorona work
             </MagneticButton>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Three ways in */}
       <section className="container-edge py-16 md:py-24">
@@ -261,9 +256,9 @@ export default function WineUsMarketEntryPage() {
 
       <ProseSections sections={DEEP_SECTIONS} />
 
-      <WorkStrip set="wine-entry" />
+      <WorkStrip set="wine-entry" layout="duo" />
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked
@@ -292,7 +287,7 @@ export default function WineUsMarketEntryPage() {
       <CTASection
         headline="Bringing a label to the US?"
         body="A conversation about your region, your importer and your first year. No proposal until we know it's a fit."
-        ctaLabel="Talk to our founder &rarr;"
+        ctaLabel="Talk to our founder"
       />
     </>
   );

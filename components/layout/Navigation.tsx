@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { NAV_LINKS, SITE } from '@/lib/constants';
 import { MagneticButton } from '@/components/ui/MagneticButton';
@@ -12,6 +12,7 @@ export function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -26,6 +27,21 @@ export function Navigation() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    // Keep Tab inside the open menu, and hand focus back to the button when it closes.
+    const behind = document.querySelectorAll<HTMLElement>('#main, footer');
+    behind.forEach((el) => el.setAttribute('inert', ''));
+    const button = menuButton.current;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      behind.forEach((el) => el.removeAttribute('inert'));
+      button?.focus({ preventScroll: true });
+    };
   }, [open]);
 
   return (
@@ -68,8 +84,11 @@ export function Navigation() {
           </nav>
 
           <button
+            ref={menuButton}
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             className="lg:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-1.5"
             onClick={() => setOpen((o) => !o)}
           >
@@ -94,7 +113,8 @@ export function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 bg-bg-primary lg:hidden"
+            id="mobile-menu"
+            className="fixed inset-0 z-30 bg-bg-primary lg:hidden overscroll-contain"
           >
             <div className="h-full container-edge pt-24 pb-10 flex flex-col">
               <nav className="flex flex-col gap-6 flex-1">

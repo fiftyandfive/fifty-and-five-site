@@ -1,3 +1,4 @@
+import { heroSrcSet } from '@/lib/heroSrcSet';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -249,7 +250,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         />
       )}
 
-      <main className="min-h-screen" style={{ background: 'var(--color-bg-primary)' }}>
+      <div className="min-h-screen" style={{ background: 'var(--color-bg-primary)' }}>
 
         {/* ── Hero Image ──────────────────────────────────────────────────── */}
         <div
@@ -259,6 +260,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.heroImage}
+            srcSet={heroSrcSet(post.heroImage)}
+            sizes="100vw"
             alt={post.title}
             className="w-full h-full"
             style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -288,12 +291,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               style={{
                 background: `${categoryColor}22`,
                 border: `1px solid ${categoryColor}44`,
-                fontSize: 11,
+                fontSize: 13,
                 fontFamily: 'var(--font-sans)',
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 fontWeight: 600,
-                color: categoryColor === '#C41E3A' ? 'var(--color-accent-light)' : categoryColor,
+                color: 'var(--color-text-primary)',
               }}
             >
               <span
@@ -309,7 +312,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             className="font-serif"
             style={{
               fontSize: 'clamp(34px, 5.5vw, 72px)',
-              fontWeight: 300,
+              fontWeight: 620,
               letterSpacing: '-0.04em',
               lineHeight: 1.02,
               color: 'var(--color-text-primary)',
@@ -382,7 +385,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div className="relative z-10">
               <div
                 className="font-mono uppercase mb-4"
-                style={{ fontSize: 11, letterSpacing: '0.15em', color: 'var(--color-accent-light)' }}
+                style={{ fontSize: 13, letterSpacing: '0.15em', color: 'var(--color-accent)' }}
               >
                 Fifty &amp; Five
               </div>
@@ -390,7 +393,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 className="font-serif"
                 style={{
                   fontSize: 'clamp(28px, 4vw, 54px)',
-                  fontWeight: 300,
+                  fontWeight: 620,
                   letterSpacing: '-0.03em',
                   lineHeight: 1.05,
                   color: 'var(--color-text-primary)',
@@ -423,7 +426,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 </div>
                 <p
                   className="font-mono uppercase"
-                  style={{ fontSize: 11, letterSpacing: '0.12em', color: 'var(--color-text-tertiary)' }}
+                  style={{ fontSize: 13, letterSpacing: '0.12em', color: 'var(--color-text-tertiary)' }}
                 >
                   Typical response: same day
                 </p>
@@ -437,7 +440,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <section className="container-edge pb-28">
             <div
               className="font-mono uppercase mb-8"
-              style={{ fontSize: 11, letterSpacing: '0.15em', color: 'var(--color-text-tertiary)' }}
+              style={{ fontSize: 13, letterSpacing: '0.15em', color: 'var(--color-text-tertiary)' }}
             >
               More in {post.category}
             </div>
@@ -465,7 +468,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   <div className="p-5">
                     <div
                       className="font-mono uppercase mb-2"
-                      style={{ fontSize: 10, letterSpacing: '0.12em', color: 'var(--color-text-tertiary)' }}
+                      style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--color-text-tertiary)' }}
                     >
                       {r.minutesToRead} min read
                     </div>
@@ -473,7 +476,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                       className="font-serif leading-snug transition-colors group-hover:text-accent"
                       style={{
                         fontSize: 18,
-                        fontWeight: 300,
+                        fontWeight: 620,
                         letterSpacing: '-0.02em',
                         color: 'var(--color-text-primary)',
                       }}
@@ -492,7 +495,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </div>
           </section>
         )}
-      </main>
+      </div>
     </>
   );
 }

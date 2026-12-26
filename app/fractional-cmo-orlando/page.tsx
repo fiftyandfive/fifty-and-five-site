@@ -1,3 +1,5 @@
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -11,7 +13,7 @@ import { WorkStrip } from '@/components/ui/Evidence';
 export const metadata: Metadata = {
   title: { absolute: 'Fractional CMO Orlando | Lucas Vandenberg, Fifty & Five' },
   description:
-    `Lucas Vandenberg takes on a small number of Orlando-area companies as fractional CMO. Founder of Fifty & Five, ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. From $5,000/mo.`,
+    `Lucas Vandenberg works with Orlando-area companies as a fractional CMO. Founder of Fifty & Five, ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. From $5,000/mo.`,
   alternates: { canonical: 'https://fiftyandfive.com/fractional-cmo-orlando' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -118,7 +120,7 @@ export default function FractionalCmoOrlandoPage() {
                 '@id': 'https://fiftyandfive.com/fractional-cmo-orlando',
                 name: 'Fractional CMO Orlando | Lucas Vandenberg, Fifty & Five',
                 description:
-                  `Lucas Vandenberg, founder of Fifty & Five, takes on a small number of Orlando-area companies as fractional CMO. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands.`,
+                  `Lucas Vandenberg, founder of Fifty & Five, works with Orlando-area companies as a fractional CMO. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands.`,
                 url: 'https://fiftyandfive.com/fractional-cmo-orlando',
                 isPartOf: { '@id': 'https://fiftyandfive.com/#website' },
                 about: { '@id': 'https://fiftyandfive.com/fractional-cmo-orlando#service' },
@@ -209,16 +211,20 @@ export default function FractionalCmoOrlandoPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-16 md:pb-20">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Orlando, FL &middot; Fractional CMO
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="Lucas Vandenberg. Fractional CMO in Orlando."
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-          stagger={0.03}
-        />
+      <PageHero tone="paper" layout="split" size="md" label={<>Orlando, FL &middot; Fractional CMO</>}
+        aside={
+          <Receipt
+            first
+            address
+            title="Fractional CMO, local"
+            groups={[
+              [{ item: 'Orlando' }, { item: 'Winter Park' }, { item: 'Lake Nona' }, { item: 'The rest of Central Florida' }],
+              [{ item: 'Led by', amount: 'The founder' }, { item: 'Built for', amount: '$1M to $20M' }],
+            ]}
+          />
+        }
+        title="Lucas Vandenberg. Fractional CMO in Orlando."
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl leading-[1.7]">
             The fractional CMO in Orlando at Fifty &amp; Five is Lucas Vandenberg, the founder,
@@ -246,11 +252,11 @@ export default function FractionalCmoOrlandoPage() {
               size="large"
               trackName="Fractional CMO Orlando Hero CTA"
             >
-              Book a working session &rarr;
+              Book a working session
             </MagneticButton>
           </div>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Track record */}
       <section className="container-edge py-16 md:py-24">
@@ -276,7 +282,7 @@ export default function FractionalCmoOrlandoPage() {
         </div>
       </section>
 
-      <WorkStrip set="cmo-orlando" />
+      <WorkStrip set="cmo-orlando" layout="duo" />
       {/* Local work */}
       <section className="container-edge py-16 md:py-24">
         <div className="max-w-3xl">
@@ -370,7 +376,7 @@ export default function FractionalCmoOrlandoPage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-edge py-16 md:py-24">
+      <section className="container-edge split py-16 md:py-24">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked
@@ -392,7 +398,7 @@ export default function FractionalCmoOrlandoPage() {
       <CTASection
         headline="Let's talk."
         body="A 30-minute call. Your numbers, your bottleneck, and whether it makes sense. No deck, no pressure."
-        ctaLabel="Book a working session &rarr;"
+        ctaLabel="Book a working session"
       />
     </>
   );

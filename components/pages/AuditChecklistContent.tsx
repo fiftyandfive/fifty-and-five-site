@@ -44,7 +44,7 @@ export function AuditChecklistContent() {
         }
       `}</style>
 
-      <div className="print-page container-edge pt-32 md:pt-40 pb-20 max-w-3xl mx-auto">
+      <div className="print-page container-edge pt-14 md:pt-20 pb-20 max-w-3xl mx-auto">
         {/* Print header */}
         <div className="flex items-start justify-between gap-4 mb-2">
           <div>
@@ -193,7 +193,7 @@ export function AuditChecklistContent() {
               rel="noopener noreferrer"
               className="no-print inline-block rounded-full bg-accent text-white px-8 py-3 text-[15px] font-medium hover:bg-accent-light transition-colors glow-accent"
             >
-              Book a free 30-min audit call →
+              Book a free 30-min audit call
             </Link>
             <p className="font-mono text-caption uppercase text-text-tertiary tracking-[0.1em]">
               fiftyandfive.com · {SITE.phone.display}

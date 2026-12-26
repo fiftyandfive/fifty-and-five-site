@@ -18,7 +18,7 @@ export type ProseSectionData = { h2: string; blocks: ProseBlock[] };
  */
 export function ProseSection({ h2, blocks, eyebrow }: ProseSectionData & { eyebrow?: string }) {
   return (
-    <section className="container-edge py-16 md:py-24">
+    <section className="container-edge split py-14 md:py-20">
       <div className="max-w-3xl">
         {eyebrow && (
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">

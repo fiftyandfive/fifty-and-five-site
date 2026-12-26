@@ -1,3 +1,4 @@
+import { Receipt } from '@/components/ui/Receipt';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -128,7 +129,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         }}
       />
       {/* HERO: real work first, then the receipt */}
-      <section className="pt-32 md:pt-40 pb-16 md:pb-20">
+      <section className="tone tone--navy case-top">
         <div className="container-edge max-w-[1280px]">
           <Link href="/work" className="text-[15px] text-text-tertiary hover:text-text-primary underline underline-offset-4">
             Back to work
@@ -141,7 +142,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <AnimatedHeadline
             as="h1"
             text={cs.client}
-            className="mt-6 font-serif text-display tracking-[-0.03em]"
+            className="mt-6 page-hero__h1 page-hero__h1--xl"
           />
           <p className="mt-6 text-body-lg text-text-secondary max-w-3xl">{cs.tagline}</p>
 
@@ -178,8 +179,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       </section>
 
       {/* BODY */}
-      <section className="container-edge pb-28 md:pb-36">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 lg:gap-16">
+      <section className="container-edge pt-16 md:pt-24 pb-28 md:pb-36">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-12 lg:gap-16">
           <article className="max-w-[680px] text-[18px] leading-[1.75] text-text-primary/90">
 
             {cs.metrics && cs.metrics.length > 0 && (
@@ -204,17 +205,17 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
             {GALLERY[cs.slug] && <WorkGallery keys={GALLERY[cs.slug]} />}
 
-            <Section label="01, The Challenge" title="What the brand needed.">
+            <Section label="The challenge" title="What the brand needed.">
               {cs.challenge}
             </Section>
 
-            <Section label="02, The Approach" title="What Fifty & Five did.">
+            <Section label="The approach" title="What Fifty & Five did.">
               {cs.approach}
             </Section>
 
             <PullQuote>{cs.tagline}</PullQuote>
 
-            <Section label="03, The Outcome" title="What actually happened.">
+            <Section label="The outcome" title="What actually happened.">
               {cs.outcome}
             </Section>
 
@@ -239,7 +240,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                         rel="noopener noreferrer"
                         className="text-[14px] text-text-primary hover:text-accent transition-colors"
                       >
-                        {cs.testimonial.author} ↗
+                        {cs.testimonial.author}
                       </a>
                       <div className="text-[13px] text-text-tertiary">{cs.testimonial.title}</div>
                     </div>
@@ -251,25 +252,22 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
           <aside className="relative">
             <div className="lg:sticky lg:top-28">
-              <GlassCard>
-                <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-                  Project
-                </div>
-                <dl className="mt-5 space-y-5 text-meta">
-                  <Row label="Industry" value={cs.industry} />
-                  <Row label="Duration" value={cs.duration} />
-                  <Row
-                    label="Services"
-                    value={cs.services.join(', ')}
-                  />
-                  <Row label="Platforms" value={cs.platforms.join(', ')} />
-                </dl>
-                <div className="mt-8">
-                  <MagneticButton href="/contact" variant="primary" size="small" className="w-full">
-                    Start a Similar Project
-                  </MagneticButton>
-                </div>
-              </GlassCard>
+              <Receipt
+                title="Project"
+                groups={[
+                  [
+                    { item: 'Industry', note: cs.industry },
+                    { item: 'Duration', note: cs.duration },
+                    { item: 'Services', note: cs.services.join(', ') },
+                    { item: 'Platforms', note: cs.platforms.join(', ') },
+                  ],
+                ]}
+              />
+              <div className="mt-8">
+                <MagneticButton href="/contact" variant="primary" size="small" className="w-full">
+                  Start a Similar Project
+                </MagneticButton>
+              </div>
               {REAL_WORK[cs.slug] && SITE_CAPTURES[cs.slug] && <SiteCapture slug={cs.slug} client={cs.client} />}
             </div>
           </aside>
@@ -435,16 +433,5 @@ function PullQuote({ children }: { children: React.ReactNode }) {
         {children}
       </blockquote>
     </SimpleReveal>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="font-mono text-caption uppercase text-text-tertiary tracking-[0.12em]">
-        {label}
-      </dt>
-      <dd className="mt-1 text-meta text-text-primary">{value}</dd>
-    </div>
   );
 }

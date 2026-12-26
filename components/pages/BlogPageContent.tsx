@@ -1,5 +1,6 @@
 'use client';
 
+import { heroSrcSet } from '@/lib/heroSrcSet';
 import { useState } from 'react';
 import Link from 'next/link';
 import { BLOG_POSTS, BLOG_CATEGORIES } from '@/lib/data/blogPosts';
@@ -40,16 +41,15 @@ export function BlogPageContent() {
   return (
     <>
       {/* ── Page Header ─────────────────────────────────────────────────── */}
-      <section className="container-edge pt-36 md:pt-44 pb-14">
+      <section className="container-edge pt-14 md:pt-20 pb-14">
         <div
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 11, letterSpacing: '0.15em', color: 'var(--color-accent-light)' }}
+          style={{ fontSize: 14, letterSpacing: '0.12em', color: 'var(--color-accent)' }}
         >
           Insights &amp; Strategy
         </div>
         <h1
-          className="font-serif"
-          style={{ fontSize: 'clamp(40px, 6vw, 84px)', fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1.0, maxWidth: 760 }}
+          className="page-hero__h1 page-hero__h1--lg"
         >
           The Fifty &amp; Five Blog
         </h1>
@@ -61,7 +61,7 @@ export function BlogPageContent() {
         <div className="mt-10 flex flex-wrap gap-2">
           <button
             onClick={() => setActiveCategory(null)}
-            className="px-4 py-2 rounded-full transition-all"
+            className="px-4 py-2 rounded-full transition-colors"
             style={{
               fontSize: 13,
               fontWeight: 500,
@@ -80,7 +80,7 @@ export function BlogPageContent() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-4 py-2 rounded-full transition-all"
+                className="px-4 py-2 rounded-full transition-colors"
                 style={{
                   fontSize: 13,
                   fontWeight: 500,
@@ -110,6 +110,8 @@ export function BlogPageContent() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={featured.heroImage}
+                srcSet={heroSrcSet(featured.heroImage)}
+                sizes="(max-width: 768px) 100vw, 580px"
                 alt={featured.title}
                 className="w-full h-full"
                 style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -121,13 +123,13 @@ export function BlogPageContent() {
                 <span
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full"
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: 600,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
                     background: `${CATEGORY_COLORS[featured.category] ?? '#C41E3A'}22`,
                     border: `1px solid ${CATEGORY_COLORS[featured.category] ?? '#C41E3A'}44`,
-                    color: CATEGORY_COLORS[featured.category] ?? 'var(--color-accent-light)',
+                    color: 'var(--color-text-primary)',
                   }}
                 >
                   {featured.category}
@@ -138,7 +140,7 @@ export function BlogPageContent() {
               </div>
               <h2
                 className="font-serif transition-colors group-hover:text-accent"
-                style={{ fontSize: 'clamp(22px, 2.8vw, 34px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--color-text-primary)' }}
+                style={{ fontSize: 'clamp(22px, 2.8vw, 34px)', fontWeight: 620, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--color-text-primary)' }}
               >
                 {featured.title}
               </h2>
@@ -186,18 +188,18 @@ export function BlogPageContent() {
                     <span
                       className="inline-block rounded-full px-2.5 py-0.5"
                       style={{
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: 600,
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
                         background: `${color}18`,
-                        color: color === '#C41E3A' ? 'var(--color-accent-light)' : color,
+                        color: 'var(--color-text-primary)',
                         border: `1px solid ${color}33`,
                       }}
                     >
                       {post.category}
                     </span>
-                    <span style={{ fontSize: 11, color: 'var(--color-text-tertiary)' }}>
+                    <span style={{ fontSize: 13, color: 'var(--color-text-tertiary)' }}>
                       {post.minutesToRead} min
                     </span>
                   </div>
@@ -206,7 +208,7 @@ export function BlogPageContent() {
                     className="font-serif leading-snug flex-1 transition-colors"
                     style={{
                       fontSize: 18,
-                      fontWeight: 300,
+                      fontWeight: 620,
                       letterSpacing: '-0.02em',
                       lineHeight: 1.25,
                       color: 'var(--color-text-primary)',
@@ -215,17 +217,17 @@ export function BlogPageContent() {
                     {post.title}
                   </h2>
 
-                  <p className="mt-2 line-clamp-2" style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--color-text-tertiary)' }}>
+                  <p className="mt-2 line-clamp-2" style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--color-text-tertiary)' }}>
                     {post.excerpt}
                   </p>
 
                   <div
                     className="mt-4 pt-4 flex items-center justify-between"
-                    style={{ borderTop: '1px solid var(--glass-border)', fontSize: 11, color: 'var(--color-text-tertiary)' }}
+                    style={{ borderTop: '1px solid var(--glass-border)', fontSize: 13, color: 'var(--color-text-tertiary)' }}
                   >
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <span
-                      className="transition-colors group-hover:text-accent-light"
+                      className="transition-colors group-hover:text-accent"
                       style={{ color: 'var(--color-accent)' }}
                     >
                       Read
@@ -247,7 +249,7 @@ export function BlogPageContent() {
           <div className="relative z-10">
             <h2
               className="font-serif"
-              style={{ fontSize: 'clamp(28px, 4vw, 54px)', fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05 }}
+              style={{ fontSize: 'clamp(28px, 4vw, 54px)', fontWeight: 620, letterSpacing: '-0.03em', lineHeight: 1.05 }}
             >
               Want strategy like this for your brand?
             </h2>

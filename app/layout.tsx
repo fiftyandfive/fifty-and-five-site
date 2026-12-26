@@ -1,5 +1,6 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import './receipt.css';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { GeistMono } from 'geist/font/mono';
 import { Navigation } from '@/components/layout/Navigation';
@@ -12,6 +13,10 @@ import { MarkerObserver } from '@/components/ui/MarkerObserver';
 import { Analytics } from '@/components/layout/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { FACTS } from '@/lib/site-facts';
+
+export const viewport: Viewport = {
+  themeColor: '#FFFEF7',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://fiftyandfive.com'),
@@ -103,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     description:
                       `Founder of Fifty & Five (${FACTS.founded}). Built the first marketing department at Southern Wine & Spirits in 2007. Has led marketing and social strategy for ${FACTS.brandsManaged}+ brands across five continents, including Microsoft, Kendall-Jackson, Enterprise Holdings, and Blaze Pizza.`,
                     url: 'https://fiftyandfive.com/about',
-                    image: 'https://fiftyandfive.com/images/people/lucas.jpg',
+                    image: 'https://fiftyandfive.com/images/people/lucas-vandenberg.jpg',
                     worksFor: { '@id': 'https://fiftyandfive.com/#organization' },
                     // The board seat is his, per the page copy, not the company's.
                     memberOf: {
@@ -289,7 +294,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -306,9 +311,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('config', 'G-GR56TJNPEJ');
           `}
         </Script>
+        <a href="#main" className="skip-link">Skip to content</a>
         <NoiseOverlay />
         <Navigation />
-        <main className="relative z-[2]">{children}</main>
+        <main id="main" tabIndex={-1} className="relative z-[2]">{children}</main>
         <MarkerObserver />
         <StockTicker />
         <Footer />

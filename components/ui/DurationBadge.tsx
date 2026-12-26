@@ -29,7 +29,7 @@ export function VerticalPill({
       style={{
         background: `${hex}26`,
         borderColor: `${hex}80`,
-        color: hex,
+        color: 'var(--color-text-primary)',
       }}
     >
       {label}

@@ -1,8 +1,9 @@
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
 import { ContactForm } from '@/components/ui/ContactForm';
 import { CalendlyEmbed } from '@/components/ui/CalendlyEmbed';
-import { AuroraBackground } from '@/components/ui/AuroraBackground';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { SITE } from '@/lib/constants';
 
@@ -83,42 +84,51 @@ export default function ContactPage() {
           }),
         }}
       />
-      <section className="relative overflow-hidden">
-        <AuroraBackground />
-        <div className="relative z-10 container-edge pt-36 md:pt-44 pb-10">
-          <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-            Contact
-          </div>
-          <AnimatedHeadline
-            as="h1"
-            text="Let's talk."
-            className="mt-4 font-serif text-display tracking-[-0.03em]"
-            stagger={0.05}
+      <PageHero
+        tone="paper"
+        layout="split"
+        size="xl"
+        label="Contact"
+        title="Let's talk."
+        aside={
+          <Receipt
+            first
+            address
+            title="First conversation"
+            groups={[
+              [
+                { item: 'Working session', amount: '30 min' },
+                { item: 'Pitch deck', amount: 'None' },
+                { item: 'Response', amount: 'Same day' },
+              ],
+              [
+                { item: 'Your brand', amount: '__________' },
+                { item: 'What you’re building', amount: '__________' },
+              ],
+            ]}
+            footer="You fill in the rest."
           />
-          <SimpleReveal delay={0.3}>
-            <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
-              No pitch decks. No proposals until we know it&rsquo;s a fit. Just a working session
-              about what you&rsquo;re building.
-            </p>
-          </SimpleReveal>
-          <SimpleReveal delay={0.45}>
-            <p className="mt-3 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-              Prefer email?{' '}
-              <a href={`mailto:${SITE.email}`} className="text-accent hover:text-accent-light">
-                {SITE.email}
-              </a>
-            </p>
-            <p className="mt-2 font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">
-              Or call:{' '}
-              <a href={`tel:${SITE.phone.e164}`} className="text-accent hover:text-accent-light">
-                {SITE.phone.display}
-              </a>
-            </p>
-          </SimpleReveal>
-        </div>
-      </section>
+        }
+      >
+        <p className="text-body-lg">
+          No pitch decks. No proposals until we know it&rsquo;s a fit. Just a working session
+          about what you&rsquo;re building.
+        </p>
+        <p className="mt-6 text-body-lg">
+          Prefer email?{' '}
+          <a href={`mailto:${SITE.email}`} className="text-accent underline underline-offset-4">
+            {SITE.email}
+          </a>
+        </p>
+        <p className="mt-2 text-body-lg">
+          Or call:{' '}
+          <a href={`tel:${SITE.phone.e164}`} className="text-accent underline underline-offset-4">
+            {SITE.phone.display}
+          </a>
+        </p>
+      </PageHero>
 
-      <section className="container-edge pb-32 pt-10">
+      <section className="container-edge pb-32 pt-16 md:pt-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Calendly FIRST — primary conversion path */}
           <SimpleReveal>
@@ -146,7 +156,7 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-edge pb-24 md:pb-32">
+      <section className="container-edge split pb-24 md:pb-32">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Before you write

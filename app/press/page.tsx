@@ -1,3 +1,4 @@
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import { FACTS } from '@/lib/site-facts';
 import Link from 'next/link';
@@ -109,25 +110,19 @@ export default function PressPage() {
       />
 
       {/* Hero */}
-      <section className="container-edge pt-36 md:pt-44 pb-14">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Press & Media
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="In the press."
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-        />
+      <PageHero tone="cardinal" layout="stack" size="xl" label={<>Press & Media</>}
+        title="In the press."
+      >
         <SimpleReveal delay={0.2}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
             Media mentions, verified reviews, and expert commentary from{' '}
             {FACTS.yearsOperating} years of managing social for 222+ brands.
           </p>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
       {/* Press Mentions */}
-      <section className="container-edge pb-20">
+      <section className="container-edge pt-16 md:pt-24 pb-20">
         <div className="font-mono text-caption uppercase text-accent tracking-[0.15em] mb-8">
           Featured & Cited
         </div>
@@ -157,12 +152,6 @@ export default function PressPage() {
                     </p>
                     <div className="mt-5 inline-flex items-center gap-2 text-meta text-accent group-hover:text-accent-light transition-colors">
                       {isExternal ? 'Visit' : 'Read'}
-                      <span
-                        aria-hidden
-                        className="transition-transform duration-300 group-hover:translate-x-0.5"
-                      >
-                        {isExternal ? '↗' : '→'}
-                      </span>
                     </div>
                   </GlassCard>
                 </Link>
@@ -172,7 +161,7 @@ export default function PressPage() {
         </div>
       </section>
 
-      <WorkStrip set="press" />
+      <WorkStrip set="press" layout="trio" />
       {/* Thought Leadership */}
       <section className="container-edge pb-20 md:pb-28">
         <div className="max-w-3xl">

@@ -1,3 +1,5 @@
+import { Receipt } from '@/components/ui/Receipt';
+import { PageHero } from '@/components/ui/PageHero';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnimatedHeadline, SimpleReveal } from '@/components/ui/AnimatedHeadline';
@@ -115,16 +117,20 @@ const FAQS = [
 export default function AuditPage() {
   return (
     <>
-      <section className="container-edge pt-36 md:pt-44 pb-12 md:pb-16">
-        <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
-          Free brand audit
-        </div>
-        <AnimatedHeadline
-          as="h1"
-          text="Find out what your brand looks like from the outside."
-          className="mt-4 font-serif text-h1 tracking-[-0.02em] max-w-4xl"
-          stagger={0.04}
-        />
+      <PageHero tone="navy" layout="split" size="md" label={<>Free brand audit</>}
+        aside={
+          <Receipt
+            first
+            title="Brand audit"
+            groups={[
+              [{ item: 'Senior strategist review', amount: '$2,500' }, { item: 'Qualified businesses', amount: '-$2,500' }],
+              [{ item: 'Turnaround', amount: '2 business days' }, { item: 'Obligation', amount: 'None' }],
+            ]}
+            total={{ item: 'DUE', amount: '$0.00' }}
+          />
+        }
+        title="Find out what your brand looks like from the outside."
+      >
         <SimpleReveal delay={0.3}>
           <p className="mt-6 text-body-lg text-text-secondary max-w-2xl">
             A senior strategist reviews your digital presence and sends back real findings. Not a
@@ -136,9 +142,9 @@ export default function AuditPage() {
             A $2,500 audit. Free for qualified businesses.
           </p>
         </SimpleReveal>
-      </section>
+      </PageHero>
 
-      <section className="container-edge pb-24 md:pb-32">
+      <section className="container-edge pt-16 md:pt-24 pb-24 md:pb-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
             <AuditForm />
@@ -165,7 +171,7 @@ export default function AuditPage() {
                   href="/audit-checklist"
                   className="text-accent hover:text-accent-light underline underline-offset-2"
                 >
-                  See the DIY brand audit checklist &rarr;
+                  See the DIY brand audit checklist
                 </Link>
               </p>
             </div>
@@ -176,7 +182,7 @@ export default function AuditPage() {
       <ProseSections sections={SECTIONS} />
 
       {/* FAQ */}
-      <section className="container-edge pb-20 md:pb-28">
+      <section className="container-edge split pb-20 md:pb-28">
         <div className="max-w-3xl">
           <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">
             Frequently asked

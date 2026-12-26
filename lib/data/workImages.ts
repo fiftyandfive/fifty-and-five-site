@@ -165,7 +165,7 @@ export type WorkKey = keyof typeof WORK;
 export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey, WorkKey] | [WorkKey]> = {
   'wine-1': ['m3', 'k9', 'r6'],
   'wine-2': ['s4', 'm24', 'k16'],
-  'wine-entry': ['m19', 's1', 'm13'],
+  'wine-entry': ['m13', 'm19', 's1'],
   'hospitality-1': ['rw1', 'rw15', 'rw14'],
   'hospitality-2': ['rw7', 'rw20', 'ba2'],
   'franchise-1': ['b1', 'b8', 'b4'],
@@ -182,7 +182,6 @@ export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey, Work
   'orlando-2': ['s5', 'm9', 'rw10'],
   'ways': ['m1', 'k13', 's2'],
   'press': ['ba3', 'm11', 'k15'],
-  'autopilot': ['m31', 's7', 't1'],
   'v-wine-spirits': ['mezzaPinotGrigio', 'k3', 'm7'],
   'v-hospitality': ['rw19', 'rw11', 'stemmariTable'],
   'v-tourism': ['rw4', 'rw3', 'rw16'],
