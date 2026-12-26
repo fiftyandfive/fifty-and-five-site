@@ -23,7 +23,7 @@ const TALKS = [
   {
     name: 'The Fifty & Five Method',
     format: 'Keynote',
-    text: 'How a lean, senior team with AI does the work of a full agency, and where human judgment still wins.',
+    text: 'How to bring AI into your marketing and keep people at the center of it. Lucas shows leadership teams what AI can take on, where human judgment still wins, and how to set up roles so every person works to their strengths.',
   },
   {
     name: 'Brands that last',
@@ -163,9 +163,7 @@ export default function SpeakingPage() {
             <div className="font-mono text-caption uppercase text-accent tracking-[0.15em]">Signature keynote</div>
             <h2>The Fifty &amp; Five Method</h2>
             <p className="lead">
-              How to bring AI into your marketing and keep people at the center of it. Lucas shows leadership teams what AI
-              can take on, where human judgment still wins, and how to set up roles so every person works to their
-              strengths.
+              {TALKS[0].text}
             </p>
           </div>
           <div>
