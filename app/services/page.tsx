@@ -194,7 +194,7 @@ export default function ServicesPage() {
         <div className="band__in band__grid">
           <div>
             <div className="font-mono text-caption uppercase text-text-tertiary tracking-[0.15em]">How we price</div>
-            <h2 className="mt-4">The Retainer Ladder. Five tiers. Same model.</h2>
+            <h2 className="mt-4">The Retainer Ladder. Four tiers. Same model.</h2>
             <p className="lead">
               A growth retainer at $4,000/mo and an enterprise retainer at $50K+/mo do not run on
               different operating principles inside Fifty &amp; Five. They run on the same Senior + AI

@@ -13,7 +13,7 @@ import { WorkStrip } from '@/components/ui/Evidence';
 export const metadata: Metadata = {
   title: { absolute: 'Fractional CMO Orlando | Lucas Vandenberg, Fifty & Five' },
   description:
-    `Lucas Vandenberg takes on a small number of Orlando-area companies as fractional CMO. Founder of Fifty & Five, ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. From $5,000/mo.`,
+    `Lucas Vandenberg works with Orlando-area companies as a fractional CMO. Founder of Fifty & Five, ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands. From $5,000/mo.`,
   alternates: { canonical: 'https://fiftyandfive.com/fractional-cmo-orlando' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -120,7 +120,7 @@ export default function FractionalCmoOrlandoPage() {
                 '@id': 'https://fiftyandfive.com/fractional-cmo-orlando',
                 name: 'Fractional CMO Orlando | Lucas Vandenberg, Fifty & Five',
                 description:
-                  `Lucas Vandenberg, founder of Fifty & Five, takes on a small number of Orlando-area companies as fractional CMO. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands.`,
+                  `Lucas Vandenberg, founder of Fifty & Five, works with Orlando-area companies as a fractional CMO. ${FACTS.yearsOperating} years, ${FACTS.brandsManaged}+ brands.`,
                 url: 'https://fiftyandfive.com/fractional-cmo-orlando',
                 isPartOf: { '@id': 'https://fiftyandfive.com/#website' },
                 about: { '@id': 'https://fiftyandfive.com/fractional-cmo-orlando#service' },
