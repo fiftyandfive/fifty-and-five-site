@@ -38,6 +38,7 @@ export const NAV_LINKS = [
   { href: '/services', label: 'Services' },
   { href: '/fractional-cmo', label: 'Fractional CMO' },
   { href: '/ways-to-work', label: 'Ways to Work' },
+  { href: '/speaking', label: 'Speaking' },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
 ];

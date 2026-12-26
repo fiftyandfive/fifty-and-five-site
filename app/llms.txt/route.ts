@@ -57,6 +57,7 @@ ${VERTICAL_NAMES}.
 - [Fractional CMO](https://fiftyandfive.com/fractional-cmo): Senior marketing leadership, from $5,000/mo
 - [Free Brand Audit](https://fiftyandfive.com/audit): Request a search, social, and AI visibility review
 - [Blog](https://fiftyandfive.com/blog): Articles and guides
+- [Speaking](https://fiftyandfive.com/speaking): Hire Lucas Vandenberg as a keynote speaker on AI, social media and marketing teams. Book directly or through Central Florida Talent
 - [About](https://fiftyandfive.com/about): Founder story and company history
 - [Contact](https://fiftyandfive.com/contact): Get in touch
 - [Press](https://fiftyandfive.com/press): Media coverage

@@ -2,11 +2,14 @@
 
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { trackEvent } from '@/components/layout/Analytics';
 
 export function StickyCtaButton() {
   const [visible, setVisible] = useState(false);
+  // The Speaking page has its own booking form, and the pill would sit on the second booking route.
+  const hidden = usePathname() === '/speaking';
 
   useEffect(() => {
     let last = window.scrollY;
@@ -30,7 +33,7 @@ export function StickyCtaButton() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !hidden && (
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

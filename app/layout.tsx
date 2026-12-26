@@ -123,9 +123,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       'Hospitality Marketing',
                       'Franchise Marketing',
                       'Answer Engine Optimization',
+                      'Keynote Speaking',
                     ],
                     sameAs: [
                       'https://www.linkedin.com/in/LucasV/',
+                      'https://cftalent.com/speakers/lucas-vandenberg',
                     ],
                   },
                   address: { '@type': 'PostalAddress', ...FACTS.address },

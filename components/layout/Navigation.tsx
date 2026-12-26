@@ -54,11 +54,11 @@ export function Navigation() {
         }`}
       >
         <div className="container-edge flex items-center justify-between h-16 md:h-20">
-          <Link href="/" aria-label="Fifty & Five home">
+          <Link href="/" aria-label="Fifty & Five home" className="shrink-0">
             <BrandLogo height={22} className="md:scale-110 origin-left" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8 whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-[18px] xl:gap-8 whitespace-nowrap">
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
@@ -114,10 +114,10 @@ export function Navigation() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             id="mobile-menu"
-            className="fixed inset-0 z-30 bg-bg-primary lg:hidden overscroll-contain"
+            className="fixed inset-0 z-30 bg-bg-primary lg:hidden overscroll-contain overflow-y-auto"
           >
-            <div className="h-full container-edge pt-24 pb-10 flex flex-col">
-              <nav className="flex flex-col gap-6 flex-1">
+            <div className="min-h-full container-edge pt-24 pb-8 flex flex-col">
+              <nav className="flex flex-col gap-[clamp(12px,2.4vh,24px)] flex-1 pb-6">
                 {NAV_LINKS.map((l, i) => (
                   <motion.div
                     key={l.href}
@@ -127,7 +127,7 @@ export function Navigation() {
                   >
                     <Link
                       href={l.href}
-                      className="font-serif text-[48px] leading-none text-text-primary tracking-[-0.02em]"
+                      className="block font-serif text-[clamp(30px,5.4vh,48px)] leading-none text-text-primary tracking-[-0.02em]"
                     >
                       {l.label}
                     </Link>
