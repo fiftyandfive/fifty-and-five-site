@@ -182,7 +182,6 @@ export const STRIPS: Record<string, [WorkKey, WorkKey, WorkKey] | [WorkKey, Work
   'orlando-2': ['s5', 'm9', 'rw10'],
   'ways': ['m1', 'k13', 's2'],
   'press': ['ba3', 'm11', 'k15'],
-  'autopilot': ['m31', 's7', 't1'],
   'v-wine-spirits': ['mezzaPinotGrigio', 'k3', 'm7'],
   'v-hospitality': ['rw19', 'rw11', 'stemmariTable'],
   'v-tourism': ['rw4', 'rw3', 'rw16'],
