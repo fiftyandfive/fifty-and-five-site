@@ -165,8 +165,10 @@ export function MagneticButton({
   };
 
   if (href) {
+    // A same-page jump is a plain anchor, so the browser carries the tab position to the target. A router push leaves it behind.
+    const Anchor: React.ElementType = href.startsWith('#') ? 'a' : Link;
     return (
-      <Link
+      <Anchor
         href={href}
         ref={ref as React.Ref<HTMLAnchorElement>}
         onClick={handleClick}
@@ -177,7 +179,7 @@ export function MagneticButton({
         {...eventHandlers}
       >
         {content}
-      </Link>
+      </Anchor>
     );
   }
 

@@ -229,22 +229,22 @@ export default function SpeakingPage() {
           <h2>Two ways to book.</h2>
           <div className="book-two">
             <div className="book-two__cft">
-              <h3>Book through Central Florida Talent</h3>
               <div>
-                <p className="text-body-lg">
+                <h3>Book through Central Florida Talent</h3>
+                <p className="mt-3 text-body-lg">
                   Prefer to work with an agency? Central Florida Talent represents Lucas as a keynote speaker and
                   handles the booking for you.
                 </p>
-                <div className="book-two__actions">
-                  <MagneticButton href={`${CFT}#book`} variant="secondary" size="large" trackName="Speaking Book CFT">
-                    Book on cftalent.com
-                  </MagneticButton>
-                  <p className="text-body-lg">
-                    <a href="tel:+14073702790">407.370.2790</a>
-                    <br />
-                    <a href="mailto:info@cftalent.com">info@cftalent.com</a>
-                  </p>
-                </div>
+              </div>
+              <div className="book-two__actions">
+                <MagneticButton href={`${CFT}#book`} variant="secondary" size="large" trackName="Speaking Book CFT">
+                  Book on cftalent.com
+                </MagneticButton>
+                <p className="text-body-lg">
+                  <a href="tel:+14073702790">407.370.2790</a>
+                  <br />
+                  <a href="mailto:info@cftalent.com">info@cftalent.com</a>
+                </p>
               </div>
             </div>
             <div id="inquire" className="book-two__inquire scroll-mt-24">
