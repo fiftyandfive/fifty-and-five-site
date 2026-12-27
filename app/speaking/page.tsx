@@ -148,7 +148,7 @@ export default function SpeakingPage() {
           {FACTS.yearsOperating} years and {FACTS.brandsManaged}+ brands of real programs behind them.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <MagneticButton href="#book" variant="primary" size="large" trackName="Speaking Hero CTA">
+          <MagneticButton href="#inquire" variant="primary" size="large" trackName="Speaking Hero CTA">
             Check availability
           </MagneticButton>
           <MagneticButton href={CFT} variant="secondary" size="large" trackName="Speaking Hero CFT">
@@ -210,39 +210,7 @@ export default function SpeakingPage() {
         </p>
       </section>
 
-      <section id="book" className="band tone tone--paper scroll-mt-20">
-        <div className="band__in">
-          <h2>Two ways to book.</h2>
-          <div className="book-two">
-            <div>
-              <h3>Book directly</h3>
-              <p className="mt-3 mb-8 text-body-lg text-text-secondary">
-                Tell us about the event. You will hear back about the date, the fit and the fee.
-              </p>
-              <SpeakingForm talks={TALKS.map((t) => t.name)} />
-            </div>
-            <div className="book-two__cft">
-              <h3>Book through Central Florida Talent</h3>
-              <p className="mt-3 text-body-lg">
-                Prefer to work with an agency? Central Florida Talent represents Lucas as a keynote speaker and handles the
-                booking for you.
-              </p>
-              <div className="mt-7">
-                <MagneticButton href={`${CFT}#book`} variant="secondary" size="large" trackName="Speaking Book CFT">
-                  Book on cftalent.com
-                </MagneticButton>
-              </div>
-              <p className="mt-7 text-body-lg">
-                <a href="tel:+14073702790">407.370.2790</a>
-                <br />
-                <a href="mailto:info@cftalent.com">info@cftalent.com</a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-edge split speak-split pt-16 md:pt-24 pb-16 md:pb-24">
+      <section className="container-edge split speak-split pb-16 md:pb-24">
         <div>
           <h2 className="font-serif text-h2 tracking-[-0.02em]">Before you book</h2>
         </div>
@@ -253,6 +221,42 @@ export default function SpeakingPage() {
               <p className="mt-3 text-body text-text-secondary leading-[1.6]">{f.a}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="book" className="band tone tone--paper scroll-mt-20">
+        <div className="band__in">
+          <h2>Two ways to book.</h2>
+          <div className="book-two">
+            <div className="book-two__cft">
+              <h3>Book through Central Florida Talent</h3>
+              <div>
+                <p className="text-body-lg">
+                  Prefer to work with an agency? Central Florida Talent represents Lucas as a keynote speaker and
+                  handles the booking for you.
+                </p>
+                <div className="book-two__actions">
+                  <MagneticButton href={`${CFT}#book`} variant="secondary" size="large" trackName="Speaking Book CFT">
+                    Book on cftalent.com
+                  </MagneticButton>
+                  <p className="text-body-lg">
+                    <a href="tel:+14073702790">407.370.2790</a>
+                    <br />
+                    <a href="mailto:info@cftalent.com">info@cftalent.com</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div id="inquire" className="book-two__inquire scroll-mt-24">
+              <div>
+                <h3>Inquire and book directly</h3>
+                <p className="mt-3 text-body-lg text-text-secondary">
+                  Tell us about the event. You will hear back about the date, the fit and the fee.
+                </p>
+              </div>
+              <SpeakingForm talks={TALKS.map((t) => t.name)} />
+            </div>
+          </div>
         </div>
       </section>
     </>

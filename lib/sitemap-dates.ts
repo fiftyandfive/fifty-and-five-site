@@ -51,7 +51,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/services': '2026-12-26',
   '/fractional-cmo': '2026-12-26',
   '/ways-to-work': '2026-12-26',
-  '/speaking': '2026-12-26',
+  '/speaking': '2026-12-27',
   '/audit': '2026-12-26',
   '/about': '2026-12-26',
   '/contact': '2026-12-26',

@@ -244,12 +244,16 @@ input, textarea, select, button, a { touch-action: manipulation; }
 /* ── Speaking ── */
 @media (max-width: 900px) { .speak-split > :first-child { margin-bottom: 30px; } }
 .talks { display: grid; gap: 40px; }
-.book-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--rc-gap); align-items: start; margin-top: 48px; }
+/* Two stacked panels on one 5/7 grid: the agency first, the direct inquiry form last on the page. */
+.book-two { display: grid; gap: clamp(20px, 2.4vw, 32px); margin-top: 48px; }
+.book-two > * { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--rc-gap); align-items: start; padding: clamp(28px, 3vw, 44px); }
+.book-two__inquire { background: #FFFEF7; }
+.book-two__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-top: 28px; }
 .book-two h3 { font-family: var(--font-sans); font-weight: 640; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -.035em; margin: 0; color: inherit; }
-.book-two__cft { background: #101731; color: #C8CBDA; padding: clamp(28px, 3vw, 44px); }
+.book-two__cft { background: #101731; color: #C8CBDA; }
 .book-two__cft h3, .book-two__cft a:not([data-variant]) { color: #fff; }
 .book-two__cft a:not([data-variant]) { text-decoration: underline; text-underline-offset: 4px; }
 .book-two__cft a[data-variant='secondary'] { color: #fff; border-color: rgba(255, 255, 255, .75); }
 .book-two__cft a[data-variant='secondary']:hover { background: #fff; color: #101731; }
 .book-two__cft a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (max-width: 900px) { .book-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .book-two > * { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
