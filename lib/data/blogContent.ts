@@ -4,6 +4,119 @@
 import { FACTS } from '@/lib/site-facts';
 
 export const BLOG_CONTENT: Record<string, string> = {
+  'switch-social-media-agencies-without-losing-momentum': `<p>To switch social media agencies without losing momentum, do four things in order: confirm the agency is actually the problem, take ownership of every account and asset before you give notice, use the notice period as a written handoff, and give the new team a baseline and a 90-day plan to be judged against. Most of the momentum brands lose in a switch comes from missing logins, missing history and an unanswered inbox, not from the new agency's work.</p>
+
+<p>We have inherited accounts mid-stream from other agencies, and we have also run some of the longest relationships in our categories: ten years building the US social presence for the <a href="/work/mezzacorona">Mezzacorona</a> portfolio, a decade on <a href="/work/blaze-pizza">Blaze Pizza</a> from 2012 to 2022, and <a href="/work/kendall-jackson">Kendall-Jackson</a> since 2020. Fifty &amp; Five has run social for ${FACTS.brandsManaged}+ brands since ${FACTS.founded}, and most clients stay ${FACTS.avgRetainerYears}+ years. We have also written that <a href="/blog/222-brands-social-media-strategy-that-works">switching agencies every 12 months</a> is an expensive habit. This is how to do it well once you have decided to.</p>
+
+<h2>1. Make sure the agency is the problem</h2>
+
+<p>A new agency inherits whatever was broken before it arrived. If the problem sits somewhere else, you pay for a full onboarding and end up in the same place six months later. Before you start a search, sort the symptoms into two groups.</p>
+
+<p>Signs the agency is the problem:</p>
+
+<ul>
+<li>Senior people pitched the account and junior people run it.</li>
+<li>Approvals take weeks, and the calendar is always behind.</li>
+<li>The monthly report proves activity, such as posts and impressions, but nobody can tell you what social produced last month.</li>
+<li>Questions in comments and direct messages sit unanswered for a day or more.</li>
+<li>The content could belong to any brand in your category.</li>
+</ul>
+
+<p>Signs the problem is somewhere else:</p>
+
+<ul>
+<li>People click but do not buy, book or inquire.</li>
+<li>Inquiries come in but the sales follow-up is slow.</li>
+<li>The offer, the price or the website has not changed in years.</li>
+</ul>
+
+<p>Two of our own engagements show why this matters. A DTC apparel brand came to us after its previous agency had diagnosed creative fatigue. The inherited account had healthy click-through and cheap CPMs, and roughly 99 of every 100 people who clicked left without buying. The leak was after the click, so no new creative was going to fix it. With media spend held flat, within 1% of the inherited baseline, total store revenue rose 156% in six weeks. We wrote up the details in <a href="/blog/we-made-their-ads-worse">we made their ads worse</a>. For <a href="/blog/landmark-contracting-website-rebuild-fractional-cmo">Landmark Contracting</a>, a general contractor, a decade-old website had produced one request for quote in ten years. The rebuilt site produced four in its first two weeks. Neither problem was a creative problem, and a new team that only refreshed the content would have inherited both.</p>
+
+<h2>2. Take ownership before you give notice</h2>
+
+<p>The single biggest risk in a switch is discovering that your agency, or a person who used to work there, holds the keys. Fix that quietly, before anyone is told anything. Work through this list:</p>
+
+<ul>
+<li><strong>Social profiles.</strong> Every account should have an admin who is an employee of your company, signed in with a company email, not a personal one and not the agency's.</li>
+<li><strong>Business manager.</strong> Your Meta business portfolio, and its equivalent on other platforms, should be owned by your company, with the agency added as a partner. If the agency created it, have them make one of your employees a full admin, or set up a portfolio in your company's name and give the agency partner access.</li>
+<li><strong>Ad accounts.</strong> They should be in your company's name, on your payment method, with the pixel and conversion tracking attached to your business. An ad account owned by the agency takes its history with it when the agency leaves.</li>
+<li><strong>Search and analytics.</strong> Your Google Business Profile, analytics and tag manager should all have you as owner.</li>
+<li><strong>Tools.</strong> Know which scheduling and inbox tools are in use and whose account they sit in. If they belong to the agency, the scheduled posts and saved replies leave with it.</li>
+<li><strong>Content.</strong> Ask where the raw and edited files live, and confirm what you have the right to keep using: photography, video, music, and any creator content with usage terms that expire.</li>
+</ul>
+
+<p>A reasonable agency will not object. Good agencies set clients up as owners from day one, and if the request causes friction, that tells you something too.</p>
+
+<h2>3. Use the notice period as the handoff</h2>
+
+<p>Many retainers run month to month with 30 days notice, which is how ours work (<a href="/ways-to-work">see how we work</a>). Thirty days is enough for a clean handoff if you treat it as one. Sign with the new agency before you give notice, so there is no gap, then ask the outgoing agency for a handoff package in writing:</p>
+
+<ul>
+<li>Everything scheduled and everything approved but not yet posted.</li>
+<li>The last 12 months of reports, and the raw numbers behind them.</li>
+<li>Brand voice notes, style rules and any list of words or topics to avoid.</li>
+<li>Compliance rules the account runs under. For alcohol brands that means age-gating and three-tier rules, and for healthcare it means privacy rules.</li>
+<li>Active ad campaigns, budgets and audiences, with notes on what has and has not worked.</li>
+<li>Creator and influencer partnerships in progress, with their contracts and deliverables.</li>
+<li>Open community threads, unanswered direct messages and any customer issues in progress.</li>
+</ul>
+
+<p>Then overlap the two teams for the last two weeks. The outgoing agency keeps publishing and answering. The incoming agency gets read access, audits the accounts and listens. Nothing visible changes yet.</p>
+
+<p>Keep the ads running through the change instead of pausing everything and starting over. Delivery history and audience data are assets, and a new team can improve a running program faster than it can rebuild one from zero.</p>
+
+<p>Above all, protect the inbox. Followers do not know or care that you changed agencies. If a booking question or a quote request sits unanswered for three days during the switch, that is lost business. We treat direct messages as leads for exactly this reason, and we laid out the system in <a href="/blog/measure-social-media-inquiries-not-likes">how to measure social media by inquiries</a>.</p>
+
+<h2>4. Write the baseline down before anything changes</h2>
+
+<p>Before the new agency touches the strategy, record where things stand. Without a written starting point, nobody can say six months later whether the switch worked. Pull the last three to six months and write down:</p>
+
+<ul>
+<li>Inquiries or sales that came from social, and how many were qualified.</li>
+<li>What you spent on social, including management and ads, and the cost per qualified inquiry or sale.</li>
+<li>Typical reply time on comments and direct messages.</li>
+<li>Reach, saves and shares, as supporting numbers.</li>
+<li>The posts and ads that produced the most business, not just the most likes.</li>
+</ul>
+
+<p>Our post on <a href="/blog/measure-social-media-roi">measuring social media ROI</a> covers tying these numbers to revenue. The baseline keeps everyone from judging the switch on feel.</p>
+
+<h2>5. Give the new agency a 90-day plan, and judge it on the right numbers</h2>
+
+<p>A good new agency should not change everything in week one. A sensible first 90 days looks like this:</p>
+
+<ul>
+<li><strong>Month one:</strong> confirm every login, audit the accounts and ads, keep publishing at least at the old cadence, and get reply times under control.</li>
+<li><strong>Month two:</strong> agree the strategy changes in writing: voice, content mix, paid structure and what will be measured.</li>
+<li><strong>Month three:</strong> run the new plan and compare it with the baseline.</li>
+</ul>
+
+<p>Social works on a compounding curve, and we usually say it takes about 90 days to calibrate, as we explain in <a href="/blog/how-long-until-social-media-works">how long social media takes to work</a>. Judge the first quarter on whether the new team kept the account running without a gap, whether reply times improved, and whether qualified inquiries are holding or rising. Follower growth in week two tells you very little.</p>
+
+<h2>Choosing the next agency so you do not do this again</h2>
+
+<p>The best protection against another switch is a better choice this time. Meet the person who will run the account day to day before you sign. Ask to see the plan for the first 30 days, whether reports lead with business outcomes or activity, and whether you will own every account they set up. Our checklist for <a href="/blog/choose-right-social-media-marketing-agency-checklist">choosing a social media agency</a> and our comparison of <a href="/blog/boutique-vs-big-social-media-agency">boutique and big agencies</a> go deeper.</p>
+
+<p>Also look at who owns the number on your side. Brands that switch every year often have nobody internally setting the strategy, so each new agency gets the same vague brief. If that is the real gap, a <a href="/fractional-cmo">fractional CMO seat</a> fixes it at the source.</p>
+
+<p>If you are weighing a switch, our <a href="/audit">free brand audit</a> has a senior strategist review your search, social and AI visibility and send back findings, which also gives you an outside read on whether the agency is the problem. Fifty &amp; Five retainers start at $4,000 per month.</p>
+
+<p><em>Thinking about switching? <a href="/contact">Start a conversation &rarr;</a> or <a href="/audit">get the free audit &rarr;</a></em></p>
+
+<p><em>Fifty &amp; Five is a senior-led <a href="/services">social media and fractional CMO agency</a> in Orlando, running social for ${FACTS.brandsManaged}+ brands across ${FACTS.continents} continents since ${FACTS.founded}.</em></p>
+
+<h3>How long does it take to switch social media agencies?</h3>
+<p>The handoff itself usually fits inside a 30-day notice period if you plan it: secure ownership of your accounts first, sign the new agency before you give notice, and overlap the two teams for the last two weeks. Expect the new agency to spend about 90 days calibrating before you judge its strategy against the baseline.</p>
+
+<h3>Who owns my social media accounts when I leave an agency?</h3>
+<p>You should, but check before you give notice. Every profile needs an admin who works for your company, your business manager and ad accounts should be owned by your company and paid with your payment method, and the agency should be a partner rather than the owner. Rights to content such as photography, music and creator posts depend on your contracts, so confirm them in writing.</p>
+
+<h3>Should I hire the new agency before telling the current one?</h3>
+<p>Yes, in most cases. Check your current contract's notice and exclusivity terms, secure your logins and ownership, sign with the new agency, then give notice. That avoids a gap where nobody is publishing or answering messages. Be direct with the outgoing agency and ask for a written handoff package during the notice period.</p>
+
+<h3>Will switching agencies hurt my social media performance?</h3>
+<p>Not if the handoff is done well. The drops we see after a switch usually come from lost access, ads paused and rebuilt from scratch, missing history, or an inbox nobody covered during the change. Keep the ads running, keep publishing, keep answering messages, and record a baseline so the new team builds on what was working.</p>`,
+
   'wine-trade-association-dtc-social-workshop': `<p>A DTC and social workshop for a wine trade association should leave every member winery with a working plan it can run the following Monday: the rules it has to post inside, a regional story told in a buyer's language, a weekly content rhythm a small team can keep, a path from a follower to a direct sale, and three or four numbers to track. If members walk out with inspiration and a slide deck but no plan, the session did not work.</p>
 
 <p>We run these sessions for associations, regional alliances and importer groups because their members share a problem no single winery can afford to solve alone. Fifty &amp; Five has worked with ${FACTS.wineSpiritsBrands}+ wine and spirits brands since ${FACTS.founded}, including ten years building the US social presence for the Gruppo Mezzacorona portfolio from nothing. Here is what a good session should cover.</p>

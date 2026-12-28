@@ -19,6 +19,17 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    title: "How to Switch Social Media Agencies Without Losing Momentum",
+    slug: 'switch-social-media-agencies-without-losing-momentum',
+    seoTitle: "How to Switch Social Media Agencies",
+    wixSlug: 'switch-social-media-agencies-without-losing-momentum',
+    date: '2026-12-28',
+    minutesToRead: 8,
+    heroImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=85',
+    excerpt: "Confirm the agency is the problem, own every account before giving notice, run a written handoff, and give the new team a baseline to be judged against.",
+    category: 'Agency',
+  },
+  {
     title: "Wine Trade Associations: What a DTC and Social Workshop Should Cover",
     slug: 'wine-trade-association-dtc-social-workshop',
     seoTitle: "Wine Association DTC and Social Workshops",
