@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { SMS_CONSENT_LABEL, isPlausiblePhone } from '@/lib/sms-consent';
 import { type LeadSource, leadSourceLabel, normalizeLeadSource } from '@/lib/lead-source';
-import { type ScreenResult, lookupDomainAgeDays, screenLead } from '@/lib/lead-screen';
+import { type ScreenResult, greetingName, isLinkSpamName, lookupDomainAgeDays, screenLead } from '@/lib/lead-screen';
+import { clientIp, rateLimit } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
 
@@ -116,7 +117,7 @@ function buildContactAutoReply(name: string) {
         Fifty &amp; Five
       </div>
       <h1 style="margin:12px 0 0;font-family:Georgia,serif;font-size:28px;font-weight:400;color:#111;line-height:1.2">
-        Thanks for reaching out, ${esc(name.split(' ')[0])}.
+        Thanks for reaching out, ${esc(greetingName(name))}.
       </h1>
       <p style="margin:16px 0 0;font-size:16px;color:#444;line-height:1.65">
         Your message landed. I read every inquiry personally and typically respond the same day.
@@ -146,7 +147,7 @@ function buildSpeakingAutoReply(name: string) {
         Fifty &amp; Five
       </div>
       <h1 style="margin:12px 0 0;font-family:Georgia,serif;font-size:28px;font-weight:400;color:#111;line-height:1.2">
-        Thanks for thinking of me, ${esc(name.split(' ')[0])}.
+        Thanks for thinking of me, ${esc(greetingName(name))}.
       </h1>
       <p style="margin:16px 0 0;font-size:16px;color:#444;line-height:1.65">
         Your event details came through. I'll get back to you about the date, the fit and the fee.
@@ -259,8 +260,25 @@ export async function POST(req: Request) {
   const source = normalizeLeadSource(body.source);
   const referredBy = (body.referredBy || '').trim().slice(0, 200);
 
-  if (!name || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+  if (!name || !email || !/^[^@\s<>"(),;:]+@[^@\s<>"(),;:]+\.[^@\s<>"(),;:]+$/.test(email)) {
     return NextResponse.json({ ok: false, error: 'Missing name or valid email' }, { status: 400 });
+  }
+
+  // Link spam: accept silently so the bot learns nothing. No email goes to us,
+  // and none goes to the stranger whose address the bot typed in. Logged in
+  // full, so a wrong call can be recovered.
+  if (isLinkSpamName(name)) {
+    const { kind, phone, smsConsent } = body;
+    console.log('[contact] dropped link spam', JSON.stringify({ name, email, company, budget, message, kind, phone, smsConsent, source, referredBy }));
+    return NextResponse.json({ ok: true, delivered: true });
+  }
+
+  // Loose on purpose: an office or event can share one address.
+  if (!rateLimit(`contact:${clientIp(req)}`, { limit: 20 })) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many tries from this network. Please email hello@fiftyandfive.com.' },
+      { status: 429 },
+    );
   }
 
   // SMS: the phone is optional, but consent without a usable number is rejected.
@@ -331,7 +349,8 @@ export async function POST(req: Request) {
         subject: 'Your 5-Minute Social Media Audit Checklist | Fifty & Five',
         html: buildAuditChecklistEmail(),
       });
-    } else {
+    } else if (!screen?.flagged) {
+      // Never auto-reply to a screened lead: the address may belong to someone else.
       await resend.emails.send({
         from,
         to: email,
