@@ -235,6 +235,8 @@ export function screenLead(input: ScreenInput): ScreenResult {
   const domain = domainOf(input.email);
   const isFreeMail = FREE_MAIL_DOMAINS.has(domain);
 
+  if (LINK_LIKE_NAME.test(input.name || '')) add(3, 'Web address in the name field', true);
+
   const adAsk = matchedPhrases(AD_ACCESS_ASK_PATTERNS, message);
   if (adAsk.length > 0) {
     add(3, `Asks for the email on our ad accounts (the account takeover play): ${quoteList(adAsk)}`, true);
@@ -297,6 +299,23 @@ export function screenLead(input: ScreenInput): ScreenResult {
   }
 
   return { score, flagged: hardTell && score >= SCREEN_THRESHOLD, reasons };
+}
+
+/**
+ * A Name field that opens with a full web address. Link spam bots do this so our
+ * auto-reply carries their link to strangers from our own domain. Safe to drop.
+ */
+export function isLinkSpamName(name: string): boolean {
+  return /^[^\p{L}\p{N}]*https?:\/\//iu.test(name);
+}
+
+/** Looks like a web address but could be a person ("D.Smith/Owner"): mark, never drop. */
+const LINK_LIKE_NAME = /https?:\/\/|\bwww\.|[a-z0-9-]\.[a-z]{2,}\/\S/i;
+
+/** First name for the auto-reply greeting, or "there" when it isn't a plain name. */
+export function greetingName(name: string): string {
+  const first = name.trim().split(/\s+/)[0] || '';
+  return /^(?:(?:\p{L}\.){1,4}|[\p{L}\p{M}'’-]{1,25}\.?)$/u.test(first) ? first : 'there';
 }
 
 export function isFreeMailDomain(email: string): boolean {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { screenLead, isFreeMailDomain, SCREEN_THRESHOLD } from './lead-screen';
+import { screenLead, isFreeMailDomain, isLinkSpamName, greetingName, SCREEN_THRESHOLD } from './lead-screen';
 
 // Fixtures are modeled on real contact form submissions (Sep to Dec 2026).
 // Names, emails, domains and brands are made up. This repo is public: never
@@ -414,4 +414,34 @@ test('asking for the email linked to OUR ad accounts is the takeover play, rewor
 test('free mail detection', () => {
   assert.equal(isFreeMailDomain('a@Gmail.com'), true);
   assert.equal(isFreeMailDomain('a@example.com'), false);
+});
+
+test('only a name that opens with a full link is dropped', () => {
+  for (const n of ['https://short.test/abc123', '>> http://short.test/a', 'HTTPS://SHORT.TEST']) {
+    assert.equal(isLinkSpamName(n), true, n);
+  }
+  for (const n of ['Claire Test', 'D.Test/Owner', 'Claire Test, B.Sc/MBA', 'Claire Test https://samplewinery.test', 'www.sample.test', 'short.test/abc']) {
+    assert.equal(isLinkSpamName(n), false, n);
+  }
+});
+
+test('a name that only looks like a link is marked, never dropped', () => {
+  const base = { email: 'x@samplewinery.test', company: 'Sample Winery', message: 'We need help with social.' };
+  for (const name of ['www.sample.test', 'Claire Test https://samplewinery.test', 'short.test/abc']) {
+    assert.equal(screenLead({ ...base, name }).flagged, true, name);
+  }
+  for (const name of ['Claire Test', 'J.P. Test', "Siobhán O'Test", 'Dr. Test Jr.', 'Ana/Luis Test', 'María José', 'Sample & Co.', 'samplewinery.test', '山田太郎']) {
+    assert.equal(screenLead({ ...base, name }).flagged, false, name);
+  }
+});
+
+test('the auto-reply greeting never repeats a web address', () => {
+  assert.equal(greetingName('Claire Test'), 'Claire');
+  assert.equal(greetingName("O'Test Pat"), "O'Test");
+  assert.equal(greetingName('J.P. Test'), 'J.P.');
+  assert.equal(greetingName('Dr. Test'), 'Dr.');
+  assert.equal(greetingName('Jose\u0301 Test'), 'Jose\u0301');
+  for (const n of ['sample.test Win', 'https://short.test/abc', 'sample.भारत', 'sample.\u034Fcom', 'www.sample.test', '']) {
+    assert.equal(greetingName(n), 'there', n);
+  }
 });
